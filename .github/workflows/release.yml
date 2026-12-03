@@ -37,6 +37,6 @@ jobs:
         with:
           version-script: pnpm run changeset:version
           publish-script: pnpm run changeset:publish
-          commit-message: "ci: Version Packages"
-          pr-title: "ci: Version Packages"
+          commit-message: 'ci: Version Packages'
+          pr-title: 'ci: Version Packages'
           github-token: ${{ secrets.GITHUB_TOKEN }}
