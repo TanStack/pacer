@@ -69,6 +69,10 @@ The focused snippets later in this guide use `useAsyncBatcher` and assume they r
 
 Use `onSuccess`, `onError`, and `onSettled` when all additions need to observe the eventual batch outcome.
 
+## Batching React Query requests
+
+The [React Query Request Batching example](../examples/react-query-batching) shares one `AsyncBatcher` across query functions with distinct `['user', id]` keys. Each query function creates a Promise for its user and enqueues its resolver with the ID. The batch function fetches all requested IDs together and resolves each Promise with the matching user. React Query then stores each result under its own key.
+
 ## Batch boundaries and overlapping work
 
 The batcher copies and clears the current items before calling the async function. Items added while that function is active collect in a new batch:
