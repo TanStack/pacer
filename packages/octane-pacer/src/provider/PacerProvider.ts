@@ -12,15 +12,15 @@ import type { OctaneThrottlerOptions } from '../throttler/useThrottler'
 
 export interface PacerProviderOptions {
   asyncBatcher?: Partial<OctaneAsyncBatcherOptions<any, any>>
-  asyncDebouncer?: Partial<OctaneAsyncDebouncerOptions<any, any>>
+  asyncDebouncer?: Partial<Omit<OctaneAsyncDebouncerOptions<any, any>, 'wait'>>
   asyncQueuer?: Partial<OctaneAsyncQueuerOptions<any, any>>
   asyncRateLimiter?: Partial<OctaneAsyncRateLimiterOptions<any, any>>
-  asyncThrottler?: Partial<OctaneAsyncThrottlerOptions<any, any>>
+  asyncThrottler?: Partial<Omit<OctaneAsyncThrottlerOptions<any, any>, 'wait'>>
   batcher?: Partial<OctaneBatcherOptions<any, any>>
-  debouncer?: Partial<OctaneDebouncerOptions<any, any>>
+  debouncer?: Partial<Omit<OctaneDebouncerOptions<any, any>, 'wait'>>
   queuer?: Partial<OctaneQueuerOptions<any, any>>
   rateLimiter?: Partial<OctaneRateLimiterOptions<any, any>>
-  throttler?: Partial<OctaneThrottlerOptions<any, any>>
+  throttler?: Partial<Omit<OctaneThrottlerOptions<any, any>, 'wait'>>
 }
 
 const PacerContext = createContext<PacerProviderOptions | null>(null)

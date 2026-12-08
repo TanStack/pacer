@@ -14,15 +14,15 @@ import type { LitPacerOptions } from '../types'
 
 export interface PacerProviderOptions {
   asyncBatcher?: Partial<LitAsyncBatcherOptions<any, any>>
-  asyncDebouncer?: Partial<LitAsyncDebouncerOptions<any, any>>
+  asyncDebouncer?: Partial<Omit<LitAsyncDebouncerOptions<any, any>, 'wait'>>
   asyncQueuer?: Partial<LitAsyncQueuerOptions<any, any>>
   asyncRateLimiter?: Partial<LitAsyncRateLimiterOptions<any, any>>
-  asyncThrottler?: Partial<LitAsyncThrottlerOptions<any, any>>
+  asyncThrottler?: Partial<Omit<LitAsyncThrottlerOptions<any, any>, 'wait'>>
   batcher?: Partial<LitBatcherOptions<any, any>>
-  debouncer?: Partial<LitDebouncerOptions<any, any>>
+  debouncer?: Partial<Omit<LitDebouncerOptions<any, any>, 'wait'>>
   queuer?: Partial<LitQueuerOptions<any, any>>
   rateLimiter?: Partial<LitRateLimiterOptions<any, any>>
-  throttler?: Partial<LitThrottlerOptions<any, any>>
+  throttler?: Partial<Omit<LitThrottlerOptions<any, any>, 'wait'>>
 }
 
 const pacerContext = createContext<PacerProviderOptions>(

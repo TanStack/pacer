@@ -1,6 +1,7 @@
 import { expect, it, vi } from 'vitest'
 import { createPacerScope } from '../src'
 import { flush, source } from './setup'
+import type { PacerProviderOptions } from '../src'
 
 it('updates scope defaults, preserves local options, and destroys only once', async () => {
   vi.useFakeTimers()
@@ -24,4 +25,20 @@ it('updates scope defaults, preserves local options, and destroys only once', as
     'destroyed',
   )
   vi.useRealTimers()
+})
+
+it('keeps wait out of debouncer and throttler provider defaults', () => {
+  const defaults: PacerProviderOptions = {
+    // @ts-expect-error pass `wait` when creating each utility
+    asyncDebouncer: { wait: 100 },
+    // @ts-expect-error pass `wait` when creating each utility
+    asyncThrottler: { wait: 100 },
+    // @ts-expect-error pass `wait` when creating each utility
+    debouncer: { wait: 100 },
+    // @ts-expect-error pass `wait` when creating each utility
+    throttler: { wait: 100 },
+    batcher: { wait: 100 },
+    queuer: { wait: 100 },
+  }
+  expect(defaults.queuer?.wait).toBe(100)
 })

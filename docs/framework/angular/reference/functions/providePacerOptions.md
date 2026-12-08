@@ -37,7 +37,7 @@ An Angular provider for the supplied defaults.
 ```ts
 const appConfig = {
   providers: [
-    providePacerOptions({ debouncer: { wait: 250 } }),
+    providePacerOptions({ debouncer: { leading: true } }),
   ],
 }
 ```

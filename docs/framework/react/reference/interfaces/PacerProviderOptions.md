@@ -22,7 +22,7 @@ Defined in: [provider/PacerProvider.tsx:23](https://github.com/TanStack/pacer/bl
 ### asyncDebouncer?
 
 ```ts
-optional asyncDebouncer?: Partial<AsyncDebouncerOptions<AnyAsyncFunction>>;
+optional asyncDebouncer?: Partial<Omit<AsyncDebouncerOptions<AnyAsyncFunction>, "wait">>;
 ```
 
 Defined in: [provider/PacerProvider.tsx:24](https://github.com/TanStack/pacer/blob/main/packages/react-pacer/src/provider/PacerProvider.tsx#L24)
@@ -35,7 +35,7 @@ Defined in: [provider/PacerProvider.tsx:24](https://github.com/TanStack/pacer/bl
 optional asyncQueuer?: Partial<AsyncQueuerOptions<any>>;
 ```
 
-Defined in: [provider/PacerProvider.tsx:25](https://github.com/TanStack/pacer/blob/main/packages/react-pacer/src/provider/PacerProvider.tsx#L25)
+Defined in: [provider/PacerProvider.tsx:27](https://github.com/TanStack/pacer/blob/main/packages/react-pacer/src/provider/PacerProvider.tsx#L27)
 
 ***
 
@@ -45,17 +45,17 @@ Defined in: [provider/PacerProvider.tsx:25](https://github.com/TanStack/pacer/bl
 optional asyncRateLimiter?: Partial<AsyncRateLimiterOptions<AnyAsyncFunction>>;
 ```
 
-Defined in: [provider/PacerProvider.tsx:26](https://github.com/TanStack/pacer/blob/main/packages/react-pacer/src/provider/PacerProvider.tsx#L26)
+Defined in: [provider/PacerProvider.tsx:28](https://github.com/TanStack/pacer/blob/main/packages/react-pacer/src/provider/PacerProvider.tsx#L28)
 
 ***
 
 ### asyncThrottler?
 
 ```ts
-optional asyncThrottler?: Partial<AsyncThrottlerOptions<AnyAsyncFunction>>;
+optional asyncThrottler?: Partial<Omit<AsyncThrottlerOptions<AnyAsyncFunction>, "wait">>;
 ```
 
-Defined in: [provider/PacerProvider.tsx:27](https://github.com/TanStack/pacer/blob/main/packages/react-pacer/src/provider/PacerProvider.tsx#L27)
+Defined in: [provider/PacerProvider.tsx:29](https://github.com/TanStack/pacer/blob/main/packages/react-pacer/src/provider/PacerProvider.tsx#L29)
 
 ***
 
@@ -65,17 +65,17 @@ Defined in: [provider/PacerProvider.tsx:27](https://github.com/TanStack/pacer/bl
 optional batcher?: Partial<BatcherOptions<any>>;
 ```
 
-Defined in: [provider/PacerProvider.tsx:28](https://github.com/TanStack/pacer/blob/main/packages/react-pacer/src/provider/PacerProvider.tsx#L28)
+Defined in: [provider/PacerProvider.tsx:32](https://github.com/TanStack/pacer/blob/main/packages/react-pacer/src/provider/PacerProvider.tsx#L32)
 
 ***
 
 ### debouncer?
 
 ```ts
-optional debouncer?: Partial<DebouncerOptions<AnyFunction>>;
+optional debouncer?: Partial<Omit<DebouncerOptions<AnyFunction>, "wait">>;
 ```
 
-Defined in: [provider/PacerProvider.tsx:29](https://github.com/TanStack/pacer/blob/main/packages/react-pacer/src/provider/PacerProvider.tsx#L29)
+Defined in: [provider/PacerProvider.tsx:33](https://github.com/TanStack/pacer/blob/main/packages/react-pacer/src/provider/PacerProvider.tsx#L33)
 
 ***
 
@@ -85,7 +85,7 @@ Defined in: [provider/PacerProvider.tsx:29](https://github.com/TanStack/pacer/bl
 optional queuer?: Partial<QueuerOptions<any>>;
 ```
 
-Defined in: [provider/PacerProvider.tsx:30](https://github.com/TanStack/pacer/blob/main/packages/react-pacer/src/provider/PacerProvider.tsx#L30)
+Defined in: [provider/PacerProvider.tsx:34](https://github.com/TanStack/pacer/blob/main/packages/react-pacer/src/provider/PacerProvider.tsx#L34)
 
 ***
 
@@ -95,14 +95,14 @@ Defined in: [provider/PacerProvider.tsx:30](https://github.com/TanStack/pacer/bl
 optional rateLimiter?: Partial<RateLimiterOptions<AnyFunction>>;
 ```
 
-Defined in: [provider/PacerProvider.tsx:31](https://github.com/TanStack/pacer/blob/main/packages/react-pacer/src/provider/PacerProvider.tsx#L31)
+Defined in: [provider/PacerProvider.tsx:35](https://github.com/TanStack/pacer/blob/main/packages/react-pacer/src/provider/PacerProvider.tsx#L35)
 
 ***
 
 ### throttler?
 
 ```ts
-optional throttler?: Partial<ThrottlerOptions<AnyFunction>>;
+optional throttler?: Partial<Omit<ThrottlerOptions<AnyFunction>, "wait">>;
 ```
 
-Defined in: [provider/PacerProvider.tsx:32](https://github.com/TanStack/pacer/blob/main/packages/react-pacer/src/provider/PacerProvider.tsx#L32)
+Defined in: [provider/PacerProvider.tsx:36](https://github.com/TanStack/pacer/blob/main/packages/react-pacer/src/provider/PacerProvider.tsx#L36)

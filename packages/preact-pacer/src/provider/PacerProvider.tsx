@@ -18,15 +18,19 @@ import type { ComponentChildren } from 'preact'
 
 export interface PacerProviderOptions {
   asyncBatcher?: Partial<AsyncBatcherOptions<any>>
-  asyncDebouncer?: Partial<AsyncDebouncerOptions<AnyAsyncFunction>>
+  asyncDebouncer?: Partial<
+    Omit<AsyncDebouncerOptions<AnyAsyncFunction>, 'wait'>
+  >
   asyncQueuer?: Partial<AsyncQueuerOptions<any>>
   asyncRateLimiter?: Partial<AsyncRateLimiterOptions<AnyAsyncFunction>>
-  asyncThrottler?: Partial<AsyncThrottlerOptions<AnyAsyncFunction>>
+  asyncThrottler?: Partial<
+    Omit<AsyncThrottlerOptions<AnyAsyncFunction>, 'wait'>
+  >
   batcher?: Partial<BatcherOptions<any>>
-  debouncer?: Partial<DebouncerOptions<AnyFunction>>
+  debouncer?: Partial<Omit<DebouncerOptions<AnyFunction>, 'wait'>>
   queuer?: Partial<QueuerOptions<any>>
   rateLimiter?: Partial<RateLimiterOptions<AnyFunction>>
-  throttler?: Partial<ThrottlerOptions<AnyFunction>>
+  throttler?: Partial<Omit<ThrottlerOptions<AnyFunction>, 'wait'>>
 }
 
 interface PacerContextValue {

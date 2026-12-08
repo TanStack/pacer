@@ -13,15 +13,15 @@ import type { AlpinePacerOptions } from '../types'
 
 export interface PacerProviderOptions {
   asyncBatcher?: Partial<AlpineAsyncBatcherOptions<any, any>>
-  asyncDebouncer?: Partial<AlpineAsyncDebouncerOptions<any, any>>
+  asyncDebouncer?: Partial<Omit<AlpineAsyncDebouncerOptions<any, any>, 'wait'>>
   asyncQueuer?: Partial<AlpineAsyncQueuerOptions<any, any>>
   asyncRateLimiter?: Partial<AlpineAsyncRateLimiterOptions<any, any>>
-  asyncThrottler?: Partial<AlpineAsyncThrottlerOptions<any, any>>
+  asyncThrottler?: Partial<Omit<AlpineAsyncThrottlerOptions<any, any>, 'wait'>>
   batcher?: Partial<AlpineBatcherOptions<any, any>>
-  debouncer?: Partial<AlpineDebouncerOptions<any, any>>
+  debouncer?: Partial<Omit<AlpineDebouncerOptions<any, any>, 'wait'>>
   queuer?: Partial<AlpineQueuerOptions<any, any>>
   rateLimiter?: Partial<AlpineRateLimiterOptions<any, any>>
-  throttler?: Partial<AlpineThrottlerOptions<any, any>>
+  throttler?: Partial<Omit<AlpineThrottlerOptions<any, any>, 'wait'>>
 }
 
 /** Lifecycle and reactive defaults owned by an Alpine component or element. */

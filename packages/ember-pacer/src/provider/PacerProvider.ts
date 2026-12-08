@@ -37,15 +37,15 @@ import type { EmberPacerOptions } from '../types'
 
 export interface PacerProviderOptions {
   asyncBatcher?: Partial<EmberAsyncBatcherOptions<any, any>>
-  asyncDebouncer?: Partial<EmberAsyncDebouncerOptions<any, any>>
+  asyncDebouncer?: Partial<Omit<EmberAsyncDebouncerOptions<any, any>, 'wait'>>
   asyncQueuer?: Partial<EmberAsyncQueuerOptions<any, any>>
   asyncRateLimiter?: Partial<EmberAsyncRateLimiterOptions<any, any>>
-  asyncThrottler?: Partial<EmberAsyncThrottlerOptions<any, any>>
+  asyncThrottler?: Partial<Omit<EmberAsyncThrottlerOptions<any, any>, 'wait'>>
   batcher?: Partial<EmberBatcherOptions<any, any>>
-  debouncer?: Partial<EmberDebouncerOptions<any, any>>
+  debouncer?: Partial<Omit<EmberDebouncerOptions<any, any>, 'wait'>>
   queuer?: Partial<EmberQueuerOptions<any, any>>
   rateLimiter?: Partial<EmberRateLimiterOptions<any, any>>
-  throttler?: Partial<EmberThrottlerOptions<any, any>>
+  throttler?: Partial<Omit<EmberThrottlerOptions<any, any>, 'wait'>>
 }
 
 export interface EmberPacerScope {

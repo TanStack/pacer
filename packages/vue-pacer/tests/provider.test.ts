@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { PacerProvider, useDebouncer } from '../src'
-import type { VueDebouncer } from '../src'
+import type { PacerProviderOptions, VueDebouncer } from '../src'
 
 it('updates inherited defaults while preserving local overrides and utility identity', async () => {
   const wait = ref(false)
@@ -41,4 +41,20 @@ it('rejects an unowned composable before resolving options or creating a utility
     'active Vue effect scope',
   )
   expect(options).not.toHaveBeenCalled()
+})
+
+it('keeps wait out of debouncer and throttler provider defaults', () => {
+  const defaults: PacerProviderOptions = {
+    // @ts-expect-error pass `wait` when creating each utility
+    asyncDebouncer: { wait: 100 },
+    // @ts-expect-error pass `wait` when creating each utility
+    asyncThrottler: { wait: 100 },
+    // @ts-expect-error pass `wait` when creating each utility
+    debouncer: { wait: 100 },
+    // @ts-expect-error pass `wait` when creating each utility
+    throttler: { wait: 100 },
+    batcher: { wait: 100 },
+    queuer: { wait: 100 },
+  }
+  expect(defaults.queuer?.wait).toBe(100)
 })

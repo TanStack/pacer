@@ -15,6 +15,7 @@ import {
   injectPacerOptions,
   providePacerOptions,
 } from '../../src/provider/providePacerOptions'
+import type { PacerProviderOptions } from '../../src/provider/providePacerOptions'
 
 it('types provider cleanup callbacks as core instances', () => {
   TestBed.configureTestingModule({
@@ -192,17 +193,20 @@ describe('provider defaults', () => {
 })
 
 it('resolves a defaults factory in its provider injection context', () => {
-  const wait = new InjectionToken<number>('wait')
-  const factory = vi.fn(() => ({ debouncer: { wait: inject(wait) } }))
+  const leading = new InjectionToken<boolean>('leading')
+  const factory = vi.fn(() => ({ debouncer: { leading: inject(leading) } }))
   TestBed.configureTestingModule({
-    providers: [{ provide: wait, useValue: 25 }, providePacerOptions(factory)],
+    providers: [
+      { provide: leading, useValue: true },
+      providePacerOptions(factory),
+    ],
   })
   expect(factory).not.toHaveBeenCalled()
   expect(TestBed.runInInjectionContext(injectPacerOptions)).toEqual({
-    debouncer: { wait: 25 },
+    debouncer: { leading: true },
   })
   expect(TestBed.runInInjectionContext(injectPacerOptions)).toEqual({
-    debouncer: { wait: 25 },
+    debouncer: { leading: true },
   })
   expect(factory).toHaveBeenCalledOnce()
 })
@@ -211,4 +215,20 @@ it('names the defaults reader when called outside an injection context', () => {
   expect(() => injectPacerOptions()).toThrowError(
     /injectPacerOptions.*injection context/,
   )
+})
+
+it('keeps wait out of debouncer and throttler provider defaults', () => {
+  const defaults: PacerProviderOptions = {
+    // @ts-expect-error pass `wait` when creating each utility
+    asyncDebouncer: { wait: 100 },
+    // @ts-expect-error pass `wait` when creating each utility
+    asyncThrottler: { wait: 100 },
+    // @ts-expect-error pass `wait` when creating each utility
+    debouncer: { wait: 100 },
+    // @ts-expect-error pass `wait` when creating each utility
+    throttler: { wait: 100 },
+    batcher: { wait: 100 },
+    queuer: { wait: 100 },
+  }
+  expect(defaults.queuer?.wait).toBe(100)
 })

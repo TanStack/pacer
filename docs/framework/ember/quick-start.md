@@ -289,13 +289,13 @@ import { createPacerScope } from '@tanstack/ember-pacer'
 
 export default class App extends Component {
   pacer = createPacerScope({
-    debouncer: { wait: 500 },
+    debouncer: { leading: true },
     asyncQueuer: { concurrency: 3 },
     rateLimiter: { limit: 5, window: 60_000 },
   })
 
   <template>
-    {{#let (this.pacer.useDebouncer this.search) as |searcher|}}
+    {{#let (this.pacer.useDebouncer this.search wait=500) as |searcher|}}
       ...
     {{/let}}
   </template>

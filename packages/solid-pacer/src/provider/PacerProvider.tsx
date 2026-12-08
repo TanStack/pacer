@@ -13,15 +13,15 @@ import type { SolidThrottlerOptions } from '../throttler/createThrottler'
 
 export interface PacerProviderOptions {
   asyncBatcher?: Partial<SolidAsyncBatcherOptions<any, any>>
-  asyncDebouncer?: Partial<SolidAsyncDebouncerOptions<any, any>>
+  asyncDebouncer?: Partial<Omit<SolidAsyncDebouncerOptions<any, any>, 'wait'>>
   asyncQueuer?: Partial<SolidAsyncQueuerOptions<any, any>>
   asyncRateLimiter?: Partial<SolidAsyncRateLimiterOptions<any, any>>
-  asyncThrottler?: Partial<SolidAsyncThrottlerOptions<any, any>>
+  asyncThrottler?: Partial<Omit<SolidAsyncThrottlerOptions<any, any>, 'wait'>>
   batcher?: Partial<SolidBatcherOptions<any, any>>
-  debouncer?: Partial<SolidDebouncerOptions<any, any>>
+  debouncer?: Partial<Omit<SolidDebouncerOptions<any, any>, 'wait'>>
   queuer?: Partial<SolidQueuerOptions<any, any>>
   rateLimiter?: Partial<SolidRateLimiterOptions<any, any>>
-  throttler?: Partial<SolidThrottlerOptions<any, any>>
+  throttler?: Partial<Omit<SolidThrottlerOptions<any, any>, 'wait'>>
 }
 
 interface PacerContextValue {

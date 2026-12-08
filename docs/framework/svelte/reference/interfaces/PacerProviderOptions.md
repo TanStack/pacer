@@ -22,7 +22,7 @@ Defined in: [packages/svelte-pacer/src/provider/PacerProvider.ts:15](https://git
 ### asyncDebouncer?
 
 ```ts
-optional asyncDebouncer?: Partial<SvelteAsyncDebouncerOptions<any, any>>;
+optional asyncDebouncer?: Partial<Omit<SvelteAsyncDebouncerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [packages/svelte-pacer/src/provider/PacerProvider.ts:16](https://github.com/TanStack/pacer/blob/main/packages/svelte-pacer/src/provider/PacerProvider.ts#L16)
@@ -52,7 +52,7 @@ Defined in: [packages/svelte-pacer/src/provider/PacerProvider.ts:18](https://git
 ### asyncThrottler?
 
 ```ts
-optional asyncThrottler?: Partial<SvelteAsyncThrottlerOptions<any, any>>;
+optional asyncThrottler?: Partial<Omit<SvelteAsyncThrottlerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [packages/svelte-pacer/src/provider/PacerProvider.ts:19](https://github.com/TanStack/pacer/blob/main/packages/svelte-pacer/src/provider/PacerProvider.ts#L19)
@@ -72,7 +72,7 @@ Defined in: [packages/svelte-pacer/src/provider/PacerProvider.ts:20](https://git
 ### debouncer?
 
 ```ts
-optional debouncer?: Partial<SvelteDebouncerOptions<any, any>>;
+optional debouncer?: Partial<Omit<SvelteDebouncerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [packages/svelte-pacer/src/provider/PacerProvider.ts:21](https://github.com/TanStack/pacer/blob/main/packages/svelte-pacer/src/provider/PacerProvider.ts#L21)
@@ -102,7 +102,7 @@ Defined in: [packages/svelte-pacer/src/provider/PacerProvider.ts:23](https://git
 ### throttler?
 
 ```ts
-optional throttler?: Partial<SvelteThrottlerOptions<any, any>>;
+optional throttler?: Partial<Omit<SvelteThrottlerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [packages/svelte-pacer/src/provider/PacerProvider.ts:24](https://github.com/TanStack/pacer/blob/main/packages/svelte-pacer/src/provider/PacerProvider.ts#L24)
