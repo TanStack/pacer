@@ -1,13 +1,15 @@
 import { AsyncBatcher } from '@tanstack/pacer/async-batcher'
 import { shallow, useSelector } from '@tanstack/solid-store'
-import { createEffect, onCleanup } from 'solid-js'
+import { createEffect, createRenderEffect, onCleanup, untrack } from 'solid-js'
 import { useDefaultPacerOptions } from '../provider/PacerProvider'
-import type { Store } from '@tanstack/solid-store'
-import type { Accessor, JSX } from 'solid-js'
+import { createPacerOptions } from '../utils/createPacerOptions'
 import type {
   AsyncBatcherOptions,
   AsyncBatcherState,
 } from '@tanstack/pacer/async-batcher'
+import type { Store } from '@tanstack/solid-store'
+import type { Accessor, JSX } from 'solid-js'
+import type { SolidPacerOptions } from '../types'
 
 export interface SolidAsyncBatcherOptions<
   TValue,
@@ -24,6 +26,12 @@ export interface SolidAsyncBatcher<TValue, TSelected = {}> extends Omit<
   AsyncBatcher<TValue>,
   'store'
 > {
+  options: AsyncBatcher<TValue>['options'] &
+    SolidAsyncBatcherOptions<TValue, TSelected>
+  setOptions: (
+    options: Partial<SolidAsyncBatcherOptions<TValue, TSelected>>,
+  ) => void
+
   /**
    * A Solid component that allows you to subscribe to the batcher state.
    *
@@ -109,10 +117,8 @@ export interface SolidAsyncBatcher<TValue, TSelected = {}> extends Omit<
  * Available state properties:
  * - `errorCount`: Number of failed batch executions
  * - `executionCount`: Total number of batch execution attempts (successful + failed)
- * - `hasError`: Whether the last batch execution resulted in an error
  * - `isExecuting`: Whether a batch execution is currently in progress
  * - `items`: Array of items currently queued for batching
- * - `lastError`: The error from the most recent failed batch execution (if any)
  * - `lastResult`: The result from the most recent successful batch execution
  * - `settleCount`: Number of batch executions that have completed (successful or failed)
  * - `successCount`: Number of successful batch executions
@@ -173,7 +179,7 @@ export interface SolidAsyncBatcher<TValue, TSelected = {}> extends Omit<
  *     return results;
  *   },
  *   { maxSize: 10, wait: 2000 },
- *   (state) => ({ hasError: state.hasError, lastError: state.lastError })
+ *   (state) => ({ errorCount: state.errorCount })
  * );
  *
  * // Add items to batch
@@ -188,18 +194,21 @@ export interface SolidAsyncBatcher<TValue, TSelected = {}> extends Omit<
  */
 export function createAsyncBatcher<TValue, TSelected = {}>(
   fn: (items: Array<TValue>) => Promise<any>,
-  options: SolidAsyncBatcherOptions<TValue, TSelected> = {},
+  options: SolidPacerOptions<SolidAsyncBatcherOptions<TValue, TSelected>> = {},
   selector: (state: AsyncBatcherState<TValue>) => TSelected = () =>
     ({}) as TSelected,
 ): SolidAsyncBatcher<TValue, TSelected> {
-  const mergedOptions = {
-    ...useDefaultPacerOptions().asyncBatcher,
-    ...options,
-  } as SolidAsyncBatcherOptions<TValue, TSelected>
-  const asyncBatcher = new AsyncBatcher<TValue>(
-    fn,
-    mergedOptions,
+  const mergedOptions = createPacerOptions<
+    SolidAsyncBatcherOptions<TValue, TSelected>
+  >(options, () => useDefaultPacerOptions().asyncBatcher)
+  const asyncBatcher = untrack(
+    () => new AsyncBatcher<TValue>(fn, mergedOptions()),
   ) as unknown as SolidAsyncBatcher<TValue, TSelected>
+
+  createRenderEffect(() => {
+    const latest = mergedOptions()
+    untrack(() => asyncBatcher.setOptions(latest))
+  })
 
   asyncBatcher.Subscribe = function Subscribe<TSelected>(props: {
     selector: (state: AsyncBatcherState<TValue>) => TSelected
@@ -218,8 +227,9 @@ export function createAsyncBatcher<TValue, TSelected = {}>(
 
   createEffect(() => {
     onCleanup(() => {
-      if (mergedOptions.onUnmount) {
-        mergedOptions.onUnmount(asyncBatcher)
+      const onUnmount = asyncBatcher.options.onUnmount
+      if (onUnmount) {
+        onUnmount(result)
       } else {
         asyncBatcher.cancel()
         asyncBatcher.abort()
@@ -227,8 +237,16 @@ export function createAsyncBatcher<TValue, TSelected = {}>(
     })
   })
 
-  return {
+  const result = {
     ...asyncBatcher,
+    get options() {
+      return asyncBatcher.options
+    },
+    set options(value) {
+      asyncBatcher.options = value
+    },
     state,
   } as SolidAsyncBatcher<TValue, TSelected> // omit `store` in favor of `state`
+
+  return result
 }

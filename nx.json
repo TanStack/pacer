@@ -31,10 +31,24 @@
       "inputs": ["default", "^production"],
       "outputs": ["{projectRoot}/coverage"]
     },
+    "test:oxlint": {
+      "cache": true,
+      "dependsOn": ["^build"],
+      "inputs": ["default", "^production", "{workspaceRoot}/oxlint.config.ts"]
+    },
+    "lint": {
+      "cache": true,
+      "dependsOn": ["^build"],
+      "inputs": ["default", "^production", "{workspaceRoot}/oxlint.config.ts"]
+    },
+    "lint:fix": {
+      "cache": true,
+      "inputs": ["default", "{workspaceRoot}/oxlint.config.ts"]
+    },
     "test:eslint": {
       "cache": true,
       "dependsOn": ["^build"],
-      "inputs": ["default", "^production", "{workspaceRoot}/eslint.config.js"]
+      "inputs": ["default", "^production"]
     },
     "test:types": {
       "cache": true,
@@ -58,6 +72,35 @@
     "test:sherif": {
       "cache": true,
       "inputs": ["{workspaceRoot}/**/package.json"]
+    },
+    "test:build": {
+      "cache": true,
+      "dependsOn": ["build"],
+      "inputs": [
+        "default",
+        "^production",
+        "{workspaceRoot}/scripts/verify-package.ts"
+      ]
+    },
+    "test:e2e": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "default",
+        "^production",
+        "{workspaceRoot}/playwright.config.ts",
+        "{workspaceRoot}/tests/e2e/**/*"
+      ],
+      "cache": true
+    },
+    "test:e2e:types": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "default",
+        "{workspaceRoot}/tests/e2e/**/*",
+        "{workspaceRoot}/examples/*/*/tests/e2e/**/*",
+        "{workspaceRoot}/examples/*/*/package.json"
+      ],
+      "cache": true
     }
   },
   "analytics": true

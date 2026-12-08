@@ -1,13 +1,13 @@
-import { useEffect, useMemo, useState } from 'react'
 import { AsyncDebouncer } from '@tanstack/pacer/async-debouncer'
 import { shallow, useSelector } from '@tanstack/react-store'
+import { useEffect, useMemo, useState } from 'react'
 import { useDefaultPacerOptions } from '../provider/PacerProvider'
-import type { Store } from '@tanstack/react-store'
-import type { AnyAsyncFunction } from '@tanstack/pacer/types'
 import type {
   AsyncDebouncerOptions,
   AsyncDebouncerState,
 } from '@tanstack/pacer/async-debouncer'
+import type { AnyAsyncFunction } from '@tanstack/pacer/types'
+import type { Store } from '@tanstack/react-store'
 import type { FunctionComponent, ReactNode } from 'react'
 
 export interface ReactAsyncDebouncerOptions<
@@ -227,7 +227,6 @@ export function useAsyncDebouncer<TFn extends AnyAsyncFunction, TSelected = {}>(
       mergedOptions,
     ) as unknown as ReactAsyncDebouncer<TFn, TSelected>
 
-    /* eslint-disable-next-line @eslint-react/component-hook-factories -- Subscribe attached once in useState lazy init; stable per instance */
     asyncDebouncerInstance.Subscribe = function Subscribe<TSelected>(props: {
       selector: (state: AsyncDebouncerState<TFn>) => TSelected
       children: ((state: TSelected) => ReactNode) | ReactNode

@@ -1,11 +1,12 @@
 import { createEffect } from 'solid-js'
 import { createRateLimitedSignal } from './createRateLimitedSignal'
+import type { RateLimiterState } from '@tanstack/pacer/rate-limiter'
+import type { Accessor, Setter } from 'solid-js'
+import type { SolidPacerOptions } from '../types'
 import type {
   SolidRateLimiter,
   SolidRateLimiterOptions,
 } from './createRateLimiter'
-import type { Accessor, Setter } from 'solid-js'
-import type { RateLimiterState } from '@tanstack/pacer/rate-limiter'
 
 /**
  * A high-level Solid hook that creates a rate-limited version of a value that updates at most a certain number of times within a time window.
@@ -96,7 +97,9 @@ import type { RateLimiterState } from '@tanstack/pacer/rate-limiter'
  */
 export function createRateLimitedValue<TValue, TSelected = {}>(
   value: Accessor<TValue>,
-  initialOptions: SolidRateLimiterOptions<Setter<TValue>, TSelected>,
+  initialOptions: SolidPacerOptions<
+    SolidRateLimiterOptions<Setter<TValue>, TSelected>
+  >,
   selector?: (state: RateLimiterState) => TSelected,
 ): [Accessor<TValue>, SolidRateLimiter<Setter<TValue>, TSelected>] {
   const [rateLimitedValue, setRateLimitedValue, rateLimiter] =

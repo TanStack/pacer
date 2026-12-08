@@ -1,8 +1,9 @@
 import { createEffect } from 'solid-js'
 import { createThrottledSignal } from './createThrottledSignal'
-import type { SolidThrottler, SolidThrottlerOptions } from './createThrottler'
-import type { Accessor, Setter } from 'solid-js'
 import type { ThrottlerState } from '@tanstack/pacer/throttler'
+import type { Accessor, Setter } from 'solid-js'
+import type { SolidPacerOptions } from '../types'
+import type { SolidThrottler, SolidThrottlerOptions } from './createThrottler'
 
 /**
  * A high-level Solid hook that creates a throttled version of a value that updates at most once within a specified time window.
@@ -32,8 +33,6 @@ import type { ThrottlerState } from '@tanstack/pacer/throttler'
  * the reactive system track the selected state values.
  *
  * Available throttler state properties:
- * - `canLeadingExecute`: Whether the throttler can execute on the leading edge
- * - `canTrailingExecute`: Whether the throttler can execute on the trailing edge
  * - `executionCount`: Number of function executions that have been completed
  * - `isPending`: Whether the throttler is waiting for the timeout to trigger trailing execution
  * - `lastArgs`: The arguments from the most recent call to maybeExecute
@@ -65,7 +64,9 @@ import type { ThrottlerState } from '@tanstack/pacer/throttler'
  */
 export function createThrottledValue<TValue, TSelected = {}>(
   value: Accessor<TValue>,
-  initialOptions: SolidThrottlerOptions<Setter<TValue>, TSelected>,
+  initialOptions: SolidPacerOptions<
+    SolidThrottlerOptions<Setter<TValue>, TSelected>
+  >,
   selector?: (state: ThrottlerState<Setter<TValue>>) => TSelected,
 ): [Accessor<TValue>, SolidThrottler<Setter<TValue>, TSelected>] {
   const [throttledValue, setThrottledValue, throttler] = createThrottledSignal(

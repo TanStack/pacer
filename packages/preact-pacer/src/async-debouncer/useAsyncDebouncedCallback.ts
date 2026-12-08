@@ -1,7 +1,7 @@
 import { useCallback } from 'preact/hooks'
 import { useAsyncDebouncer } from './useAsyncDebouncer'
-import type { PreactAsyncDebouncerOptions } from './useAsyncDebouncer'
 import type { AnyAsyncFunction } from '@tanstack/pacer/types'
+import type { PreactAsyncDebouncerOptions } from './useAsyncDebouncer'
 
 /**
  * A Preact hook that creates a debounced version of an async callback function.
@@ -10,8 +10,10 @@ import type { AnyAsyncFunction } from '@tanstack/pacer/types'
  *
  * The debounced async function will only execute after the specified wait time has elapsed
  * since its last invocation. If called again before the wait time expires, the timer
- * resets and starts waiting again. The returned function always returns a promise
- * that resolves or rejects with the result of the original async function.
+ * resets and starts waiting again. The returned function always returns a promise. The call
+ * that triggers an execution resolves or rejects with that execution's result; superseded
+ * calls resolve with the most recent result (which may be `undefined` if nothing has executed
+ * yet), and calls made while the debouncer is disabled resolve with `undefined`.
  *
  * This hook provides a simpler API compared to `useAsyncDebouncer`, making it ideal for basic
  * async debouncing needs. However, it does not expose the underlying AsyncDebouncer instance.
@@ -44,11 +46,10 @@ import type { AnyAsyncFunction } from '@tanstack/pacer/types'
 export function useAsyncDebouncedCallback<TFn extends AnyAsyncFunction>(
   fn: TFn,
   options: PreactAsyncDebouncerOptions<TFn, {}>,
-): (...args: Parameters<TFn>) => Promise<ReturnType<TFn>> {
+): (...args: Parameters<TFn>) => Promise<Awaited<ReturnType<TFn>> | undefined> {
   const asyncDebouncedFn = useAsyncDebouncer(fn, options).maybeExecute
   return useCallback(
-    (...args: Parameters<TFn>) =>
-      asyncDebouncedFn(...args) as Promise<ReturnType<TFn>>,
+    (...args: Parameters<TFn>) => asyncDebouncedFn(...args),
     [asyncDebouncedFn],
   )
 }

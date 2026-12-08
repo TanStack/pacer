@@ -1,5 +1,5 @@
-import { defineConfig } from 'tsdown'
 import react from '@vitejs/plugin-react'
+import { defineConfig } from 'tsdown'
 
 export default defineConfig({
   plugins: [react()],
@@ -20,10 +20,11 @@ export default defineConfig({
     './src/types/index.ts',
     './src/utils/index.ts',
   ],
-  format: ['esm', 'cjs'],
+  format: ['esm'],
+  target: 'es2022',
   unbundle: true,
   dts: true,
-  sourcemap: true,
+  sourcemap: false,
   clean: true,
   minify: false,
   fixedExtension: false,

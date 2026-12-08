@@ -1,5 +1,53 @@
 # @tanstack/pacer
 
+## 0.23.1
+
+### Patch Changes
+
+- [#273](https://github.com/TanStack/pacer/pull/273) [`9106856`](https://github.com/TanStack/pacer/commit/91068562cfd0c3107c9eed7496f0764c65921aa5) - Add Vue, Svelte, Lit, Alpine, Ember, and Octane adapters with reactive options, selected state, child subscriptions, lifecycle cleanup, state and value helpers, and framework guides and examples. Add Vue, Svelte, and Angular devtools integrations and a framework-independent Pacer plugin for the TanStack Devtools host. Update compatible dependencies while retaining TypeScript 6 and the workspace minimum release age.
+
+  Lit defaults inherit through the component subtree, including shadow roots, and update descendant utilities when provider options change.
+
+  Vue, Svelte, Lit, and Alpine selectors also refresh when their reactive inputs change without a utility store update.
+
+  Ember queues process initial items after rendering so their callbacks can update tracked state safely.
+
+  Keep callback-only hooks in React, Preact, and Octane. Vue, Svelte, Lit, Alpine, Ember, and Angular use the lifecycle-owned utility methods directly: `maybeExecute` for debouncing, throttling, and rate limiting, and `addItem` for batching. Angular users should replace `inject*Callback(...)` with the corresponding instance factory and call its method from event handlers. Avoid reading methods during field initialization when options depend on required inputs.
+
+- [#273](https://github.com/TanStack/pacer/pull/273) [`9106856`](https://github.com/TanStack/pacer/commit/91068562cfd0c3107c9eed7496f0764c65921aa5) - Preserve previous queue state snapshots when adding items. Queuer and AsyncQueuer now replace their items and timestamps arrays, allowing subscribers that select queue items to detect additions.
+
+## 0.23.0
+
+### Minor Changes
+
+- [#267](https://github.com/TanStack/pacer/pull/267) [`d01174b`](https://github.com/TanStack/pacer/commit/d01174ba33e0f3dfa5f0b9a46862b2041b33753d) - Target ES2022 and Node.js 20 with ESM-only packages and declarations. Stop publishing CommonJS, source files, and source maps while preserving existing subpath and browser/server exports. Update runtime dependencies, including the Preact Store selector-cache fix.
+
+- [#254](https://github.com/TanStack/pacer/pull/254) [`583e179`](https://github.com/TanStack/pacer/commit/583e179ab6b085713b59adaf7ea3a65062e20902) - breaking: rename `executeCount` to `executionCount` in `AsyncBatcherState` and `AsyncQueuerState` for consistency with all other utilities (`BatcherState`, `QueuerState`, `DebouncerState`, `ThrottlerState`, `RateLimiterState`, and `AsyncRetryerState` all use `executionCount`). The `getAbortSignal(executionCount?)` parameter on AsyncBatcher and AsyncQueuer is renamed accordingly. Pure rename, no behavior change — update any state selectors, `initialState` values, or callbacks reading `executeCount` to use `executionCount` (fixes [#253](https://github.com/TanStack/pacer/issues/253))
+
+  Also rename `AsyncQueuerState.settledCount` to `settleCount` to match the other async utilities. Update state selectors, `initialState`, and callbacks using the old name. Devtools now correctly calculates async queue reduction with both the new name and older Pacer releases. Async batch reduction includes failed items so mixed outcomes do not produce negative percentages. Correct framework examples to use the available state fields and methods.
+
+## 0.22.0
+
+### Minor Changes
+
+- Update package dependencies and migrate the devtools theme integration to the latest API. ([#245](https://github.com/TanStack/pacer/pull/245))
+
+### Patch Changes
+
+- fix(queuer): stop silently dropping falsy items (`0`, `''`, `false`) from AsyncQueuer processing, and stop throwing a TypeError when `null` items are added to AsyncQueuer or Queuer without a custom `getPriority` (fixes [#200](https://github.com/TanStack/pacer/issues/200)) ([#246](https://github.com/TanStack/pacer/pull/246))
+
+- fix(async-queuer): respect the `wait` period when `addItem` is called during active processing. `pendingTick` now stays true while executions or wait timers are pending (matching the sync Queuer's semantics), task errors no longer kill the processing chain or produce unhandled promise rejections during tick-driven processing, and `flush`/`flushAsBatch` restart the tick chain they interrupt (fixes [#188](https://github.com/TanStack/pacer/issues/188)) ([#246](https://github.com/TanStack/pacer/pull/246))
+
+- fix: async utility return types no longer double-wrap promises. `maybeExecute`, `flush`, `lastResult` state, and `onSuccess` callbacks on AsyncDebouncer, AsyncThrottler, and AsyncRateLimiter (and the `asyncDebounce`/`asyncThrottle`/`asyncRateLimit` helpers) now use `Awaited<ReturnType<TFn>>` instead of `ReturnType<TFn>`. The `useAsyncDebouncedCallback`, `useAsyncThrottledCallback`, and `useAsyncRateLimitedCallback` hooks in react-pacer and preact-pacer now return `Promise<Awaited<ReturnType<TFn>> | undefined>`, matching the angular adapter and the actual runtime behavior (fixes [#156](https://github.com/TanStack/pacer/issues/156)) ([#246](https://github.com/TanStack/pacer/pull/246))
+
+- fix: remove the devtools event-client integration from AsyncRetryer to fix unbounded memory growth (#198). Retryer instances are created per-execution by AsyncQueuer, AsyncDebouncer, AsyncThrottler, and AsyncRateLimiter, so every execution permanently accumulated a devtools event listener, a live instance in the devtools registry (keyed `"<key>-retryer-N"`, or `"undefined-retryer-N"` when the parent had no key), and queued devtools events — most visibly as a memory leak in Node.js. The devtools panel never consumed retryer events, so no devtools functionality is lost. The `key` option on AsyncRetryer remains as a plain identifier, and internal retryers now receive `asyncRetryerOptions` unmodified ([#246](https://github.com/TanStack/pacer/pull/246))
+
+## 0.21.1
+
+### Patch Changes
+
+- Allow standalone devtools panels to render without required TanStack Devtools props. ([#216](https://github.com/TanStack/pacer/pull/216))
+
 ## 0.21.0
 
 ### Minor Changes

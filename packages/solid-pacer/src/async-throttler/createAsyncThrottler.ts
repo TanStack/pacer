@@ -1,14 +1,16 @@
-import { createEffect, onCleanup } from 'solid-js'
 import { AsyncThrottler } from '@tanstack/pacer/async-throttler'
 import { shallow, useSelector } from '@tanstack/solid-store'
+import { createEffect, createRenderEffect, onCleanup, untrack } from 'solid-js'
 import { useDefaultPacerOptions } from '../provider/PacerProvider'
-import type { Store } from '@tanstack/solid-store'
-import type { Accessor, JSX } from 'solid-js'
-import type { AnyAsyncFunction } from '@tanstack/pacer/types'
+import { createPacerOptions } from '../utils/createPacerOptions'
 import type {
   AsyncThrottlerOptions,
   AsyncThrottlerState,
 } from '@tanstack/pacer/async-throttler'
+import type { AnyAsyncFunction } from '@tanstack/pacer/types'
+import type { Store } from '@tanstack/solid-store'
+import type { Accessor, JSX } from 'solid-js'
+import type { SolidPacerOptions } from '../types'
 
 export interface SolidAsyncThrottlerOptions<
   TFn extends AnyAsyncFunction,
@@ -25,6 +27,12 @@ export interface SolidAsyncThrottler<
   TFn extends AnyAsyncFunction,
   TSelected = {},
 > extends Omit<AsyncThrottler<TFn>, 'store'> {
+  options: AsyncThrottler<TFn>['options'] &
+    SolidAsyncThrottlerOptions<TFn, TSelected>
+  setOptions: (
+    options: Partial<SolidAsyncThrottlerOptions<TFn, TSelected>>,
+  ) => void
+
   /**
    * A Solid component that allows you to subscribe to the throttler state.
    *
@@ -99,18 +107,15 @@ export interface SolidAsyncThrottler<
  * updates and gives you full control over when your component tracks state changes.
  *
  * Available state properties:
- * - `canLeadingExecute`: Whether the throttler can execute on the leading edge
- * - `canTrailingExecute`: Whether the throttler can execute on the trailing edge
- * - `executionCount`: Number of function executions that have been completed
- * - `hasError`: Whether the last execution resulted in an error
+ * - `settleCount`: Number of function executions that have completed (success or error)
+ * - `errorCount`: Number of function executions that have resulted in errors
  * - `isPending`: Whether the throttler is waiting for the timeout to trigger execution
  * - `isExecuting`: Whether an async function execution is currently in progress
  * - `lastArgs`: The arguments from the most recent call to maybeExecute
- * - `lastError`: The error from the most recent failed execution (if any)
  * - `lastExecutionTime`: Timestamp of the last execution
  * - `lastResult`: The result from the most recent successful execution
  * - `nextExecutionTime`: Timestamp of the next allowed execution
- * - `status`: Current execution status ('disabled' | 'idle' | 'pending' | 'executing')
+ * - `status`: Current execution status ('disabled' | 'idle' | 'pending' | 'executing' | 'settled')
  *
  * ## Unmount behavior
  *
@@ -165,7 +170,7 @@ export interface SolidAsyncThrottler<
  *       console.error('API call failed:', error);
  *     }
  *   },
- *   (state) => ({ hasError: state.hasError, lastError: state.lastError })
+ *   (state) => ({ errorCount: state.errorCount })
  * );
  *
  * // Access the selected state (will be empty object {} unless selector provided)
@@ -177,18 +182,21 @@ export function createAsyncThrottler<
   TSelected = {},
 >(
   fn: TFn,
-  options: SolidAsyncThrottlerOptions<TFn, TSelected>,
+  options: SolidPacerOptions<SolidAsyncThrottlerOptions<TFn, TSelected>>,
   selector: (state: AsyncThrottlerState<TFn>) => TSelected = () =>
     ({}) as TSelected,
 ): SolidAsyncThrottler<TFn, TSelected> {
-  const mergedOptions = {
-    ...useDefaultPacerOptions().asyncThrottler,
-    ...options,
-  } as SolidAsyncThrottlerOptions<TFn, TSelected>
-  const asyncThrottler = new AsyncThrottler(
-    fn,
-    mergedOptions,
+  const mergedOptions = createPacerOptions<
+    SolidAsyncThrottlerOptions<TFn, TSelected>
+  >(options, () => useDefaultPacerOptions().asyncThrottler)
+  const asyncThrottler = untrack(
+    () => new AsyncThrottler(fn, mergedOptions()),
   ) as unknown as SolidAsyncThrottler<TFn, TSelected>
+
+  createRenderEffect(() => {
+    const latest = mergedOptions()
+    untrack(() => asyncThrottler.setOptions(latest))
+  })
 
   asyncThrottler.Subscribe = function Subscribe<TSelected>(props: {
     selector: (state: AsyncThrottlerState<TFn>) => TSelected
@@ -209,8 +217,9 @@ export function createAsyncThrottler<
 
   createEffect(() => {
     onCleanup(() => {
-      if (mergedOptions.onUnmount) {
-        mergedOptions.onUnmount(asyncThrottler)
+      const onUnmount = asyncThrottler.options.onUnmount
+      if (onUnmount) {
+        onUnmount(result)
       } else {
         asyncThrottler.cancel()
         asyncThrottler.abort()
@@ -218,8 +227,16 @@ export function createAsyncThrottler<
     })
   })
 
-  return {
+  const result = {
     ...asyncThrottler,
+    get options() {
+      return asyncThrottler.options
+    },
+    set options(value) {
+      asyncThrottler.options = value
+    },
     state,
   } as SolidAsyncThrottler<TFn, TSelected>
+
+  return result
 }

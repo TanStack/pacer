@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
 import { AsyncBatcher } from '@tanstack/pacer/async-batcher'
 import { shallow, useSelector } from '@tanstack/react-store'
+import { useEffect, useMemo, useState } from 'react'
 import { useDefaultPacerOptions } from '../provider/PacerProvider'
 import type {
   AsyncBatcherOptions,
@@ -111,7 +111,6 @@ export interface ReactAsyncBatcher<TValue, TSelected = {}> extends Omit<
  * - `isEmpty`: Whether the batcher has no items to process
  * - `isExecuting`: Whether a batch is currently being processed asynchronously
  * - `isPending`: Whether the batcher is waiting for the timeout to trigger batch processing
- * - `isRunning`: Whether the batcher is active and will process items automatically
  * - `items`: Array of items currently queued for batch processing
  * - `lastResult`: The result from the most recent batch execution
  * - `settleCount`: Number of batch executions that have completed (success or error)
@@ -248,7 +247,6 @@ export function useAsyncBatcher<TValue, TSelected = {}>(
       mergedOptions,
     ) as unknown as ReactAsyncBatcher<TValue, TSelected>
 
-    /* eslint-disable-next-line @eslint-react/component-hook-factories -- Subscribe attached once in useState lazy init; stable per instance */
     asyncBatcherInstance.Subscribe = function Subscribe<TSelected>(props: {
       selector: (state: AsyncBatcherState<TValue>) => TSelected
       children: ((state: TSelected) => ReactNode) | ReactNode
@@ -284,11 +282,10 @@ export function useAsyncBatcher<TValue, TSelected = {}>(
   const state = useSelector(asyncBatcher.store, selector, { compare: shallow })
 
   return useMemo(
-    () =>
-      ({
-        ...asyncBatcher,
-        state,
-      }) as ReactAsyncBatcher<TValue, TSelected>, // omit `store` in favor of `state`
+    () => ({
+      ...asyncBatcher,
+      state,
+    }), // omit `store` in favor of `state`
     [asyncBatcher, state],
   )
 }

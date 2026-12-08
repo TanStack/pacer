@@ -1,4 +1,13 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  expectTypeOf,
+  it,
+  vi,
+} from 'vitest'
+import { getPacerDevtoolsInstance } from '../src'
 import { AsyncRateLimiter, asyncRateLimit } from '../src/async-rate-limiter'
 
 describe('AsyncRateLimiter', () => {
@@ -765,8 +774,8 @@ describe('asyncRateLimit', () => {
   describe('getAbortSignal', () => {
     it('should be available as an instance method', () => {
       const rateLimiter = new AsyncRateLimiter(
-        async () => {
-          return 'result'
+        () => {
+          return Promise.resolve('result')
         },
         { limit: 5, window: 1000 },
       )
@@ -774,5 +783,94 @@ describe('asyncRateLimit', () => {
       expect(typeof rateLimiter.getAbortSignal).toBe('function')
       expect(rateLimiter.getAbortSignal()).toBeNull()
     })
+  })
+})
+
+describe('AsyncRateLimiter internal retryer devtools registration', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('should not register internal retryers with or without a key', async () => {
+    const rateLimiter = new AsyncRateLimiter(
+      (value: string) => Promise.resolve(value),
+      { limit: 5, window: 1000 },
+    )
+
+    await rateLimiter.maybeExecute('test')
+
+    expect(getPacerDevtoolsInstance('undefined-retryer-1')).toBeUndefined()
+
+    const keyedRateLimiter = new AsyncRateLimiter(
+      (value: string) => Promise.resolve(value),
+      { limit: 5, window: 1000, key: 'my-rate-limiter' },
+    )
+
+    await keyedRateLimiter.maybeExecute('test')
+
+    expect(
+      getPacerDevtoolsInstance('my-rate-limiter-retryer-1'),
+    ).toBeUndefined()
+  })
+})
+
+describe('AsyncRateLimiter concurrent execution state', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('should keep isExecuting true until all overlapping executions settle', async () => {
+    const resolvers: Array<() => void> = []
+    const rateLimiter = new AsyncRateLimiter(
+      (value: string) => {
+        return new Promise<string>((resolve) => {
+          resolvers.push(() => resolve(value))
+        })
+      },
+      { limit: 5, window: 1000 },
+    )
+
+    const p1 = rateLimiter.maybeExecute('one')
+    const p2 = rateLimiter.maybeExecute('two')
+    expect(rateLimiter.store.state.isExecuting).toBe(true)
+
+    resolvers.shift()!()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(rateLimiter.store.state.isExecuting).toBe(true) // second still in flight
+
+    resolvers.shift()!()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(rateLimiter.store.state.isExecuting).toBe(false)
+
+    await Promise.all([p1, p2])
+  })
+})
+
+describe('AsyncRateLimiter return type inference', () => {
+  it('should resolve to the awaited return type, not a nested promise', () => {
+    const rateLimiter = new AsyncRateLimiter(
+      (value: string) => Promise.resolve(value),
+      { limit: 5, window: 1000 },
+    )
+    expectTypeOf(rateLimiter.maybeExecute).returns.toEqualTypeOf<
+      Promise<string | undefined>
+    >()
+    expectTypeOf(rateLimiter.store.state.lastResult).toEqualTypeOf<
+      string | undefined
+    >()
+
+    const rateLimited = asyncRateLimit(
+      (value: string) => Promise.resolve(value),
+      { limit: 5, window: 1000 },
+    )
+    expectTypeOf(rateLimited).returns.toEqualTypeOf<
+      Promise<string | undefined>
+    >()
   })
 })

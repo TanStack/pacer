@@ -1,10 +1,12 @@
 import { Batcher } from '@tanstack/pacer/batcher'
 import { shallow, useSelector } from '@tanstack/solid-store'
-import { createEffect, onCleanup } from 'solid-js'
+import { createEffect, createRenderEffect, onCleanup, untrack } from 'solid-js'
 import { useDefaultPacerOptions } from '../provider/PacerProvider'
+import { createPacerOptions } from '../utils/createPacerOptions'
+import type { BatcherOptions, BatcherState } from '@tanstack/pacer/batcher'
 import type { Store } from '@tanstack/solid-store'
 import type { Accessor, JSX } from 'solid-js'
-import type { BatcherOptions, BatcherState } from '@tanstack/pacer/batcher'
+import type { SolidPacerOptions } from '../types'
 
 export interface SolidBatcherOptions<
   TValue,
@@ -21,6 +23,9 @@ export interface SolidBatcher<TValue, TSelected = {}> extends Omit<
   Batcher<TValue>,
   'store'
 > {
+  options: Batcher<TValue>['options'] & SolidBatcherOptions<TValue, TSelected>
+  setOptions: (options: Partial<SolidBatcherOptions<TValue, TSelected>>) => void
+
   /**
    * A Solid component that allows you to subscribe to the batcher state.
    *
@@ -28,9 +33,9 @@ export interface SolidBatcher<TValue, TSelected = {}> extends Omit<
    * deep in your component tree without needing to pass a selector to the hook.
    *
    * @example
-   * <batcher.Subscribe selector={(state) => ({ size: state.size, isRunning: state.isRunning })}>
+   * <batcher.Subscribe selector={(state) => ({ size: state.size, isPending: state.isPending })}>
    *   {(state) => (
-   *     <div>Batch: {state().size} items, {state().isRunning ? 'Processing' : 'Idle'}</div>
+   *     <div>Batch: {state().size} items, {state().isPending ? 'Pending' : 'Idle'}</div>
    *   )}
    * </batcher.Subscribe>
    */
@@ -90,7 +95,6 @@ export interface SolidBatcher<TValue, TSelected = {}> extends Omit<
  *
  * Available state properties:
  * - `executionCount`: Number of batch executions that have been completed
- * - `isRunning`: Whether the batcher is currently running (not stopped)
  * - `items`: Array of items currently queued for batching
  * - `totalItemsProcessed`: Total number of individual items that have been processed across all batches
  *
@@ -123,11 +127,11 @@ export interface SolidBatcher<TValue, TSelected = {}> extends Omit<
  *   }
  * );
  *
- * // Opt-in to track items or isRunning changes (optimized for UI updates)
+ * // Opt-in to track items or isPending changes (optimized for UI updates)
  * const batcher = createBatcher(
  *   (items) => console.log('Processing batch:', items),
  *   { maxSize: 5, wait: 2000 },
- *   (state) => ({ items: state.items, isRunning: state.isRunning })
+ *   (state) => ({ items: state.items, isPending: state.isPending })
  * );
  *
  * // Opt-in to track execution metrics changes (optimized for tracking progress)
@@ -145,27 +149,30 @@ export interface SolidBatcher<TValue, TSelected = {}> extends Omit<
  * batcher.addItem('task2');
  *
  * // Control the batcher
- * batcher.stop();  // Pause processing
- * batcher.start(); // Resume processing
+ * batcher.cancel(); // Cancel the pending timer; queued items are retained
+ * batcher.flush();  // Process queued items immediately
  *
  * // Access the selected state (will be empty object {} unless selector provided)
- * const { items, isRunning } = batcher.state();
+ * const { items, isPending } = batcher.state();
  * ```
  */
 export function createBatcher<TValue, TSelected = {}>(
   fn: (items: Array<TValue>) => void,
-  options: SolidBatcherOptions<TValue, TSelected> = {},
+  options: SolidPacerOptions<SolidBatcherOptions<TValue, TSelected>> = {},
   selector: (state: BatcherState<TValue>) => TSelected = () =>
     ({}) as TSelected,
 ): SolidBatcher<TValue, TSelected> {
-  const mergedOptions = {
-    ...useDefaultPacerOptions().batcher,
-    ...options,
-  } as SolidBatcherOptions<TValue, TSelected>
-  const batcher = new Batcher(fn, mergedOptions) as unknown as SolidBatcher<
-    TValue,
-    TSelected
-  >
+  const mergedOptions = createPacerOptions<
+    SolidBatcherOptions<TValue, TSelected>
+  >(options, () => useDefaultPacerOptions().batcher)
+  const batcher = untrack(
+    () => new Batcher(fn, mergedOptions()),
+  ) as unknown as SolidBatcher<TValue, TSelected>
+
+  createRenderEffect(() => {
+    const latest = mergedOptions()
+    untrack(() => batcher.setOptions(latest))
+  })
 
   batcher.Subscribe = function Subscribe<TSelected>(props: {
     selector: (state: BatcherState<TValue>) => TSelected
@@ -184,16 +191,25 @@ export function createBatcher<TValue, TSelected = {}>(
 
   createEffect(() => {
     onCleanup(() => {
-      if (mergedOptions.onUnmount) {
-        mergedOptions.onUnmount(batcher)
+      const onUnmount = batcher.options.onUnmount
+      if (onUnmount) {
+        onUnmount(result)
       } else {
         batcher.cancel()
       }
     })
   })
 
-  return {
+  const result = {
     ...batcher,
+    get options() {
+      return batcher.options
+    },
+    set options(value) {
+      batcher.options = value
+    },
     state,
   } as SolidBatcher<TValue, TSelected>
+
+  return result
 }

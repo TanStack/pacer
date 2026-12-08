@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useState } from 'preact/hooks'
 import { AsyncBatcher } from '@tanstack/pacer/async-batcher'
 import { shallow, useSelector } from '@tanstack/preact-store'
+import { useEffect, useMemo, useState } from 'preact/hooks'
 import { useDefaultPacerOptions } from '../provider/PacerProvider'
-import type { Store } from '@tanstack/preact-store'
 import type {
   AsyncBatcherOptions,
   AsyncBatcherState,
 } from '@tanstack/pacer/async-batcher'
+import type { Store } from '@tanstack/preact-store'
 import type { ComponentChildren } from 'preact'
 
 export interface PreactAsyncBatcherOptions<
@@ -111,7 +111,6 @@ export interface PreactAsyncBatcher<TValue, TSelected = {}> extends Omit<
  * - `isEmpty`: Whether the batcher has no items to process
  * - `isExecuting`: Whether a batch is currently being processed asynchronously
  * - `isPending`: Whether the batcher is waiting for the timeout to trigger batch processing
- * - `isRunning`: Whether the batcher is active and will process items automatically
  * - `items`: Array of items currently queued for batch processing
  * - `lastResult`: The result from the most recent batch execution
  * - `settleCount`: Number of batch executions that have completed (success or error)
@@ -283,11 +282,10 @@ export function useAsyncBatcher<TValue, TSelected = {}>(
   const state = useSelector(asyncBatcher.store, selector, { compare: shallow })
 
   return useMemo(
-    () =>
-      ({
-        ...asyncBatcher,
-        state,
-      }) as PreactAsyncBatcher<TValue, TSelected>, // omit `store` in favor of `state`
+    () => ({
+      ...asyncBatcher,
+      state,
+    }), // omit `store` in favor of `state`
     [asyncBatcher, state],
   )
 }

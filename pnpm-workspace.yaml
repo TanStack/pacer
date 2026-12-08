@@ -1,7 +1,48 @@
 cleanupUnusedCatalogs: true
 linkWorkspacePackages: true
 preferWorkspacePackages: true
+blockExoticSubdeps: true
+trustPolicy: 'no-downgrade'
+trustPolicyExclude:
+  - chokidar@4.0.3 # Ember build tooling; same pinned exception as Hotkeys.
+  - semver@6.3.1
+  - semver@5.7.2 # Legacy Ember tooling; same pinned exception as Hotkeys.
 
 packages:
   - 'examples/**/*'
   - 'packages/*'
+
+overrides:
+  '@tanstack/vue-pacer-devtools': 'workspace:*'
+  '@tanstack/svelte-pacer-devtools': 'workspace:*'
+  '@tanstack/angular-pacer-devtools': 'workspace:*'
+  '@tanstack/octane-pacer': 'workspace:*'
+  '@tanstack/ember-pacer': 'workspace:*'
+  '@tanstack/lit-pacer': 'workspace:*'
+  '@tanstack/alpine-pacer': 'workspace:*'
+  '@tanstack/vue-pacer': 'workspace:*'
+  '@tanstack/svelte-pacer': 'workspace:*'
+  '@tanstack/angular-pacer': 'workspace:*'
+  '@tanstack/pacer': 'workspace:*'
+  '@tanstack/pacer-devtools': 'workspace:*'
+  '@tanstack/pacer-lite': 'workspace:*'
+  '@tanstack/preact-pacer': 'workspace:*'
+  '@tanstack/preact-pacer-devtools': 'workspace:*'
+  '@tanstack/react-pacer': 'workspace:*'
+  '@tanstack/react-pacer-devtools': 'workspace:*'
+  '@tanstack/solid-pacer': 'workspace:*'
+  '@tanstack/solid-pacer-devtools': 'workspace:*'
+
+allowBuilds:
+  vue-demi: true
+  # root dependency
+  nx: true
+  unrs-resolver: false # not directly required for build
+  esbuild: true
+
+  # @angular/build
+  '@parcel/watcher': false # optional dep of @angular/build
+  lmdb: false # optional dep of @angular/build
+  msgpackr-extract: false # optional dep of @angular/build
+
+minimumReleaseAge: 1440

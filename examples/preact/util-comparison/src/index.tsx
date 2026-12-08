@@ -1,13 +1,13 @@
-import { useState } from 'preact/hooks'
-import { render } from 'preact'
-import type { JSX } from 'preact'
-import { useDebouncer } from '@tanstack/preact-pacer/debouncer'
-import { useThrottler } from '@tanstack/preact-pacer/throttler'
-import { useRateLimiter } from '@tanstack/preact-pacer/rate-limiter'
-import { QueuerState, useQueuer } from '@tanstack/preact-pacer/queuer'
-import { BatcherState, useBatcher } from '@tanstack/preact-pacer/batcher'
-import { pacerDevtoolsPlugin } from '@tanstack/preact-pacer-devtools'
 import { TanStackDevtools } from '@tanstack/preact-devtools'
+import { pacerDevtoolsPlugin } from '@tanstack/preact-pacer-devtools'
+import { BatcherState, useBatcher } from '@tanstack/preact-pacer/batcher'
+import { useDebouncer } from '@tanstack/preact-pacer/debouncer'
+import { QueuerState, useQueuer } from '@tanstack/preact-pacer/queuer'
+import { useRateLimiter } from '@tanstack/preact-pacer/rate-limiter'
+import { useThrottler } from '@tanstack/preact-pacer/throttler'
+import { render } from 'preact'
+import { useState } from 'preact/hooks'
+import type { TargetedEvent } from 'preact'
 
 function ComparisonApp() {
   const [currentValue, setCurrentValue] = useState(50)
@@ -80,7 +80,7 @@ function ComparisonApp() {
     // (state) => state,
   )
 
-  function handleRangeChange(e: JSX.TargetedEvent<HTMLInputElement>) {
+  function handleRangeChange(e: TargetedEvent<HTMLInputElement>) {
     const newValue = parseInt(e.currentTarget.value, 10)
     setCurrentValue(newValue)
     setInstantExecutionCount((c) => c + 1)
@@ -314,7 +314,7 @@ function ComparisonApp() {
                       min="0"
                       max="100"
                       value={utility.value}
-                      readOnly
+                      disabled
                       style={{
                         width: '100%',
                         margin: '2px 0',
@@ -445,18 +445,9 @@ function ComparisonApp() {
           ))}
         </div>
       </div>
-      <TanStackDevtools
-        eventBusConfig={{
-          debug: false,
-        }}
-        plugins={[pacerDevtoolsPlugin()]}
-      />
     </div>
   )
 }
-
-const root = document.getElementById('root')!
-render(<ComparisonApp />, root)
 
 // Warning icon SVG
 const WarningIcon = ({ size = 16 }: { size?: number }) => (
@@ -489,4 +480,16 @@ const SuccessIcon = ({ size = 16 }: { size?: number }) => (
     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
     <polyline points="22,4 12,14.01 9,11.01" />
   </svg>
+)
+
+const root = document.getElementById('root')!
+render(
+  <>
+    <ComparisonApp />
+    <TanStackDevtools
+      eventBusConfig={{ debug: false }}
+      plugins={[pacerDevtoolsPlugin()]}
+    />
+  </>,
+  root,
 )

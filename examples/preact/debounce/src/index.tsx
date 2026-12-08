@@ -1,7 +1,7 @@
-import { useCallback, useState } from 'preact/hooks'
-import { render } from 'preact'
-import type { JSX } from 'preact'
 import { debounce } from '@tanstack/preact-pacer/debouncer'
+import { render } from 'preact'
+import { useCallback, useState } from 'preact/hooks'
+import type { TargetedEvent } from 'preact'
 
 function App1() {
   // Use your state management library of choice
@@ -60,7 +60,7 @@ function App2() {
     [],
   )
 
-  function handleSearchChange(e: JSX.TargetedEvent<HTMLInputElement>) {
+  function handleSearchChange(e: TargetedEvent<HTMLInputElement>) {
     const newValue = e.currentTarget.value
     setSearchText(newValue)
     debouncedSetSearch(newValue)
@@ -107,7 +107,7 @@ function App3() {
     [],
   )
 
-  function handleRangeChange(e: JSX.TargetedEvent<HTMLInputElement>) {
+  function handleRangeChange(e: TargetedEvent<HTMLInputElement>) {
     const newValue = parseInt(e.currentTarget.value, 10)
     setInstantValue(newValue)
     debouncedSetValue(newValue)
@@ -138,7 +138,7 @@ function App3() {
             min="0"
             max="100"
             value={debouncedValue}
-            readOnly
+            disabled
             style={{ width: '100%' }}
           />
           <span>{debouncedValue}</span>

@@ -1,0 +1,23 @@
+{
+  "name": "@tanstack/pacer-example-vue-use-debouncer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=3005",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:types": "vue-tsc --noEmit",
+    "test:e2e": "PLAYWRIGHT_TEST_DIR=$PWD/tests/e2e playwright test --config ../../../playwright.config.ts"
+  },
+  "dependencies": {
+    "@tanstack/vue-devtools": "^0.2.28",
+    "@tanstack/vue-pacer": "workspace:*",
+    "@tanstack/vue-pacer-devtools": "workspace:*",
+    "vue": "^3.5.45"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.11",
+    "vite": "^8.3.8",
+    "vue-tsc": "^3.3.14"
+  }
+}

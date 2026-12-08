@@ -1,5 +1,5 @@
-import { defineConfig } from 'tsdown'
 import preact from '@preact/preset-vite'
+import { defineConfig } from 'tsdown'
 
 export default defineConfig({
   // Disable Prefresh for library builds. The consuming app's Vite dev server
@@ -23,10 +23,11 @@ export default defineConfig({
     './src/types/index.ts',
     './src/utils/index.ts',
   ],
-  format: ['esm', 'cjs'],
+  format: ['esm'],
+  target: 'es2022',
   unbundle: true,
   dts: true,
-  sourcemap: true,
+  sourcemap: false,
   clean: true,
   minify: false,
   fixedExtension: false,

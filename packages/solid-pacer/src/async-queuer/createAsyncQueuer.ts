@@ -1,13 +1,15 @@
 import { AsyncQueuer } from '@tanstack/pacer/async-queuer'
 import { shallow, useSelector } from '@tanstack/solid-store'
-import { createEffect, onCleanup } from 'solid-js'
+import { createEffect, createRenderEffect, onCleanup, untrack } from 'solid-js'
 import { useDefaultPacerOptions } from '../provider/PacerProvider'
-import type { Store } from '@tanstack/solid-store'
-import type { Accessor, JSX } from 'solid-js'
+import { createPacerOptions } from '../utils/createPacerOptions'
 import type {
   AsyncQueuerOptions,
   AsyncQueuerState,
 } from '@tanstack/pacer/async-queuer'
+import type { Store } from '@tanstack/solid-store'
+import type { Accessor, JSX } from 'solid-js'
+import type { SolidPacerOptions } from '../types'
 
 export interface SolidAsyncQueuerOptions<
   TValue,
@@ -24,6 +26,12 @@ export interface SolidAsyncQueuer<TValue, TSelected = {}> extends Omit<
   AsyncQueuer<TValue>,
   'store'
 > {
+  options: AsyncQueuer<TValue>['options'] &
+    SolidAsyncQueuerOptions<TValue, TSelected>
+  setOptions: (
+    options: Partial<SolidAsyncQueuerOptions<TValue, TSelected>>,
+  ) => void
+
   /**
    * A Solid component that allows you to subscribe to the queuer state.
    *
@@ -31,9 +39,9 @@ export interface SolidAsyncQueuer<TValue, TSelected = {}> extends Omit<
    * deep in your component tree without needing to pass a selector to the hook.
    *
    * @example
-   * <queuer.Subscribe selector={(state) => ({ pendingItems: state.pendingItems, activeItems: state.activeItems })}>
+   * <queuer.Subscribe selector={(state) => ({ items: state.items, activeItems: state.activeItems })}>
    *   {(state) => (
-   *     <div>Pending: {state().pendingItems.length}, Active: {state().activeItems.length}</div>
+   *     <div>Pending: {state().items.length}, Active: {state().activeItems.length}</div>
    *   )}
    * </queuer.Subscribe>
    */
@@ -103,7 +111,7 @@ export interface SolidAsyncQueuer<TValue, TSelected = {}> extends Omit<
  * - `activeItems`: Array of items currently being processed
  * - `errorCount`: Number of items that failed processing
  * - `isRunning`: Whether the queuer is currently running (not stopped)
- * - `pendingItems`: Array of items waiting to be processed
+ * - `items`: Array of items waiting to be processed
  * - `rejectionCount`: Number of items that were rejected (expired or failed validation)
  * - `settleCount`: Number of items that have completed processing (successful or failed)
  * - `successCount`: Number of items that were processed successfully
@@ -151,7 +159,7 @@ export interface SolidAsyncQueuer<TValue, TSelected = {}> extends Omit<
  *   async (item) => await fetchData(item),
  *   { concurrency: 2, started: true },
  *   (state) => ({
- *     pendingItems: state.pendingItems,
+ *     items: state.items,
  *     activeItems: state.activeItems,
  *     isRunning: state.isRunning
  *   })
@@ -175,23 +183,26 @@ export interface SolidAsyncQueuer<TValue, TSelected = {}> extends Omit<
  * asyncQueuer.start();
  *
  * // Access the selected state (will be empty object {} unless selector provided)
- * const { pendingItems, activeItems } = asyncQueuer.state();
+ * const { items, activeItems } = asyncQueuer.state();
  * ```
  */
 export function createAsyncQueuer<TValue, TSelected = {}>(
   fn: (value: TValue) => Promise<any>,
-  options: SolidAsyncQueuerOptions<TValue, TSelected> = {},
+  options: SolidPacerOptions<SolidAsyncQueuerOptions<TValue, TSelected>> = {},
   selector: (state: AsyncQueuerState<TValue>) => TSelected = () =>
     ({}) as TSelected,
 ): SolidAsyncQueuer<TValue, TSelected> {
-  const mergedOptions = {
-    ...useDefaultPacerOptions().asyncQueuer,
-    ...options,
-  } as SolidAsyncQueuerOptions<TValue, TSelected>
-  const asyncQueuer = new AsyncQueuer<TValue>(
-    fn,
-    mergedOptions,
+  const mergedOptions = createPacerOptions<
+    SolidAsyncQueuerOptions<TValue, TSelected>
+  >(options, () => useDefaultPacerOptions().asyncQueuer)
+  const asyncQueuer = untrack(
+    () => new AsyncQueuer<TValue>(fn, mergedOptions()),
   ) as unknown as SolidAsyncQueuer<TValue, TSelected>
+
+  createRenderEffect(() => {
+    const latest = mergedOptions()
+    untrack(() => asyncQueuer.setOptions(latest))
+  })
 
   asyncQueuer.Subscribe = function Subscribe<TSelected>(props: {
     selector: (state: AsyncQueuerState<TValue>) => TSelected
@@ -210,8 +221,9 @@ export function createAsyncQueuer<TValue, TSelected = {}>(
 
   createEffect(() => {
     onCleanup(() => {
-      if (mergedOptions.onUnmount) {
-        mergedOptions.onUnmount(asyncQueuer)
+      const onUnmount = asyncQueuer.options.onUnmount
+      if (onUnmount) {
+        onUnmount(result)
       } else {
         asyncQueuer.stop()
         asyncQueuer.abort()
@@ -219,8 +231,16 @@ export function createAsyncQueuer<TValue, TSelected = {}>(
     })
   })
 
-  return {
+  const result = {
     ...asyncQueuer,
+    get options() {
+      return asyncQueuer.options
+    },
+    set options(value) {
+      asyncQueuer.options = value
+    },
     state,
   } as SolidAsyncQueuer<TValue, TSelected> // omit `store` in favor of `state`
+
+  return result
 }

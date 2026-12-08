@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useState } from 'preact/hooks'
 import { AsyncQueuer } from '@tanstack/pacer/async-queuer'
 import { shallow, useSelector } from '@tanstack/preact-store'
+import { useEffect, useMemo, useState } from 'preact/hooks'
 import { useDefaultPacerOptions } from '../provider/PacerProvider'
-import type { Store } from '@tanstack/preact-store'
 import type {
   AsyncQueuerOptions,
   AsyncQueuerState,
 } from '@tanstack/pacer/async-queuer'
+import type { Store } from '@tanstack/preact-store'
 import type { ComponentChildren } from 'preact'
 
 export interface PreactAsyncQueuerOptions<
@@ -111,7 +111,7 @@ export interface PreactAsyncQueuer<TValue, TSelected = {}> extends Omit<
  * - `lastResult`: The result from the most recent task execution
  * - `pendingTick`: Whether the queuer has a pending timeout for processing the next item
  * - `rejectionCount`: Number of items that have been rejected from being added
- * - `settledCount`: Number of task executions that have completed (success or error)
+ * - `settleCount`: Number of task executions that have completed (success or error)
  * - `size`: Number of items currently in the queue
  * - `status`: Current processing status ('idle' | 'running' | 'stopped')
  * - `successCount`: Number of task executions that have completed successfully
@@ -193,7 +193,7 @@ export interface PreactAsyncQueuer<TValue, TSelected = {}> extends Omit<
  *   (state) => ({
  *     successCount: state.successCount,
  *     errorCount: state.errorCount,
- *     settledCount: state.settledCount,
+ *     settleCount: state.settleCount,
  *     expirationCount: state.expirationCount,
  *     rejectionCount: state.rejectionCount
  *   })
@@ -283,11 +283,10 @@ export function useAsyncQueuer<TValue, TSelected = {}>(
   const state = useSelector(asyncQueuer.store, selector, { compare: shallow })
 
   return useMemo(
-    () =>
-      ({
-        ...asyncQueuer,
-        state,
-      }) as PreactAsyncQueuer<TValue, TSelected>, // omit `store` in favor of `state`
+    () => ({
+      ...asyncQueuer,
+      state,
+    }), // omit `store` in favor of `state`
     [asyncQueuer, state],
   )
 }

@@ -1,6 +1,6 @@
+import { batch } from '@tanstack/solid-pacer/batcher'
 import { For, createSignal } from 'solid-js'
 import { render } from 'solid-js/web'
-import { batch } from '@tanstack/solid-pacer/batcher'
 
 function App1() {
   const [batchItems, setBatchItems] = createSignal<Array<number>>([])
@@ -26,7 +26,7 @@ function App1() {
 
   return (
     <div>
-      <h1>TanStack Pacer batcher Example 1</h1>
+      <h1>TanStack Pacer batcher Example</h1>
       <div>Batch Items: {batchItems().join(', ')}</div>
       <div>
         Processed Batches:{' '}

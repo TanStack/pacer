@@ -1,14 +1,16 @@
 import { Throttler } from '@tanstack/pacer/throttler'
-import { createEffect, onCleanup } from 'solid-js'
 import { shallow, useSelector } from '@tanstack/solid-store'
+import { createEffect, createRenderEffect, onCleanup, untrack } from 'solid-js'
 import { useDefaultPacerOptions } from '../provider/PacerProvider'
-import type { Store } from '@tanstack/solid-store'
-import type { Accessor, JSX } from 'solid-js'
-import type { AnyFunction } from '@tanstack/pacer/types'
+import { createPacerOptions } from '../utils/createPacerOptions'
 import type {
   ThrottlerOptions,
   ThrottlerState,
 } from '@tanstack/pacer/throttler'
+import type { AnyFunction } from '@tanstack/pacer/types'
+import type { Store } from '@tanstack/solid-store'
+import type { Accessor, JSX } from 'solid-js'
+import type { SolidPacerOptions } from '../types'
 
 export interface SolidThrottlerOptions<
   TFn extends AnyFunction,
@@ -25,6 +27,9 @@ export interface SolidThrottler<
   TFn extends AnyFunction,
   TSelected = {},
 > extends Omit<Throttler<TFn>, 'store'> {
+  options: Throttler<TFn>['options'] & SolidThrottlerOptions<TFn, TSelected>
+  setOptions: (options: Partial<SolidThrottlerOptions<TFn, TSelected>>) => void
+
   /**
    * A Solid component that allows you to subscribe to the throttler state.
    *
@@ -89,8 +94,6 @@ export interface SolidThrottler<
  * updates and gives you full control over when your component tracks state changes.
  *
  * Available state properties:
- * - `canLeadingExecute`: Whether the throttler can execute on the leading edge
- * - `canTrailingExecute`: Whether the throttler can execute on the trailing edge
  * - `executionCount`: Number of function executions that have been completed
  * - `isPending`: Whether the throttler is waiting for the timeout to trigger execution
  * - `lastArgs`: The arguments from the most recent call to maybeExecute
@@ -158,17 +161,20 @@ export interface SolidThrottler<
  */
 export function createThrottler<TFn extends AnyFunction, TSelected = {}>(
   fn: TFn,
-  options: SolidThrottlerOptions<TFn, TSelected>,
+  options: SolidPacerOptions<SolidThrottlerOptions<TFn, TSelected>>,
   selector: (state: ThrottlerState<TFn>) => TSelected = () => ({}) as TSelected,
 ): SolidThrottler<TFn, TSelected> {
-  const mergedOptions = {
-    ...useDefaultPacerOptions().throttler,
-    ...options,
-  } as SolidThrottlerOptions<TFn, TSelected>
-  const asyncThrottler = new Throttler<TFn>(
-    fn,
-    mergedOptions,
+  const mergedOptions = createPacerOptions<
+    SolidThrottlerOptions<TFn, TSelected>
+  >(options, () => useDefaultPacerOptions().throttler)
+  const asyncThrottler = untrack(
+    () => new Throttler<TFn>(fn, mergedOptions()),
   ) as unknown as SolidThrottler<TFn, TSelected>
+
+  createRenderEffect(() => {
+    const latest = mergedOptions()
+    untrack(() => asyncThrottler.setOptions(latest))
+  })
 
   asyncThrottler.Subscribe = function Subscribe<TSelected>(props: {
     selector: (state: ThrottlerState<TFn>) => TSelected
@@ -189,16 +195,25 @@ export function createThrottler<TFn extends AnyFunction, TSelected = {}>(
 
   createEffect(() => {
     onCleanup(() => {
-      if (mergedOptions.onUnmount) {
-        mergedOptions.onUnmount(asyncThrottler)
+      const onUnmount = asyncThrottler.options.onUnmount
+      if (onUnmount) {
+        onUnmount(result)
       } else {
         asyncThrottler.cancel()
       }
     })
   })
 
-  return {
+  const result = {
     ...asyncThrottler,
+    get options() {
+      return asyncThrottler.options
+    },
+    set options(value) {
+      asyncThrottler.options = value
+    },
     state,
   } as SolidThrottler<TFn, TSelected> // omit `store` in favor of `state`
+
+  return result
 }

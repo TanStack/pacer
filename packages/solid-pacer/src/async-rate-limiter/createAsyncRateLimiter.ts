@@ -1,14 +1,16 @@
 import { AsyncRateLimiter } from '@tanstack/pacer/async-rate-limiter'
-import { createEffect, onCleanup } from 'solid-js'
 import { shallow, useSelector } from '@tanstack/solid-store'
+import { createEffect, createRenderEffect, onCleanup, untrack } from 'solid-js'
 import { useDefaultPacerOptions } from '../provider/PacerProvider'
-import type { Store } from '@tanstack/solid-store'
-import type { Accessor, JSX } from 'solid-js'
-import type { AnyAsyncFunction } from '@tanstack/pacer/types'
+import { createPacerOptions } from '../utils/createPacerOptions'
 import type {
   AsyncRateLimiterOptions,
   AsyncRateLimiterState,
 } from '@tanstack/pacer/async-rate-limiter'
+import type { AnyAsyncFunction } from '@tanstack/pacer/types'
+import type { Store } from '@tanstack/solid-store'
+import type { Accessor, JSX } from 'solid-js'
+import type { SolidPacerOptions } from '../types'
 
 export interface SolidAsyncRateLimiterOptions<
   TFn extends AnyAsyncFunction,
@@ -25,6 +27,12 @@ export interface SolidAsyncRateLimiter<
   TFn extends AnyAsyncFunction,
   TSelected = {},
 > extends Omit<AsyncRateLimiter<TFn>, 'store'> {
+  options: AsyncRateLimiter<TFn>['options'] &
+    SolidAsyncRateLimiterOptions<TFn, TSelected>
+  setOptions: (
+    options: Partial<SolidAsyncRateLimiterOptions<TFn, TSelected>>,
+  ) => void
+
   /**
    * A Solid component that allows you to subscribe to the rate limiter state.
    *
@@ -112,16 +120,16 @@ export interface SolidAsyncRateLimiter<
  * tracking by providing a selector function or using the `Subscribe` component. This prevents unnecessary
  * updates and gives you full control over when your component tracks state changes.
  *
+ * Use `getRemainingInWindow()` and `getMsUntilNextWindow()` for current window capacity and timing.
+ *
  * Available state properties:
- * - `currentWindowStart`: Timestamp when the current window started
- * - `executionCount`: Number of function executions that have been completed
- * - `hasError`: Whether the last execution resulted in an error
+ * - `executionTimes`: Timestamps of executions tracked for the current window
+ * - `isExceeded`: Whether the rate limit has been reached
+ * - `settleCount`: Number of function executions that have completed (success or error)
+ * - `errorCount`: Number of function executions that have resulted in errors
  * - `isExecuting`: Whether an async function execution is currently in progress
- * - `lastError`: The error from the most recent failed execution (if any)
  * - `lastResult`: The result from the most recent successful execution
- * - `nextWindowTime`: Timestamp when the next window begins
  * - `rejectionCount`: Number of function calls that were rejected due to rate limiting
- * - `remainingInWindow`: Number of executions remaining in the current window
  *
  * ## Unmount behavior
  *
@@ -222,18 +230,21 @@ export function createAsyncRateLimiter<
   TSelected = {},
 >(
   fn: TFn,
-  options: SolidAsyncRateLimiterOptions<TFn, TSelected>,
+  options: SolidPacerOptions<SolidAsyncRateLimiterOptions<TFn, TSelected>>,
   selector: (state: AsyncRateLimiterState<TFn>) => TSelected = () =>
     ({}) as TSelected,
 ): SolidAsyncRateLimiter<TFn, TSelected> {
-  const mergedOptions = {
-    ...useDefaultPacerOptions().asyncRateLimiter,
-    ...options,
-  } as SolidAsyncRateLimiterOptions<TFn, TSelected>
-  const asyncRateLimiter = new AsyncRateLimiter<TFn>(
-    fn,
-    mergedOptions,
+  const mergedOptions = createPacerOptions<
+    SolidAsyncRateLimiterOptions<TFn, TSelected>
+  >(options, () => useDefaultPacerOptions().asyncRateLimiter)
+  const asyncRateLimiter = untrack(
+    () => new AsyncRateLimiter<TFn>(fn, mergedOptions()),
   ) as unknown as SolidAsyncRateLimiter<TFn, TSelected>
+
+  createRenderEffect(() => {
+    const latest = mergedOptions()
+    untrack(() => asyncRateLimiter.setOptions(latest))
+  })
 
   asyncRateLimiter.Subscribe = function Subscribe<TSelected>(props: {
     selector: (state: AsyncRateLimiterState<TFn>) => TSelected
@@ -254,16 +265,25 @@ export function createAsyncRateLimiter<
 
   createEffect(() => {
     onCleanup(() => {
-      if (mergedOptions.onUnmount) {
-        mergedOptions.onUnmount(asyncRateLimiter)
+      const onUnmount = asyncRateLimiter.options.onUnmount
+      if (onUnmount) {
+        onUnmount(result)
       } else {
         asyncRateLimiter.abort()
       }
     })
   })
 
-  return {
+  const result = {
     ...asyncRateLimiter,
+    get options() {
+      return asyncRateLimiter.options
+    },
+    set options(value) {
+      asyncRateLimiter.options = value
+    },
     state,
   } as SolidAsyncRateLimiter<TFn, TSelected>
+
+  return result
 }

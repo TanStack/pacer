@@ -1,5 +1,53 @@
 # @tanstack/react-pacer-devtools
 
+## 0.9.1
+
+### Patch Changes
+
+- [#273](https://github.com/TanStack/pacer/pull/273) [`9106856`](https://github.com/TanStack/pacer/commit/91068562cfd0c3107c9eed7496f0764c65921aa5) - Add Vue, Svelte, Lit, Alpine, Ember, and Octane adapters with reactive options, selected state, child subscriptions, lifecycle cleanup, state and value helpers, and framework guides and examples. Add Vue, Svelte, and Angular devtools integrations and a framework-independent Pacer plugin for the TanStack Devtools host. Update compatible dependencies while retaining TypeScript 6 and the workspace minimum release age.
+
+  Lit defaults inherit through the component subtree, including shadow roots, and update descendant utilities when provider options change.
+
+  Vue, Svelte, Lit, and Alpine selectors also refresh when their reactive inputs change without a utility store update.
+
+  Ember queues process initial items after rendering so their callbacks can update tracked state safely.
+
+  Keep callback-only hooks in React, Preact, and Octane. Vue, Svelte, Lit, Alpine, Ember, and Angular use the lifecycle-owned utility methods directly: `maybeExecute` for debouncing, throttling, and rate limiting, and `addItem` for batching. Angular users should replace `inject*Callback(...)` with the corresponding instance factory and call its method from event handlers. Avoid reading methods during field initialization when options depend on required inputs.
+
+- Updated dependencies [[`9106856`](https://github.com/TanStack/pacer/commit/91068562cfd0c3107c9eed7496f0764c65921aa5)]:
+  - @tanstack/pacer-devtools@1.6.0
+
+## 0.9.0
+
+### Minor Changes
+
+- [#267](https://github.com/TanStack/pacer/pull/267) [`d01174b`](https://github.com/TanStack/pacer/commit/d01174ba33e0f3dfa5f0b9a46862b2041b33753d) - Target ES2022 and Node.js 20 with ESM-only packages and declarations. Stop publishing CommonJS, source files, and source maps while preserving existing subpath and browser/server exports. Update runtime dependencies, including the Preact Store selector-cache fix.
+
+### Patch Changes
+
+- Updated dependencies [[`d01174b`](https://github.com/TanStack/pacer/commit/d01174ba33e0f3dfa5f0b9a46862b2041b33753d), [`583e179`](https://github.com/TanStack/pacer/commit/583e179ab6b085713b59adaf7ea3a65062e20902)]:
+  - @tanstack/pacer-devtools@1.5.0
+
+## 0.8.0
+
+### Minor Changes
+
+- Update package dependencies and migrate the devtools theme integration to the latest API. ([#245](https://github.com/TanStack/pacer/pull/245))
+
+### Patch Changes
+
+- Updated dependencies [[`bd96217`](https://github.com/TanStack/pacer/commit/bd9621752367c1446430af9146b72e04ed991798)]:
+  - @tanstack/pacer-devtools@1.4.0
+
+## 0.7.1
+
+### Patch Changes
+
+- Allow standalone devtools panels to render without required TanStack Devtools props. ([#216](https://github.com/TanStack/pacer/pull/216))
+
+- Updated dependencies [[`47d02e2`](https://github.com/TanStack/pacer/commit/47d02e20e8470abacc86a8a06926ec7bc1c81a7a)]:
+  - @tanstack/pacer-devtools@1.3.1
+
 ## 0.7.0
 
 ### Minor Changes
