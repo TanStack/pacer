@@ -286,7 +286,7 @@ onFiles(event: Event) {
 
 ## Set default options
 
-Pass default options to `createPacerScope`. Every utility created through that scope uses them, and options passed to a utility override them.
+Pass default options to `createPacerScope`. Every utility created through that scope uses them, and options passed to a utility override them. Continue to pass required options, such as `wait`, or `limit` and `window`, when creating a utility.
 
 ```ts
 const scope = createPacerScope({

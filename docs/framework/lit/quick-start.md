@@ -262,7 +262,7 @@ customElements.define('file-uploader', Uploader)
 
 ## Set default options
 
-Call `providePacerOptions(host, defaults)` in an element's constructor or field initializer. The defaults apply to Pacer utilities on that element and on its descendant elements, including across shadow roots. The nearest provider wins, and options passed to a utility override the defaults.
+Call `providePacerOptions(host, defaults)` in an element's constructor or field initializer. The defaults apply to Pacer utilities on that element and on its descendant elements, including across shadow roots. The nearest provider wins, and options passed to a utility override the defaults. Continue to pass required options, such as `wait`, or `limit` and `window`, when creating a utility.
 
 ```ts
 import { LitElement, html } from 'lit'
