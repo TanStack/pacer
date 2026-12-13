@@ -22,7 +22,7 @@ Defined in: [packages/ember-pacer/src/provider/PacerProvider.ts:39](https://gith
 ### asyncDebouncer?
 
 ```ts
-optional asyncDebouncer?: Partial<EmberAsyncDebouncerOptions<any, any>>;
+optional asyncDebouncer?: Partial<Omit<EmberAsyncDebouncerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [packages/ember-pacer/src/provider/PacerProvider.ts:40](https://github.com/TanStack/pacer/blob/main/packages/ember-pacer/src/provider/PacerProvider.ts#L40)
@@ -52,7 +52,7 @@ Defined in: [packages/ember-pacer/src/provider/PacerProvider.ts:42](https://gith
 ### asyncThrottler?
 
 ```ts
-optional asyncThrottler?: Partial<EmberAsyncThrottlerOptions<any, any>>;
+optional asyncThrottler?: Partial<Omit<EmberAsyncThrottlerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [packages/ember-pacer/src/provider/PacerProvider.ts:43](https://github.com/TanStack/pacer/blob/main/packages/ember-pacer/src/provider/PacerProvider.ts#L43)
@@ -72,7 +72,7 @@ Defined in: [packages/ember-pacer/src/provider/PacerProvider.ts:44](https://gith
 ### debouncer?
 
 ```ts
-optional debouncer?: Partial<EmberDebouncerOptions<any, any>>;
+optional debouncer?: Partial<Omit<EmberDebouncerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [packages/ember-pacer/src/provider/PacerProvider.ts:45](https://github.com/TanStack/pacer/blob/main/packages/ember-pacer/src/provider/PacerProvider.ts#L45)
@@ -102,7 +102,7 @@ Defined in: [packages/ember-pacer/src/provider/PacerProvider.ts:47](https://gith
 ### throttler?
 
 ```ts
-optional throttler?: Partial<EmberThrottlerOptions<any, any>>;
+optional throttler?: Partial<Omit<EmberThrottlerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [packages/ember-pacer/src/provider/PacerProvider.ts:48](https://github.com/TanStack/pacer/blob/main/packages/ember-pacer/src/provider/PacerProvider.ts#L48)

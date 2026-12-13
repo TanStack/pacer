@@ -19,23 +19,23 @@ export interface PacerProviderOptions {
   /** Default options for {@link injectAsyncBatcher}. */
   asyncBatcher?: Partial<AngularAsyncBatcherOptions<any>>
   /** Default options for {@link injectAsyncDebouncer}. */
-  asyncDebouncer?: Partial<AngularAsyncDebouncerOptions<any>>
+  asyncDebouncer?: Partial<Omit<AngularAsyncDebouncerOptions<any>, 'wait'>>
   /** Default options for {@link injectAsyncQueuer}. */
   asyncQueuer?: Partial<AngularAsyncQueuerOptions<any>>
   /** Default options for {@link injectAsyncRateLimiter}. */
   asyncRateLimiter?: Partial<AngularAsyncRateLimiterOptions<any>>
   /** Default options for {@link injectAsyncThrottler}. */
-  asyncThrottler?: Partial<AngularAsyncThrottlerOptions<any>>
+  asyncThrottler?: Partial<Omit<AngularAsyncThrottlerOptions<any>, 'wait'>>
   /** Default options for {@link injectBatcher}. */
   batcher?: Partial<AngularBatcherOptions<any>>
   /** Default options for {@link injectDebouncer}. */
-  debouncer?: Partial<AngularDebouncerOptions<any>>
+  debouncer?: Partial<Omit<AngularDebouncerOptions<any>, 'wait'>>
   /** Default options for {@link injectQueuer}. */
   queuer?: Partial<AngularQueuerOptions<any>>
   /** Default options for {@link injectRateLimiter}. */
   rateLimiter?: Partial<AngularRateLimiterOptions<any>>
   /** Default options for {@link injectThrottler}. */
-  throttler?: Partial<AngularThrottlerOptions<any>>
+  throttler?: Partial<Omit<AngularThrottlerOptions<any>, 'wait'>>
 }
 
 const PACER_OPTIONS = new InjectionToken<PacerProviderOptions>(
@@ -59,7 +59,7 @@ const PACER_OPTIONS = new InjectionToken<PacerProviderOptions>(
  * ```ts
  * const appConfig = {
  *   providers: [
- *     providePacerOptions({ debouncer: { wait: 250 } }),
+ *     providePacerOptions({ debouncer: { leading: true } }),
  *   ],
  * }
  * ```

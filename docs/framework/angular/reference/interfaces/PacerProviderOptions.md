@@ -27,7 +27,7 @@ Default options for [injectAsyncBatcher](../functions/injectAsyncBatcher.md).
 ### asyncDebouncer?
 
 ```ts
-optional asyncDebouncer?: Partial<AngularAsyncDebouncerOptions<any>>;
+optional asyncDebouncer?: Partial<Omit<AngularAsyncDebouncerOptions<any>, "wait">>;
 ```
 
 Defined in: [packages/angular-pacer/src/provider/providePacerOptions.ts:22](https://github.com/TanStack/pacer/blob/main/packages/angular-pacer/src/provider/providePacerOptions.ts#L22)
@@ -63,7 +63,7 @@ Default options for [injectAsyncRateLimiter](../functions/injectAsyncRateLimiter
 ### asyncThrottler?
 
 ```ts
-optional asyncThrottler?: Partial<AngularAsyncThrottlerOptions<any>>;
+optional asyncThrottler?: Partial<Omit<AngularAsyncThrottlerOptions<any>, "wait">>;
 ```
 
 Defined in: [packages/angular-pacer/src/provider/providePacerOptions.ts:28](https://github.com/TanStack/pacer/blob/main/packages/angular-pacer/src/provider/providePacerOptions.ts#L28)
@@ -87,7 +87,7 @@ Default options for [injectBatcher](../functions/injectBatcher.md).
 ### debouncer?
 
 ```ts
-optional debouncer?: Partial<AngularDebouncerOptions<any>>;
+optional debouncer?: Partial<Omit<AngularDebouncerOptions<any>, "wait">>;
 ```
 
 Defined in: [packages/angular-pacer/src/provider/providePacerOptions.ts:32](https://github.com/TanStack/pacer/blob/main/packages/angular-pacer/src/provider/providePacerOptions.ts#L32)
@@ -123,7 +123,7 @@ Default options for [injectRateLimiter](../functions/injectRateLimiter.md).
 ### throttler?
 
 ```ts
-optional throttler?: Partial<AngularThrottlerOptions<any>>;
+optional throttler?: Partial<Omit<AngularThrottlerOptions<any>, "wait">>;
 ```
 
 Defined in: [packages/angular-pacer/src/provider/providePacerOptions.ts:38](https://github.com/TanStack/pacer/blob/main/packages/angular-pacer/src/provider/providePacerOptions.ts#L38)

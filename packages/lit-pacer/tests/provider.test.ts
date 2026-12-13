@@ -2,6 +2,7 @@ import { LitElement, html } from 'lit'
 import { expect, it, vi } from 'vitest'
 import { createDebouncer, providePacerOptions } from '../src'
 import { flush, setup, source } from './setup'
+import type { PacerProviderOptions } from '../src'
 
 it('updates host defaults and reconnects without replacing the utility', async () => {
   const wait = source(false),
@@ -87,4 +88,20 @@ it('inherits reactive defaults across shadow roots and reconnects to the nearest
   expect(child.utility.options.enabled).toBe(true)
   first.remove()
   second.remove()
+})
+
+it('keeps wait out of debouncer and throttler provider defaults', () => {
+  const defaults: PacerProviderOptions = {
+    // @ts-expect-error pass `wait` when creating each utility
+    asyncDebouncer: { wait: 100 },
+    // @ts-expect-error pass `wait` when creating each utility
+    asyncThrottler: { wait: 100 },
+    // @ts-expect-error pass `wait` when creating each utility
+    debouncer: { wait: 100 },
+    // @ts-expect-error pass `wait` when creating each utility
+    throttler: { wait: 100 },
+    batcher: { wait: 100 },
+    queuer: { wait: 100 },
+  }
+  expect(defaults.queuer?.wait).toBe(100)
 })

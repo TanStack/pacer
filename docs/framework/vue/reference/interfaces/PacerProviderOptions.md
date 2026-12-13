@@ -22,7 +22,7 @@ Defined in: [provider/PacerProvider.ts:22](https://github.com/TanStack/pacer/blo
 ### asyncDebouncer?
 
 ```ts
-optional asyncDebouncer?: Partial<VueAsyncDebouncerOptions<any, any>>;
+optional asyncDebouncer?: Partial<Omit<VueAsyncDebouncerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [provider/PacerProvider.ts:23](https://github.com/TanStack/pacer/blob/main/packages/vue-pacer/src/provider/PacerProvider.ts#L23)
@@ -52,7 +52,7 @@ Defined in: [provider/PacerProvider.ts:25](https://github.com/TanStack/pacer/blo
 ### asyncThrottler?
 
 ```ts
-optional asyncThrottler?: Partial<VueAsyncThrottlerOptions<any, any>>;
+optional asyncThrottler?: Partial<Omit<VueAsyncThrottlerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [provider/PacerProvider.ts:26](https://github.com/TanStack/pacer/blob/main/packages/vue-pacer/src/provider/PacerProvider.ts#L26)
@@ -72,7 +72,7 @@ Defined in: [provider/PacerProvider.ts:27](https://github.com/TanStack/pacer/blo
 ### debouncer?
 
 ```ts
-optional debouncer?: Partial<VueDebouncerOptions<any, any>>;
+optional debouncer?: Partial<Omit<VueDebouncerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [provider/PacerProvider.ts:28](https://github.com/TanStack/pacer/blob/main/packages/vue-pacer/src/provider/PacerProvider.ts#L28)
@@ -102,7 +102,7 @@ Defined in: [provider/PacerProvider.ts:30](https://github.com/TanStack/pacer/blo
 ### throttler?
 
 ```ts
-optional throttler?: Partial<VueThrottlerOptions<any, any>>;
+optional throttler?: Partial<Omit<VueThrottlerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [provider/PacerProvider.ts:31](https://github.com/TanStack/pacer/blob/main/packages/vue-pacer/src/provider/PacerProvider.ts#L31)
