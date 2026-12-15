@@ -448,9 +448,7 @@ export class AsyncRetryer<TFn extends AnyAsyncFunction> {
       }, this.options.maxTotalExecutionTime)
     }
 
-    let isLastAttempt = false
     for (let attempt = 1; attempt <= this.#getMaxAttempts(); attempt++) {
-      isLastAttempt = attempt === this.#getMaxAttempts()
       this.#setState({ currentAttempt: attempt })
 
       try {
@@ -572,10 +570,9 @@ export class AsyncRetryer<TFn extends AnyAsyncFunction> {
     this.options.onLastError?.(lastError as Error, this)
     this.options.onSettled?.(args, this)
 
-    if (
-      (this.options.throwOnError === 'last' && isLastAttempt) ||
-      this.options.throwOnError === true
-    ) {
+    // Every attempt has failed by the time we get here, even when maxAttempts
+    // shrank during the run, so there is no need to check for the last attempt.
+    if (this.options.throwOnError !== false && lastError) {
       throw lastError
     }
 
