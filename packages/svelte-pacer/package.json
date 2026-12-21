@@ -118,15 +118,15 @@
   ],
   "dependencies": {
     "@tanstack/pacer": "workspace:*",
-    "@tanstack/svelte-store": "^0.12.3"
+    "@tanstack/svelte-store": "^0.12.4"
   },
   "devDependencies": {
-    "@sveltejs/package": "^3.0.2",
-    "@sveltejs/vite-plugin-svelte": "^7.3.1",
-    "@typescript-eslint/parser": "^8.72.2",
-    "eslint": "^10.14.0",
+    "@sveltejs/package": "^3.0.3",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@typescript-eslint/parser": "^8.76.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-svelte": "^3.24.1",
-    "svelte": "^5.57.3"
+    "svelte": "^5.62.0"
   },
   "peerDependencies": {
     "svelte": "^5.25.0"

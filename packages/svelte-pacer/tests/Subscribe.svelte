@@ -21,8 +21,10 @@
 <button
   onclick={() => {
     visible = false
-  }}>Remove child</button
+  }}
 >
+  Remove child
+</button>
 {#if visible}
   <utility.Subscribe {selector}>
     {#snippet children(state)}<output>{report(state.pending)}</output>{/snippet}

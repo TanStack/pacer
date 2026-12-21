@@ -157,9 +157,9 @@
     <div>
       <h3>Configuration</h3>
       <div style="margin-bottom: 10px">
-        <label for="retry-scenario" style="display: block; margin-bottom: 5px"
-          >Scenario:</label
-        ><select
+        <label for="retry-scenario" style="display: block; margin-bottom: 5px">
+          Scenario:
+        </label><select
           id="retry-scenario"
           value={scenario}
           oninput={(e) =>
@@ -167,17 +167,22 @@
               .value as typeof scenario)}
           style="padding: 5px; width: 100%"
           disabled={isLoading}
-          ><option value="default">Default (Exponential Backoff)</option><option
-            value="timeout">With Timeouts</option
-          ><option value="jitter">With Jitter (30%)</option><option
-            value="linear">Linear Backoff</option
-          ></select
         >
+          <option value="default">Default (Exponential Backoff)</option><option
+            value="timeout"
+          >
+            With Timeouts
+          </option><option value="jitter">With Jitter (30%)</option><option
+            value="linear"
+          >
+            Linear Backoff
+          </option>
+        </select>
       </div>
       <div style="margin-bottom: 10px">
-        <label for="retry-user-id" style="display: block; margin-bottom: 5px"
-          >User ID:</label
-        ><input
+        <label for="retry-user-id" style="display: block; margin-bottom: 5px">
+          User ID:
+        </label><input
           id="retry-user-id"
           type="text"
           value={userId}
@@ -188,9 +193,13 @@
         />
       </div>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
-        <button onclick={onFetchUser} disabled={isLoading} style="padding: 10px"
-          >{isLoading ? 'Fetching...' : 'Fetch User'}</button
-        ><button onclick={onReset} style="padding: 10px">Reset</button>
+        <button
+          onclick={onFetchUser}
+          disabled={isLoading}
+          style="padding: 10px"
+        >
+          {isLoading ? 'Fetching...' : 'Fetch User'}
+        </button><button onclick={onReset} style="padding: 10px">Reset</button>
       </div>
       <div
         style="margin-top: 20px; padding: 15px; background-color: #f5f5f5; border-radius: 5px"
@@ -229,12 +238,13 @@
                   : '#ffd700'
                 : '#90ee90'
             }`}
-            >{isLoading
+          >
+            {isLoading
               ? currentAttempt > 1
                 ? 'retrying'
                 : 'executing'
-              : 'idle'}</span
-          >
+              : 'idle'}
+          </span>
         </div>
         {#if currentAttempt > 0}<p>
             <strong>Current Attempt:</strong>

@@ -77,23 +77,23 @@
 <div>
   <h1>TanStack Pacer createAsyncRateLimiter Example</h1>
   <div style="display: grid; gap: 0.5rem; margin-bottom: 1rem">
-    <label
-      ><input
+    <label>
+      <input
         type="radio"
         name="windowType"
         value="fixed"
         checked={windowType === 'fixed'}
         oninput={() => (windowType = 'fixed')}
-      />Fixed Window</label
-    ><label
-      ><input
+      />Fixed Window
+    </label><label>
+      <input
         type="radio"
         name="windowType"
         value="sliding"
         checked={windowType === 'sliding'}
         oninput={() => (windowType = 'sliding')}
-      />Sliding Window</label
-    >
+      />Sliding Window
+    </label>
   </div>
   <div>
     <!-- svelte-ignore a11y_autofocus: Focus the search field in this standalone demo. -->
@@ -115,31 +115,35 @@
       rejectionCount: state.rejectionCount,
       isExecuting: state.isExecuting,
     })}
-    >{#snippet children({ successCount, rejectionCount, isExecuting })}<div>
+  >
+    {#snippet children({ successCount, rejectionCount, isExecuting })}<div>
         <table>
-          <tbody
-            ><tr><td>API calls made:</td><td>{successCount}</td></tr><tr
-              ><td>Rejected calls:</td><td>{rejectionCount}</td></tr
-            ><tr><td>Is executing:</td><td>{isExecuting ? 'Yes' : 'No'}</td></tr
-            ><tr
-              ><td>Results:</td><td
-                >{#if results.length > 0}<ul>
+          <tbody>
+            <tr><td>API calls made:</td><td>{successCount}</td></tr><tr>
+              <td>Rejected calls:</td><td>{rejectionCount}</td>
+            </tr><tr>
+              <td>Is executing:</td><td>{isExecuting ? 'Yes' : 'No'}</td>
+            </tr><tr>
+              <td>Results:</td><td>
+                {#if results.length > 0}<ul>
                     {#each results as item, index (index)}<li>
                         {item.title}
                       </li>{/each}
-                  </ul>{:else}{'No results'}{/if}</td
-              ></tr
-            ></tbody
-          >
+                  </ul>{:else}{'No results'}{/if}
+              </td>
+            </tr>
+          </tbody>
         </table>
-      </div>{/snippet}</setSearchAsyncRateLimiter.Subscribe
-  ><setSearchAsyncRateLimiter.Subscribe selector={(state) => state}
-    >{#snippet children(state)}<pre style="margin-top: 20px">{JSON.stringify(
+      </div>{/snippet}
+  </setSearchAsyncRateLimiter.Subscribe><setSearchAsyncRateLimiter.Subscribe
+    selector={(state) => state}
+  >
+    {#snippet children(state)}<pre style="margin-top: 20px">{JSON.stringify(
           state,
           null,
           2,
-        )}</pre>{/snippet}</setSearchAsyncRateLimiter.Subscribe
-  >
+        )}</pre>{/snippet}
+  </setSearchAsyncRateLimiter.Subscribe>
 </div>
 {#if import.meta.env.DEV}<TanStackDevtools
     plugins={[pacerDevtoolsPlugin()]}

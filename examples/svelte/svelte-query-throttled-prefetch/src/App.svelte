@@ -93,8 +93,9 @@
                   onmouseenter={() => (currentHoveredPostId = post.id)}
                   onclick={() => (selectedPostId = post.id)}
                   style="display: block; padding: 4px; cursor: pointer"
-                  >{post.title}</a
                 >
+                  {post.title}
+                </a>
               </li>
             {/each}
           </ul>

@@ -63,21 +63,21 @@
   ],
   "dependencies": {
     "@tanstack/pacer": "workspace:*",
-    "@tanstack/store": "^0.11.2"
+    "@tanstack/store": "^0.11.3"
   },
   "devDependencies": {
-    "@analogjs/vite-plugin-angular": "^2.9.7",
-    "@angular/build": "^22.2.7",
-    "@angular/common": "^22.2.6",
-    "@angular/compiler": "^22.2.6",
-    "@angular/compiler-cli": "^22.2.6",
-    "@angular/core": "^22.2.6",
-    "@angular/platform-browser": "^22.2.6",
-    "@angular/router": "^22.2.6",
-    "@testing-library/angular": "^19.6.0",
+    "@analogjs/vite-plugin-angular": "^3.2.0",
+    "@angular/build": "^22.3.2",
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/compiler-cli": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
+    "@angular/router": "^22.3.4",
+    "@testing-library/angular": "^19.7.0",
     "@testing-library/dom": "^10.4.2",
-    "@types/node": "^26.6.6",
-    "jsdom": "^31.0.1"
+    "@types/node": "^26.6.12",
+    "jsdom": "^31.3.0"
   },
   "peerDependencies": {
     "@angular/core": ">=20.0.0"

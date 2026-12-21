@@ -90,12 +90,13 @@
   <div>
     <h1>TanStack Pacer queue Example 1</h1>
     <table>
-      <tbody
-        ><tr><td>Queue Size:</td><td>{counterQueueItems.length}</td></tr><tr
-          ><td>Items Processed:</td><td>{counterProcessedCount}</td></tr
-        ><tr><td>Queue Items:</td><td>{counterQueueItems.join(', ')}</td></tr
-        ></tbody
-      >
+      <tbody>
+        <tr><td>Queue Size:</td><td>{counterQueueItems.length}</td></tr><tr>
+          <td>Items Processed:</td><td>{counterProcessedCount}</td>
+        </tr><tr>
+          <td>Queue Items:</td><td>{counterQueueItems.join(', ')}</td>
+        </tr>
+      </tbody>
     </table>
     <button
       onclick={() => {
@@ -122,49 +123,50 @@
       />
     </div>
     <table>
-      <tbody
-        ><tr><td>Queued Text:</td><td>{queuedText}</td></tr><tr
-          ><td>Queue Size:</td><td>{searchQueueItems.length}</td></tr
-        ><tr><td>Items Processed:</td><td>{searchProcessedCount}</td></tr><tr
-          ><td>Queue Items:</td><td>{searchQueueItems.join(', ')}</td></tr
-        ></tbody
-      >
+      <tbody>
+        <tr><td>Queued Text:</td><td>{queuedText}</td></tr><tr>
+          <td>Queue Size:</td><td>{searchQueueItems.length}</td>
+        </tr><tr>
+          <td>Items Processed:</td><td>{searchProcessedCount}</td>
+        </tr><tr>
+          <td>Queue Items:</td><td>{searchQueueItems.join(', ')}</td>
+        </tr>
+      </tbody>
     </table>
   </div>
   <hr />
   <div>
     <h1>TanStack Pacer queue Example 3</h1>
     <div style="margin-bottom: 20px">
-      <label
-        >Current Range:<input
+      <label>
+        Current Range:<input
           type="range"
           min="0"
           max="100"
           value={currentValue}
           oninput={handleRangeChange}
           style="width: 100%"
-        /><span>{currentValue}</span></label
-      >
+        /><span>{currentValue}</span>
+      </label>
     </div>
     <div style="margin-bottom: 20px">
-      <label
-        >Queued Range (Readonly):<input
+      <label>
+        Queued Range (Readonly):<input
           type="range"
           min="0"
           max="100"
           value={queuedValue}
           disabled
           style="width: 100%"
-        /><span>{queuedValue}</span></label
-      >
+        /><span>{queuedValue}</span>
+      </label>
     </div>
     <table>
-      <tbody
-        ><tr><td>Queue Size:</td><td>{rangeQueueItems.length}</td></tr><tr
-          ><td>Items Processed:</td><td>{rangeProcessedCount}</td></tr
-        ><tr><td>Queue Items:</td><td>{rangeQueueItems.join(', ')}</td></tr
-        ></tbody
-      >
+      <tbody>
+        <tr><td>Queue Size:</td><td>{rangeQueueItems.length}</td></tr><tr>
+          <td>Items Processed:</td><td>{rangeProcessedCount}</td>
+        </tr><tr><td>Queue Items:</td><td>{rangeQueueItems.join(', ')}</td></tr>
+      </tbody>
     </table>
   </div>
 </div>

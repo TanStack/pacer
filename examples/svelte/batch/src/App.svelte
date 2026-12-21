@@ -28,8 +28,8 @@
   <h1>TanStack Pacer batcher Example</h1>
   <div>Batch Items: {batchItems.join(', ')}</div>
   <div>
-    {'Processed Batches: '}{#each processedBatches as b, i (i)}<span
-        >[{b.join(', ')}],
+    {'Processed Batches: '}{#each processedBatches as b, i (i)}<span>
+        [{b.join(', ')}],
       </span>{/each}
   </div>
   <button

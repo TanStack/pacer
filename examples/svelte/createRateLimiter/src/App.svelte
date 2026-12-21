@@ -124,62 +124,64 @@
   <div>
     <h1>TanStack Pacer createRateLimiter Example 1</h1>
     <div style="display: grid; gap: 0.5rem; margin-bottom: 1rem">
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           name="windowType"
           value="fixed"
           checked={windowType === 'fixed'}
           oninput={() => (windowType = 'fixed')}
-        />Fixed Window</label
-      ><label
-        ><input
+        />Fixed Window
+      </label><label>
+        <input
           type="radio"
           name="windowType"
           value="sliding"
           checked={windowType === 'sliding'}
           oninput={() => (windowType = 'sliding')}
-        />Sliding Window</label
-      >
+        />Sliding Window
+      </label>
     </div>
     <table>
-      <tbody
-        ><counterRateLimiter.Subscribe
+      <tbody>
+        <counterRateLimiter.Subscribe
           selector={(state) => ({
             executionCount: state.executionCount,
             rejectionCount: state.rejectionCount,
           })}
-          >{#snippet children({ executionCount, rejectionCount })}<tr
-              ><td>Execution Count:</td><td>{executionCount}</td></tr
-            ><tr><td>Rejection Count:</td><td>{rejectionCount}</td></tr><tr
-              ><td>Remaining in Window:</td><td
-                >{counterReadWindow(executionCount, rejectionCount)
-                  .remaining}</td
-              ></tr
-            ><tr
-              ><td>Ms Until Next Window:</td><td
-                >{counterReadWindow(executionCount, rejectionCount)
-                  .milliseconds}</td
-              ></tr
-            ><tr><td colspan={2}><hr /></td></tr><tr
-              ><td>Instant Count:</td><td>{instantCount}</td></tr
-            ><tr><td>Rate Limited Count:</td><td>{limitedCount}</td></tr
-            >{/snippet}</counterRateLimiter.Subscribe
-        ></tbody
-      >
+        >
+          {#snippet children({ executionCount, rejectionCount })}<tr>
+              <td>Execution Count:</td><td>{executionCount}</td>
+            </tr><tr><td>Rejection Count:</td><td>{rejectionCount}</td></tr><tr>
+              <td>Remaining in Window:</td><td>
+                {counterReadWindow(executionCount, rejectionCount).remaining}
+              </td>
+            </tr><tr>
+              <td>Ms Until Next Window:</td><td>
+                {counterReadWindow(executionCount, rejectionCount).milliseconds}
+              </td>
+            </tr><tr><td colspan={2}><hr /></td></tr><tr>
+              <td>Instant Count:</td><td>{instantCount}</td>
+            </tr><tr>
+              <td>Rate Limited Count:</td><td>{limitedCount}</td>
+            </tr>{/snippet}
+        </counterRateLimiter.Subscribe>
+      </tbody>
     </table>
     <div>
       <button onclick={increment}>Increment</button><button
-        onclick={() => counterRateLimiter.reset()}>Reset</button
+        onclick={() => counterRateLimiter.reset()}
       >
+        Reset
+      </button>
     </div>
-    <counterRateLimiter.Subscribe selector={(state) => state}
-      >{#snippet children(state)}<pre style="margin-top: 20px">{JSON.stringify(
+    <counterRateLimiter.Subscribe selector={(state) => state}>
+      {#snippet children(state)}<pre style="margin-top: 20px">{JSON.stringify(
             state,
             null,
             2,
-          )}</pre>{/snippet}</counterRateLimiter.Subscribe
-    >
+          )}</pre>{/snippet}
+    </counterRateLimiter.Subscribe>
   </div>
   <hr />
   <div>
@@ -196,113 +198,113 @@
       />
     </div>
     <table>
-      <tbody
-        ><searchRateLimiter.Subscribe
+      <tbody>
+        <searchRateLimiter.Subscribe
           selector={(state) => ({
             executionCount: state.executionCount,
             rejectionCount: state.rejectionCount,
           })}
-          >{#snippet children({ executionCount, rejectionCount })}<tr
-              ><td>Execution Count:</td><td>{executionCount}</td></tr
-            ><tr><td>Rejection Count:</td><td>{rejectionCount}</td></tr><tr
-              ><td>Remaining in Window:</td><td
-                >{searchReadWindow(executionCount, rejectionCount)
-                  .remaining}</td
-              ></tr
-            ><tr
-              ><td>Ms Until Next Window:</td><td
-                >{searchReadWindow(executionCount, rejectionCount)
-                  .milliseconds}</td
-              ></tr
-            ><tr><td colspan={2}><hr /></td></tr><tr
-              ><td>Instant Search:</td><td>{instantSearch}</td></tr
-            ><tr><td>Rate Limited Search:</td><td>{limitedSearch}</td></tr
-            >{/snippet}</searchRateLimiter.Subscribe
-        ></tbody
-      >
+        >
+          {#snippet children({ executionCount, rejectionCount })}<tr>
+              <td>Execution Count:</td><td>{executionCount}</td>
+            </tr><tr><td>Rejection Count:</td><td>{rejectionCount}</td></tr><tr>
+              <td>Remaining in Window:</td><td>
+                {searchReadWindow(executionCount, rejectionCount).remaining}
+              </td>
+            </tr><tr>
+              <td>Ms Until Next Window:</td><td>
+                {searchReadWindow(executionCount, rejectionCount).milliseconds}
+              </td>
+            </tr><tr><td colspan={2}><hr /></td></tr><tr>
+              <td>Instant Search:</td><td>{instantSearch}</td>
+            </tr><tr>
+              <td>Rate Limited Search:</td><td>{limitedSearch}</td>
+            </tr>{/snippet}
+        </searchRateLimiter.Subscribe>
+      </tbody>
     </table>
     <div><button onclick={() => searchRateLimiter.reset()}>Reset</button></div>
-    <searchRateLimiter.Subscribe selector={(state) => state}
-      >{#snippet children(state)}<pre style="margin-top: 20px">{JSON.stringify(
+    <searchRateLimiter.Subscribe selector={(state) => state}>
+      {#snippet children(state)}<pre style="margin-top: 20px">{JSON.stringify(
             state,
             null,
             2,
-          )}</pre>{/snippet}</searchRateLimiter.Subscribe
-    >
+          )}</pre>{/snippet}
+    </searchRateLimiter.Subscribe>
   </div>
   <hr />
   <div>
     <h1>TanStack Pacer createRateLimiter Example 3</h1>
     <div style="margin-bottom: 20px">
-      <label
-        >Current Range:<input
+      <label>
+        Current Range:<input
           type="range"
           min="0"
           max="100"
           value={currentValue}
           oninput={handleRangeChange}
           style="width: 100%"
-        /><span>{currentValue}</span></label
-      >
+        /><span>{currentValue}</span>
+      </label>
     </div>
     <div style="margin-bottom: 20px">
-      <label
-        >Rate Limited Range (Readonly):<input
+      <label>
+        Rate Limited Range (Readonly):<input
           type="range"
           min="0"
           max="100"
           value={limitedValue}
           disabled
           style="width: 100%"
-        /><span>{limitedValue}</span></label
-      >
+        /><span>{limitedValue}</span>
+      </label>
     </div>
     <table>
-      <tbody
-        ><rangeRateLimiter.Subscribe
+      <tbody>
+        <rangeRateLimiter.Subscribe
           selector={(state) => ({
             executionCount: state.executionCount,
             rejectionCount: state.rejectionCount,
           })}
-          >{#snippet children({ executionCount, rejectionCount })}<tr
-              ><td>Execution Count:</td><td>{executionCount}</td></tr
-            ><tr><td>Rejection Count:</td><td>{rejectionCount}</td></tr><tr
-              ><td>Remaining in Window:</td><td
-                >{rangeReadWindow(executionCount, rejectionCount).remaining}</td
-              ></tr
-            ><tr
-              ><td>Ms Until Next Window:</td><td
-                >{rangeReadWindow(executionCount, rejectionCount)
-                  .milliseconds}</td
-              ></tr
-            ><tr
-              ><td>Instant Executions:</td><td>{instantExecutionCount}</td></tr
-            ><tr
-              ><td>Saved Executions:</td><td
-                >{instantExecutionCount - executionCount}</td
-              ></tr
-            ><tr
-              ><td>% Reduction:</td><td
-                >{#if instantExecutionCount === 0}{'0'}{:else}{Math.round(
+        >
+          {#snippet children({ executionCount, rejectionCount })}<tr>
+              <td>Execution Count:</td><td>{executionCount}</td>
+            </tr><tr><td>Rejection Count:</td><td>{rejectionCount}</td></tr><tr>
+              <td>Remaining in Window:</td><td>
+                {rangeReadWindow(executionCount, rejectionCount).remaining}
+              </td>
+            </tr><tr>
+              <td>Ms Until Next Window:</td><td>
+                {rangeReadWindow(executionCount, rejectionCount).milliseconds}
+              </td>
+            </tr><tr>
+              <td>Instant Executions:</td><td>{instantExecutionCount}</td>
+            </tr><tr>
+              <td>Saved Executions:</td><td>
+                {instantExecutionCount - executionCount}
+              </td>
+            </tr><tr>
+              <td>% Reduction:</td><td>
+                {#if instantExecutionCount === 0}{'0'}{:else}{Math.round(
                     ((instantExecutionCount - executionCount) /
                       instantExecutionCount) *
                       100,
                   )}{/if}%
-              </td></tr
-            >{/snippet}</rangeRateLimiter.Subscribe
-        ></tbody
-      >
+              </td>
+            </tr>{/snippet}
+        </rangeRateLimiter.Subscribe>
+      </tbody>
     </table>
     <div style="color: #666; font-size: 0.9em">
       <p>Rate limited to 20 updates per 2 seconds</p>
     </div>
-    <rangeRateLimiter.Subscribe selector={(state) => state}
-      >{#snippet children(state)}<pre style="margin-top: 20px">{JSON.stringify(
+    <rangeRateLimiter.Subscribe selector={(state) => state}>
+      {#snippet children(state)}<pre style="margin-top: 20px">{JSON.stringify(
             state,
             null,
             2,
-          )}</pre>{/snippet}</rangeRateLimiter.Subscribe
-    >
+          )}</pre>{/snippet}
+    </rangeRateLimiter.Subscribe>
   </div>
 </div>
 {#if import.meta.env.DEV}<TanStackDevtools

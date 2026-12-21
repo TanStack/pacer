@@ -62,9 +62,9 @@
     "@tanstack/pacer-devtools": "workspace:*"
   },
   "devDependencies": {
-    "@sveltejs/package": "^3.0.2",
-    "@sveltejs/vite-plugin-svelte": "^7.3.1",
-    "svelte": "^5.57.3"
+    "@sveltejs/package": "^3.0.3",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "svelte": "^5.62.0"
   },
   "module": "dist/index.js",
   "svelte": "./dist/index.js"

@@ -68,11 +68,11 @@
   <div>
     <h1>TanStack Pacer throttle Example 1</h1>
     <table>
-      <tbody
-        ><tr><td>Instant Count:</td><td>{instantCount}</td></tr><tr
-          ><td>Throttled Count:</td><td>{throttledCount}</td></tr
-        ></tbody
-      >
+      <tbody>
+        <tr><td>Instant Count:</td><td>{instantCount}</td></tr><tr>
+          <td>Throttled Count:</td><td>{throttledCount}</td>
+        </tr>
+      </tbody>
     </table>
     <div><button onclick={increment}>Increment</button></div>
   </div>
@@ -89,45 +89,44 @@
       />
     </div>
     <table>
-      <tbody
-        ><tr><td>Instant Text:</td><td>{text}</td></tr><tr
-          ><td>Throttled Text:</td><td>{throttledText}</td></tr
-        ></tbody
-      >
+      <tbody>
+        <tr><td>Instant Text:</td><td>{text}</td></tr><tr>
+          <td>Throttled Text:</td><td>{throttledText}</td>
+        </tr>
+      </tbody>
     </table>
   </div>
   <hr />
   <div>
     <h1>TanStack Pacer throttle Example 3</h1>
     <div style="margin-bottom: 20px">
-      <label
-        >Current Range:<input
+      <label>
+        Current Range:<input
           type="range"
           min="0"
           max="100"
           value={currentValue}
           oninput={handleRangeChange}
           style="width: 100%"
-        /><span>{currentValue}</span></label
-      >
+        /><span>{currentValue}</span>
+      </label>
     </div>
     <div style="margin-bottom: 20px">
-      <label
-        >Throttled Range (Readonly):<input
+      <label>
+        Throttled Range (Readonly):<input
           type="range"
           min="0"
           max="100"
           value={throttledValue}
           disabled
           style="width: 100%"
-        /><span>{throttledValue}</span></label
-      >
+        /><span>{throttledValue}</span>
+      </label>
     </div>
     <table>
-      <tbody
-        ><tr><td>Instant Executions:</td><td>{instantExecutionCount}</td></tr
-        ></tbody
-      >
+      <tbody>
+        <tr><td>Instant Executions:</td><td>{instantExecutionCount}</td></tr>
+      </tbody>
     </table>
     <div style="color: #666; font-size: 0.9em">
       <p>Throttled with 250ms wait time</p>

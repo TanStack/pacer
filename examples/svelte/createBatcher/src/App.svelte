@@ -30,7 +30,8 @@
         executionCount: state.executionCount,
         totalItemsProcessed: state.totalItemsProcessed,
       })}
-      >{#snippet children({
+    >
+      {#snippet children({
         size,
         items,
         executionCount,
@@ -43,9 +44,9 @@
         <div>Batches Processed: {executionCount}</div>
         <div>Items Processed: {totalItemsProcessed}</div>
         <div>
-          Processed Batches:{' '}{#each processedBatches as b, i (i)}<span
-              >[{b.join(', ')}]</span
-            >,{' '}{/each}
+          Processed Batches:{' '}{#each processedBatches as b, i (i)}<span>
+              [{b.join(', ')}]
+            </span>,{' '}{/each}
         </div>
         <div
           style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-width: 600px; margin: 16px 0"
@@ -58,8 +59,8 @@
               batcher.addItem(nextNumber)
             }}
           >
-            Add Number</button
-          ><button
+            Add Number
+          </button><button
             disabled={size === 0}
             onclick={() => {
               batcher.flush()
@@ -67,14 +68,14 @@
           >
             Flush Current Batch
           </button>
-        </div>{/snippet}</batcher.Subscribe
-    ><batcher.Subscribe selector={(state) => state}
-      >{#snippet children(state)}<pre style="margin-top: 20px">{JSON.stringify(
+        </div>{/snippet}
+    </batcher.Subscribe><batcher.Subscribe selector={(state) => state}>
+      {#snippet children(state)}<pre style="margin-top: 20px">{JSON.stringify(
             state,
             null,
             2,
-          )}</pre>{/snippet}</batcher.Subscribe
-    >
+          )}</pre>{/snippet}
+    </batcher.Subscribe>
   </div>
   <hr />
 </div>

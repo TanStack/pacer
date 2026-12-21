@@ -5,8 +5,6 @@ blockExoticSubdeps: true
 trustPolicy: 'no-downgrade'
 trustPolicyExclude:
   - chokidar@4.0.3 # Ember build tooling; same pinned exception as Hotkeys.
-  - semver@6.3.1
-  - semver@5.7.2 # Legacy Ember tooling; same pinned exception as Hotkeys.
 
 packages:
   - 'examples/**/*'
