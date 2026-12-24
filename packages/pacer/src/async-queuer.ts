@@ -432,29 +432,19 @@ export class AsyncQueuer<TValue> {
 
     // Process items concurrently up to the concurrency limit
     let scheduledAsyncWork = false
-    const activeItems = [...this.store.state.activeItems]
     while (
-      activeItems.length < this.#getConcurrency() &&
+      this.store.state.activeItems.length < this.#getConcurrency() &&
       this.store.state.items.length > 0
     ) {
-      // must be the same item that execute() takes via getNextItem(), otherwise
-      // its active slot is never released when it settles
-      const nextItem = this.peekNextItem(
-        this.options.getPriority !== defaultOptions.getPriority
-          ? 'front'
-          : this.options.getItemsFrom,
-      )
+      const nextItem = this.#takeNextItem(this.options.getItemsFrom, true)
       if (nextItem === undefined) {
         break
       }
-      activeItems.push(nextItem)
-      this.#setState({
-        activeItems: [...activeItems],
-      })
       scheduledAsyncWork = true
       ;(async () => {
         try {
-          await this.execute()
+          this.options.onItemsChange?.(this)
+          await this.#executeItem(nextItem)
         } catch {
           // errors are already surfaced via onError/errorCount (and rethrown to
           // direct execute/flush callers); swallowing here prevents unhandled
@@ -589,7 +579,26 @@ export class AsyncQueuer<TValue> {
   getNextItem = (
     position: QueuePosition = this.options.getItemsFrom ?? 'front',
   ): TValue | undefined => {
-    const { items, itemTimestamps } = this.store.state
+    const item = this.#takeNextItem(position, false)
+
+    if (item !== undefined) {
+      this.options.onItemsChange?.(this)
+    }
+
+    return item
+  }
+
+  /**
+   * Removes the next item from the queue. When `markActive` is true, the item is
+   * added to `activeItems` in the same state update, so an item added by a store
+   * subscriber cannot change which item gets executed. Callers are responsible for
+   * calling `onItemsChange`.
+   */
+  #takeNextItem = (
+    position: QueuePosition = 'front',
+    markActive: boolean,
+  ): TValue | undefined => {
+    const { activeItems, items, itemTimestamps } = this.store.state
     let item: TValue | undefined
 
     // When priority function is provided or position is 'front', always get from front (highest priority)
@@ -603,6 +612,7 @@ export class AsyncQueuer<TValue> {
         this.#setState({
           items: items.slice(1),
           itemTimestamps: itemTimestamps.slice(1),
+          activeItems: markActive ? [...activeItems, item] : activeItems,
         })
       }
     } else {
@@ -611,12 +621,9 @@ export class AsyncQueuer<TValue> {
         this.#setState({
           items: items.slice(0, -1),
           itemTimestamps: itemTimestamps.slice(0, -1),
+          activeItems: markActive ? [...activeItems, item] : activeItems,
         })
       }
-    }
-
-    if (item !== undefined) {
-      this.options.onItemsChange?.(this)
     }
 
     return item
@@ -639,8 +646,10 @@ export class AsyncQueuer<TValue> {
    * ```
    */
   execute = async (position?: QueuePosition): Promise<any> => {
-    const item = this.getNextItem(position)
+    return this.#executeItem(this.getNextItem(position))
+  }
 
+  #executeItem = async (item: TValue | undefined): Promise<any> => {
     if (item !== undefined) {
       const currentExecutionCount = this.store.state.executionCount + 1
       this.#setState({

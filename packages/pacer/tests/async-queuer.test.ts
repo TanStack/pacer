@@ -1605,6 +1605,60 @@ describe('AsyncQueuer', () => {
     })
   })
 
+  describe('adding items from a store subscriber', () => {
+    it.each(['front', 'back'] as const)(
+      'should not stall when an item is added to the %s while another becomes active',
+      async (position) => {
+        const processed: Array<string> = []
+        const asyncQueuer = new AsyncQueuer<string>(
+          async (item) => {
+            processed.push(item)
+            await new Promise((resolve) => setTimeout(resolve, 10))
+          },
+          {
+            getItemsFrom: position,
+            started: false,
+            initialItems: ['a', 'b', 'c'],
+          },
+        )
+
+        let added = false
+        asyncQueuer.store.subscribe(() => {
+          if (!added && asyncQueuer.peekActiveItems().length > 0) {
+            added = true
+            asyncQueuer.addItem('x', position)
+          }
+        })
+
+        asyncQueuer.start()
+        await vi.advanceTimersByTimeAsync(100)
+
+        expect(processed).toEqual(
+          position === 'front' ? ['a', 'x', 'b', 'c'] : ['c', 'x', 'b', 'a'],
+        )
+        expect(asyncQueuer.peekPendingItems()).toEqual([])
+        expect(asyncQueuer.peekActiveItems()).toEqual([])
+      },
+    )
+
+    it('should move an item from pending to active in a single update', async () => {
+      const asyncQueuer = new AsyncQueuer<string>(
+        () => new Promise((resolve) => setTimeout(resolve, 10)),
+        { started: false, initialItems: ['a'] },
+      )
+      const totals: Array<number> = []
+      asyncQueuer.store.subscribe(() => {
+        totals.push(asyncQueuer.peekAllItems().length)
+      })
+
+      asyncQueuer.start()
+      expect(new Set(totals)).toEqual(new Set([1]))
+
+      await vi.advanceTimersByTimeAsync(100)
+      expect(asyncQueuer.peekAllItems()).toEqual([])
+    })
+  })
+
   describe('concurrency accounting with duplicate items', () => {
     it('should never exceed concurrency when duplicate primitive items complete', async () => {
       let active = 0
