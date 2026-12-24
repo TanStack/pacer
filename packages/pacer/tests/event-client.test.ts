@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Throttler } from '../src/throttler'
 import { getPacerDevtoolsInstance, pacerEventClient } from '../src/event-client'
+import { Throttler } from '../src/throttler'
 
 describe('pacer devtools event client', () => {
   afterEach(() => {
