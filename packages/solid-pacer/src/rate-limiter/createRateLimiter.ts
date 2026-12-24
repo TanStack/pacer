@@ -1,4 +1,5 @@
 import { RateLimiter } from '@tanstack/pacer/rate-limiter'
+import { shallow, useSelector } from '@tanstack/solid-store'
 import {
   createEffect,
   createMemo,
@@ -6,17 +7,16 @@ import {
   onCleanup,
   untrack,
 } from 'solid-js'
-import { shallow, useSelector } from '@tanstack/solid-store'
-import { createPacerOptions } from '../utils/createPacerOptions'
 import { useDefaultPacerOptions } from '../provider/PacerProvider'
-import type { SolidPacerOptions } from '../types'
-import type { Store } from '@tanstack/solid-store'
-import type { Accessor, JSX } from 'solid-js'
-import type { AnyFunction } from '@tanstack/pacer/types'
+import { createPacerOptions } from '../utils/createPacerOptions'
 import type {
   RateLimiterOptions,
   RateLimiterState,
 } from '@tanstack/pacer/rate-limiter'
+import type { AnyFunction } from '@tanstack/pacer/types'
+import type { Store } from '@tanstack/solid-store'
+import type { Accessor, JSX } from 'solid-js'
+import type { SolidPacerOptions } from '../types'
 
 export interface SolidRateLimiterOptions<
   TFn extends AnyFunction,
