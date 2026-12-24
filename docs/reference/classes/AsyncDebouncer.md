@@ -75,7 +75,7 @@ const results = await asyncDebouncer.maybeExecute(inputElement.value);
 new AsyncDebouncer<TFn>(fn, initialOptions): AsyncDebouncer<TFn>;
 ```
 
-Defined in: [async-debouncer.ts:230](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-debouncer.ts#L230)
+Defined in: [async-debouncer.ts:231](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-debouncer.ts#L231)
 
 #### Parameters
 
@@ -109,7 +109,7 @@ Defined in: [async-debouncer.ts:224](https://github.com/TanStack/pacer/blob/main
 fn: TFn;
 ```
 
-Defined in: [async-debouncer.ts:231](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-debouncer.ts#L231)
+Defined in: [async-debouncer.ts:232](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-debouncer.ts#L232)
 
 ***
 
@@ -149,7 +149,7 @@ Defined in: [async-debouncer.ts:219](https://github.com/TanStack/pacer/blob/main
 abort(): void;
 ```
 
-Defined in: [async-debouncer.ts:471](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-debouncer.ts#L471)
+Defined in: [async-debouncer.ts:484](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-debouncer.ts#L484)
 
 Aborts all ongoing executions with the internal abort controllers.
 Does NOT cancel any pending execution that have not started yet.
@@ -166,7 +166,7 @@ Does NOT cancel any pending execution that have not started yet.
 cancel(): void;
 ```
 
-Defined in: [async-debouncer.ts:483](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-debouncer.ts#L483)
+Defined in: [async-debouncer.ts:497](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-debouncer.ts#L497)
 
 Cancels any pending execution that have not started yet.
 Does NOT abort any execution already in progress.
@@ -183,7 +183,7 @@ Does NOT abort any execution already in progress.
 flush(): Promise<Awaited<ReturnType<TFn>> | undefined>;
 ```
 
-Defined in: [async-debouncer.ts:406](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-debouncer.ts#L406)
+Defined in: [async-debouncer.ts:415](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-debouncer.ts#L415)
 
 Processes the current pending execution immediately
 
@@ -199,10 +199,12 @@ Processes the current pending execution immediately
 getAbortSignal(maybeExecuteCount?): AbortSignal | null;
 ```
 
-Defined in: [async-debouncer.ts:461](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-debouncer.ts#L461)
+Defined in: [async-debouncer.ts:472](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-debouncer.ts#L472)
 
 Returns the AbortSignal for a specific execution.
-If no maybeExecuteCount is provided, returns the signal for the most recent execution.
+If no maybeExecuteCount is provided, returns the signal for the latest active execution.
+Capture the signal before awaiting work, since another execution may start meanwhile.
+Explicit counts refer to executions started since the most recent reset().
 Returns null if no execution is found or not currently executing.
 
 #### Parameters
@@ -240,7 +242,7 @@ const debouncer = new AsyncDebouncer(
 maybeExecute(...args): Promise<Awaited<ReturnType<TFn>> | undefined>;
 ```
 
-Defined in: [async-debouncer.ts:318](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-debouncer.ts#L318)
+Defined in: [async-debouncer.ts:319](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-debouncer.ts#L319)
 
 Attempts to execute the debounced function.
 If a call is already in progress, it will be queued.
@@ -276,9 +278,11 @@ The error from the debounced function if no onError handler is configured
 reset(): void;
 ```
 
-Defined in: [async-debouncer.ts:491](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-debouncer.ts#L491)
+Defined in: [async-debouncer.ts:507](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-debouncer.ts#L507)
 
-Resets the debouncer state to its default values
+Resets counters and pending state without aborting active executions.
+Active executions remain abortable and keep isExecuting true until they settle.
+Explicit execution count lookups start over after reset().
 
 #### Returns
 
@@ -292,7 +296,7 @@ Resets the debouncer state to its default values
 setOptions(newOptions): void;
 ```
 
-Defined in: [async-debouncer.ts:258](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-debouncer.ts#L258)
+Defined in: [async-debouncer.ts:259](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-debouncer.ts#L259)
 
 Updates the async debouncer options
 
