@@ -1529,6 +1529,82 @@ describe('AsyncQueuer', () => {
     })
   })
 
+  describe('processing with getItemsFrom: back', () => {
+    it('should process every item and release its concurrency slot', async () => {
+      const processed: Array<string> = []
+      const asyncQueuer = new AsyncQueuer<string>(
+        async (item) => {
+          processed.push(item)
+          await new Promise((resolve) => setTimeout(resolve, 10))
+        },
+        {
+          getItemsFrom: 'back',
+          started: false,
+          initialItems: ['a', 'b', 'c', 'd'],
+        },
+      )
+
+      asyncQueuer.start()
+      expect(asyncQueuer.peekActiveItems()).toEqual(['d'])
+
+      await vi.advanceTimersByTimeAsync(100)
+      expect(processed).toEqual(['d', 'c', 'b', 'a'])
+      expect(asyncQueuer.peekActiveItems()).toEqual([])
+      expect(asyncQueuer.store.state.isIdle).toBe(true)
+
+      // the queue must still accept and process new items
+      asyncQueuer.addItem('e')
+      await vi.advanceTimersByTimeAsync(100)
+      expect(processed).toEqual(['d', 'c', 'b', 'a', 'e'])
+    })
+
+    it('should track the running items when concurrency is greater than 1', async () => {
+      const processed: Array<string> = []
+      const asyncQueuer = new AsyncQueuer<string>(
+        async (item) => {
+          processed.push(item)
+          await new Promise((resolve) => setTimeout(resolve, 10))
+        },
+        {
+          concurrency: 2,
+          getItemsFrom: 'back',
+          started: false,
+          initialItems: ['a', 'b', 'c', 'd', 'e'],
+        },
+      )
+
+      asyncQueuer.start()
+      expect(asyncQueuer.peekActiveItems()).toEqual(['e', 'd'])
+
+      await vi.advanceTimersByTimeAsync(100)
+      expect(processed).toEqual(['e', 'd', 'c', 'b', 'a'])
+      expect(asyncQueuer.peekActiveItems()).toEqual([])
+    })
+
+    it('should still process the highest priority first when getPriority is set', async () => {
+      const processed: Array<number> = []
+      const asyncQueuer = new AsyncQueuer<number>(
+        async (item) => {
+          processed.push(item)
+          await new Promise((resolve) => setTimeout(resolve, 10))
+        },
+        {
+          getItemsFrom: 'back',
+          getPriority: (item) => item,
+          started: false,
+          initialItems: [1, 3, 2],
+        },
+      )
+
+      asyncQueuer.start()
+      expect(asyncQueuer.peekActiveItems()).toEqual([3])
+
+      await vi.advanceTimersByTimeAsync(100)
+      expect(processed).toEqual([3, 2, 1])
+      expect(asyncQueuer.peekActiveItems()).toEqual([])
+    })
+  })
+
   describe('concurrency accounting with duplicate items', () => {
     it('should never exceed concurrency when duplicate primitive items complete', async () => {
       let active = 0

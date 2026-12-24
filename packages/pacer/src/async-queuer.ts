@@ -437,7 +437,13 @@ export class AsyncQueuer<TValue> {
       activeItems.length < this.#getConcurrency() &&
       this.store.state.items.length > 0
     ) {
-      const nextItem = this.peekNextItem()
+      // must be the same item that execute() takes via getNextItem(), otherwise
+      // its active slot is never released when it settles
+      const nextItem = this.peekNextItem(
+        this.options.getPriority !== defaultOptions.getPriority
+          ? 'front'
+          : this.options.getItemsFrom,
+      )
       if (nextItem === undefined) {
         break
       }
