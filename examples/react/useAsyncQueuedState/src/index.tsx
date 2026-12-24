@@ -1,6 +1,6 @@
+import { useAsyncQueuedState } from '@tanstack/react-pacer/async-queuer'
 import { useState } from 'react'
 import ReactDOM from 'react-dom/client'
-import { useAsyncQueuedState } from '@tanstack/react-pacer/async-queuer'
 
 const fakeWaitTime = 500
 
@@ -39,8 +39,7 @@ function App() {
         ) // optionally, handle errors here instead of your own try/catch
       },
     },
-    // Alternative to asyncQueuer.Subscribe: pass a selector as 3rd arg to cause re-renders and subscribe to state
-    // (state) => state,
+    (state) => ({ items: state.items }),
   )
 
   return (

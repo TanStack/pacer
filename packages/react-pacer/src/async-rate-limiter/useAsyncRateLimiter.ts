@@ -1,14 +1,14 @@
-import { useMemo, useState } from 'react'
 import { AsyncRateLimiter } from '@tanstack/pacer/async-rate-limiter'
 import { shallow, useSelector } from '@tanstack/react-store'
+import { useMemo, useState } from 'react'
 import { useDefaultPacerOptions } from '../provider/PacerProvider'
 import { useOnUnmount } from '../useOnUnmount'
-import type { Store } from '@tanstack/react-store'
-import type { AnyAsyncFunction } from '@tanstack/pacer/types'
 import type {
   AsyncRateLimiterOptions,
   AsyncRateLimiterState,
 } from '@tanstack/pacer/async-rate-limiter'
+import type { AnyAsyncFunction } from '@tanstack/pacer/types'
+import type { Store } from '@tanstack/react-store'
 import type { FunctionComponent, ReactNode } from 'react'
 
 export interface ReactAsyncRateLimiterOptions<

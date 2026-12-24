@@ -1,12 +1,13 @@
-import { defineConfig } from 'vitest/config'
+import { fileURLToPath } from 'node:url'
 import solid from 'vite-plugin-solid'
+import { defineConfig } from 'vitest/config'
 import packageJson from './package.json' with { type: 'json' }
 
 export default defineConfig({
   plugins: [solid()],
   test: {
     name: packageJson.name,
-    dir: './',
+    dir: fileURLToPath(new URL('./tests', import.meta.url)),
     watch: false,
     environment: 'happy-dom',
     setupFiles: ['./tests/test-setup.ts'],

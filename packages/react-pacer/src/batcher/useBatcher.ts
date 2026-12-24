@@ -1,10 +1,10 @@
-import { useMemo, useState } from 'react'
 import { Batcher } from '@tanstack/pacer/batcher'
 import { shallow, useSelector } from '@tanstack/react-store'
+import { useMemo, useState } from 'react'
 import { useDefaultPacerOptions } from '../provider/PacerProvider'
 import { useOnUnmount } from '../useOnUnmount'
-import type { Store } from '@tanstack/react-store'
 import type { BatcherOptions, BatcherState } from '@tanstack/pacer/batcher'
+import type { Store } from '@tanstack/react-store'
 import type { FunctionComponent, ReactNode } from 'react'
 
 export interface ReactBatcherOptions<
@@ -225,11 +225,10 @@ export function useBatcher<TValue, TSelected = {}>(
   const state = useSelector(batcher.store, selector, { compare: shallow })
 
   return useMemo(
-    () =>
-      ({
-        ...batcher,
-        state,
-      }) as ReactBatcher<TValue, TSelected>, // omit `store` in favor of `state`
+    () => ({
+      ...batcher,
+      state,
+    }), // omit `store` in favor of `state`
     [batcher, state],
   )
 }

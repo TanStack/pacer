@@ -1,14 +1,14 @@
-import { useMemo, useState } from 'react'
 import { Debouncer } from '@tanstack/pacer/debouncer'
 import { shallow, useSelector } from '@tanstack/react-store'
+import { useMemo, useState } from 'react'
 import { useDefaultPacerOptions } from '../provider/PacerProvider'
 import { useOnUnmount } from '../useOnUnmount'
-import type { Store } from '@tanstack/react-store'
 import type {
   DebouncerOptions,
   DebouncerState,
 } from '@tanstack/pacer/debouncer'
 import type { AnyFunction } from '@tanstack/pacer/types'
+import type { Store } from '@tanstack/react-store'
 import type { FunctionComponent, ReactNode } from 'react'
 
 export interface ReactDebouncerOptions<

@@ -1,5 +1,61 @@
 # @tanstack/angular-pacer
 
+## 0.27.0
+
+### Minor Changes
+
+- [#283](https://github.com/TanStack/pacer/pull/283) [`fb8a9cb`](https://github.com/TanStack/pacer/commit/fb8a9cbdc7ce03d21c76b7440dd2501b0655a1a7) - Rebuild Angular utility adapters with lazy construction, readonly selected
+  state, explicit methods, reactive options, and owner-bound instance cleanup. Replace the
+  Angular Store dependency with core Store integration and cover the adapters with
+  per-utility Angular behavior tests.
+
+  Support Angular 20 and up, including all Angular LTS versions, using stable public
+  signal, effect, and pending-task APIs.
+
+  Expose editable helpers as Angular writable signals with paced `set` and `update`
+  methods and a live `asReadonly()` view. Function-valued replacements remain data,
+  while updater callbacks run against the committed value when processed.
+
+  Dispose lazily created instances on owner destruction even when work starts
+  before the first effect runs, without creating unused instances during cleanup.
+
+  Keep callable signal values type-safe by allowing raw utility writes only as
+  updaters returning those values; `set` continues to accept function-valued data.
+
+  Avoid processing an unchanged initial source value in debounced, throttled, and rate-limited reflected helpers, preserving stability and capacity for real changes.
+
+  Keep core scheduling outside NgZone while running the provided processing function inside NgZone, so plain component field updates render in zone-based applications.
+
+  Allow `providePacerOptions` to accept a defaults factory evaluated in its injection context.
+
+  Rename reflected helpers from `*Computed` to `*Value`, align Queuer Items source filenames with their APIs, and update examples and guides.
+
+  Name the public utility in development errors for calls outside an injection
+  context, with assertions guarded by `ngDevMode` for production removal.
+
+## 0.26.0
+
+### Minor Changes
+
+- [#273](https://github.com/TanStack/pacer/pull/273) [`9106856`](https://github.com/TanStack/pacer/commit/91068562cfd0c3107c9eed7496f0764c65921aa5) - Accept getter-based option objects and options factories across Angular and Solid utilities and helpers. Update the existing utility when options change, preserve pending work, and use current provider defaults and cleanup callbacks. Defer Angular reactive options until required inputs are available.
+
+- [#273](https://github.com/TanStack/pacer/pull/273) [`9106856`](https://github.com/TanStack/pacer/commit/91068562cfd0c3107c9eed7496f0764c65921aa5) - Add Vue, Svelte, Lit, Alpine, Ember, and Octane adapters with reactive options, selected state, child subscriptions, lifecycle cleanup, state and value helpers, and framework guides and examples. Add Vue, Svelte, and Angular devtools integrations and a framework-independent Pacer plugin for the TanStack Devtools host. Update compatible dependencies while retaining TypeScript 6 and the workspace minimum release age.
+
+  Lit defaults inherit through the component subtree, including shadow roots, and update descendant utilities when provider options change.
+
+  Vue, Svelte, Lit, and Alpine selectors also refresh when their reactive inputs change without a utility store update.
+
+  Ember queues process initial items after rendering so their callbacks can update tracked state safely.
+
+  Keep callback-only hooks in React, Preact, and Octane. Vue, Svelte, Lit, Alpine, Ember, and Angular use the lifecycle-owned utility methods directly: `maybeExecute` for debouncing, throttling, and rate limiting, and `addItem` for batching. Angular users should replace `inject*Callback(...)` with the corresponding instance factory and call its method from event handlers. Avoid reading methods during field initialization when options depend on required inputs.
+
+- [#273](https://github.com/TanStack/pacer/pull/273) [`9106856`](https://github.com/TanStack/pacer/commit/91068562cfd0c3107c9eed7496f0764c65921aa5) - Return the processed scalar from `injectQueuedValue` and defer source reads until Angular inputs are available. Support primitive initial values and explicit options for object or function initial values. Replace uses of the previous `queued()` pending-items array with `queued.queuer.state().items` or `injectQueuedSignal`.
+
+### Patch Changes
+
+- Updated dependencies [[`9106856`](https://github.com/TanStack/pacer/commit/91068562cfd0c3107c9eed7496f0764c65921aa5), [`9106856`](https://github.com/TanStack/pacer/commit/91068562cfd0c3107c9eed7496f0764c65921aa5)]:
+  - @tanstack/pacer@0.23.1
+
 ## 0.25.0
 
 ### Minor Changes

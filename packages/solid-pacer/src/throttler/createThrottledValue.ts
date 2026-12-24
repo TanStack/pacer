@@ -1,8 +1,9 @@
 import { createEffect } from 'solid-js'
 import { createThrottledSignal } from './createThrottledSignal'
-import type { SolidThrottler, SolidThrottlerOptions } from './createThrottler'
-import type { Accessor, Setter } from 'solid-js'
 import type { ThrottlerState } from '@tanstack/pacer/throttler'
+import type { Accessor, Setter } from 'solid-js'
+import type { SolidPacerOptions } from '../types'
+import type { SolidThrottler, SolidThrottlerOptions } from './createThrottler'
 
 /**
  * A high-level Solid hook that creates a throttled version of a value that updates at most once within a specified time window.
@@ -63,7 +64,9 @@ import type { ThrottlerState } from '@tanstack/pacer/throttler'
  */
 export function createThrottledValue<TValue, TSelected = {}>(
   value: Accessor<TValue>,
-  initialOptions: SolidThrottlerOptions<Setter<TValue>, TSelected>,
+  initialOptions: SolidPacerOptions<
+    SolidThrottlerOptions<Setter<TValue>, TSelected>
+  >,
   selector?: (state: ThrottlerState<Setter<TValue>>) => TSelected,
 ): [Accessor<TValue>, SolidThrottler<Setter<TValue>, TSelected>] {
   const [throttledValue, setThrottledValue, throttler] = createThrottledSignal(

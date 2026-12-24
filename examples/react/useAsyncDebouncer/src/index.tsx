@@ -1,7 +1,7 @@
-import { useState } from 'react'
-import ReactDOM from 'react-dom/client'
 import { useAsyncDebouncer } from '@tanstack/react-pacer/async-debouncer'
 import { PacerProvider } from '@tanstack/react-pacer/provider'
+import { useState } from 'react'
+import ReactDOM from 'react-dom/client'
 
 interface SearchResult {
   id: number
@@ -50,7 +50,7 @@ function App() {
       // throwOnError: true,
       asyncRetryerOptions: {
         maxAttempts: 3,
-        maxExecutionTime: 1000,
+        maxExecutionTime: 3000,
       },
     },
     // Alternative to asyncDebouncer.Subscribe: pass a selector as 3rd arg to cause re-renders and subscribe to state
