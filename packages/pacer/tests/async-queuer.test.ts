@@ -1699,31 +1699,75 @@ describe('AsyncQueuer', () => {
       expect(asyncQueuer.peekActiveItems()).toEqual([])
     })
 
-    it('should not execute an item when a subscriber resets the queue as it becomes active', async () => {
-      const processed: Array<string> = []
+    it.each(['new', 'old'])(
+      'should not execute an item when a subscriber resets the queue as it becomes active and adds "%s"',
+      async (replacement) => {
+        const processed: Array<string> = []
+        const asyncQueuer = new AsyncQueuer<string>(
+          (item) => {
+            processed.push(item)
+            return Promise.resolve()
+          },
+          { started: false, initialItems: ['old'] },
+        )
+
+        let didReset = false
+        asyncQueuer.store.subscribe(() => {
+          if (!didReset && asyncQueuer.peekActiveItems().length > 0) {
+            didReset = true
+            asyncQueuer.stop()
+            asyncQueuer.abort()
+            asyncQueuer.reset()
+            asyncQueuer.addItem(replacement)
+          }
+        })
+
+        asyncQueuer.start()
+        await vi.advanceTimersByTimeAsync(100)
+
+        expect(processed).toEqual([replacement])
+        expect(asyncQueuer.peekActiveItems()).toEqual([])
+      },
+    )
+
+    it('should keep the slot of an equal item when an execution from before a reset settles', async () => {
       const asyncQueuer = new AsyncQueuer<string>(
-        (item) => {
-          processed.push(item)
-          return Promise.resolve()
-        },
-        { started: false, initialItems: ['old'] },
+        () => new Promise((resolve) => setTimeout(resolve, 20)),
+        { started: false, initialItems: ['a'] },
       )
 
-      let didReset = false
-      asyncQueuer.store.subscribe(() => {
-        if (!didReset && asyncQueuer.peekActiveItems().length > 0) {
-          didReset = true
-          asyncQueuer.stop()
-          asyncQueuer.abort()
-          asyncQueuer.reset()
-          asyncQueuer.addItem('new')
-        }
-      })
+      asyncQueuer.start()
+      await vi.advanceTimersByTimeAsync(10)
+      asyncQueuer.reset()
+      asyncQueuer.addItem('a')
+      asyncQueuer.addItem('b')
+
+      // the first execution settles while the second 'a' is still running
+      await vi.advanceTimersByTimeAsync(15)
+      expect(asyncQueuer.peekActiveItems()).toEqual(['a'])
+      expect(asyncQueuer.peekPendingItems()).toEqual(['b'])
+
+      await vi.advanceTimersByTimeAsync(100)
+      expect(asyncQueuer.peekAllItems()).toEqual([])
+    })
+  })
+
+  describe('manual execution of an equal item', () => {
+    it('should not release the slot of the automatic execution', async () => {
+      const durations = [30, 5]
+      const asyncQueuer = new AsyncQueuer<string>(
+        () => new Promise((resolve) => setTimeout(resolve, durations.shift())),
+        { started: false, initialItems: ['a', 'a'] },
+      )
 
       asyncQueuer.start()
-      await vi.advanceTimersByTimeAsync(100)
+      asyncQueuer.execute()
 
-      expect(processed).toEqual(['new'])
+      // only the manual execution has settled
+      await vi.advanceTimersByTimeAsync(10)
+      expect(asyncQueuer.peekActiveItems()).toEqual(['a'])
+
+      await vi.advanceTimersByTimeAsync(100)
       expect(asyncQueuer.peekActiveItems()).toEqual([])
     })
   })

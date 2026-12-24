@@ -323,6 +323,7 @@ export class AsyncQueuer<TValue> {
     AsyncRetryer<(item: TValue) => Promise<any>>
   >()
   #timeoutIds: Set<ReturnType<typeof setTimeout>> = new Set()
+  #resetCount = 0 // lets work started before a reset be told apart from newer work
 
   constructor(
     public fn: (item: TValue) => Promise<any>,
@@ -436,6 +437,7 @@ export class AsyncQueuer<TValue> {
       this.store.state.activeItems.length < this.#getConcurrency() &&
       this.store.state.items.length > 0
     ) {
+      const resetCount = this.#resetCount
       const nextItem = this.#takeNextItem(this.options.getItemsFrom, true)
       if (nextItem === undefined) {
         break
@@ -447,8 +449,8 @@ export class AsyncQueuer<TValue> {
             this.options.onItemsChange?.(this)
           } finally {
             // skip the item if a subscriber or callback reset the queue
-            if (this.store.state.activeItems.includes(nextItem)) {
-              await this.#executeItem(nextItem)
+            if (resetCount === this.#resetCount) {
+              await this.#executeItem(nextItem, true)
             }
           }
         } catch {
@@ -652,11 +654,15 @@ export class AsyncQueuer<TValue> {
    * ```
    */
   execute = async (position?: QueuePosition): Promise<any> => {
-    return this.#executeItem(this.getNextItem(position))
+    return this.#executeItem(this.getNextItem(position), false)
   }
 
-  #executeItem = async (item: TValue | undefined): Promise<any> => {
+  #executeItem = async (
+    item: TValue | undefined,
+    ownsActiveSlot: boolean,
+  ): Promise<any> => {
     if (item !== undefined) {
+      const resetCount = this.#resetCount
       const currentExecutionCount = this.store.state.executionCount + 1
       this.#setState({
         executionCount: currentExecutionCount,
@@ -691,7 +697,13 @@ export class AsyncQueuer<TValue> {
         const activeItemIndex = remainingActiveItems.findIndex((activeItem) =>
           Object.is(activeItem, item),
         )
-        if (activeItemIndex !== -1) {
+        // manual executions never had a slot and a reset already released it, so
+        // a match in those cases belongs to another execution of an equal item
+        if (
+          ownsActiveSlot &&
+          resetCount === this.#resetCount &&
+          activeItemIndex !== -1
+        ) {
           remainingActiveItems.splice(activeItemIndex, 1)
         }
         this.#setState({
@@ -932,6 +944,7 @@ export class AsyncQueuer<TValue> {
    * Resets the queuer state to its default values
    */
   reset = (): void => {
+    this.#resetCount++
     this.#setState(getDefaultAsyncQueuerState<TValue>())
     this.options.onItemsChange?.(this)
     this.asyncRetryers.forEach((retryer) => retryer.reset())
