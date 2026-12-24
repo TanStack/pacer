@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { AsyncDebouncer } from '../src/async-debouncer'
-import { AsyncThrottler } from '../src/async-throttler'
-import { AsyncQueuer } from '../src/async-queuer'
 import { AsyncBatcher } from '../src/async-batcher'
+import { AsyncDebouncer } from '../src/async-debouncer'
+import { AsyncQueuer } from '../src/async-queuer'
+import { AsyncThrottler } from '../src/async-throttler'
 
 beforeEach(() => {
   vi.useFakeTimers()
@@ -21,7 +21,7 @@ function deferred<T>() {
 
 it('scheduled call survives earlier execution completion', async () => {
   const a = deferred<number>()
-  const calls: number[] = []
+  const calls: Array<number> = []
   const d = new AsyncDebouncer(
     async (n: number) => {
       calls.push(n)

@@ -9,17 +9,22 @@ test.beforeEach(async ({ page, exampleUrl }) => {
       exact: true,
     }),
   ).toBeVisible()
-  // Let Angular bootstrap before pausing timers; runFor also advances render frames.
-  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 100))
+  // Pause after bootstrap with enough margin for the browser round trip on busy hosts.
+  // runFor below also advances Angular render frames.
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 10_000))
 })
 
 test('renders the search example with no results', async ({ page }) => {
   await expect(page.getByRole('searchbox')).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Search Results', exact: true })).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: 'Search Results', exact: true }),
+  ).toBeVisible()
   await expect(page.getByRole('listitem')).toHaveCount(0)
 })
 
-test('returns the simulated search results after the asynchronous call', async ({ page }) => {
+test('returns the simulated search results after the asynchronous call', async ({
+  page,
+}) => {
   await page.getByRole('searchbox').fill('pacer')
   await page.clock.runFor(32)
   await page.clock.runFor(32)

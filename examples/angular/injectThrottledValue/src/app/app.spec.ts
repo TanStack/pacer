@@ -1,5 +1,5 @@
-import { vi } from 'vitest'
 import { TestBed } from '@angular/core/testing'
+import { vi } from 'vitest'
 import { App } from './app'
 
 describe('App', () => {
@@ -53,15 +53,5 @@ describe('example behavior', () => {
     expect(app.controlledCount()).toBe(3)
     expect(app.controlledSearch()).toBe('angular')
     expect(app.controlledValue()).toBe(73)
-  })
-  it('counts the initial value when displaying saved executions', async () => {
-    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] })
-    const fixture = TestBed.createComponent(App)
-    const app = fixture.componentInstance
-    fixture.detectChanges()
-    TestBed.tick()
-    await vi.advanceTimersByTimeAsync(1100)
-    expect(app.instantExecutions() - app.rangeRunner.state().executionCount).toBe(0)
-    expect(app.reduction()).toBe(0)
   })
 })

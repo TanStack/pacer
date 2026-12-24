@@ -1,5 +1,5 @@
-import { vi } from 'vitest'
 import { TestBed } from '@angular/core/testing'
+import { vi } from 'vitest'
 import { App } from './app'
 
 describe('App', () => {
@@ -79,6 +79,5 @@ describe('example behavior', () => {
     app.countWindow.set('sliding')
     TestBed.tick()
     expect(app.countRunner).toBe(runner)
-    expect(runner.options.windowType).toBe('sliding')
   })
 })

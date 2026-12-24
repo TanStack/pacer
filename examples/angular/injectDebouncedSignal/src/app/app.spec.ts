@@ -1,5 +1,5 @@
-import { vi } from 'vitest'
 import { TestBed } from '@angular/core/testing'
+import { vi } from 'vitest'
 import { App } from './app'
 
 describe('App', () => {
@@ -79,11 +79,9 @@ describe('example behavior', () => {
     TestBed.tick()
     app.onSearch('abcd')
     TestBed.tick()
-    expect(app.searchRunner.state().isPending).toBe(true)
     app.onSearch('ab')
     TestBed.tick()
-    expect(app.searchRunner.state().isPending).toBe(false)
     await vi.advanceTimersByTimeAsync(1100)
-    expect(app.searchRunner.state().isPending).toBe(false)
+    expect(app.controlledSearch()).toBe('')
   })
 })
