@@ -1763,6 +1763,37 @@ describe('AsyncQueuer', () => {
       expect(asyncQueuer.peekAllItems()).toEqual([])
     })
 
+    it('should respect the wait time between items added after a reset', async () => {
+      const processed: Array<string> = []
+      const asyncQueuer = new AsyncQueuer<string>(
+        (item) => {
+          processed.push(item)
+          return new Promise((resolve) => setTimeout(resolve, 90))
+        },
+        { started: false, wait: 100, initialItems: ['old'] },
+      )
+
+      let didReset = false
+      asyncQueuer.setOptions({
+        onItemsChange: (queuer) => {
+          if (!didReset) {
+            didReset = true
+            queuer.reset()
+            queuer.addItem('a')
+            queuer.addItem('b')
+          }
+        },
+      })
+
+      asyncQueuer.start()
+      // 'a' settles after 90ms, so 'b' is due at 190ms
+      await vi.advanceTimersByTimeAsync(189)
+      expect(processed).toEqual(['a'])
+
+      await vi.advanceTimersByTimeAsync(1)
+      expect(processed).toEqual(['a', 'b'])
+    })
+
     it('should keep the slot of an equal item when an execution from before a reset settles', async () => {
       const asyncQueuer = new AsyncQueuer<string>(
         () => new Promise((resolve) => setTimeout(resolve, 20)),

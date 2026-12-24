@@ -462,6 +462,11 @@ export class AsyncQueuer<TValue> {
           // rejections and keeps the processing chain alive
         }
 
+        // after a reset, only newer work schedules the next tick
+        if (resetCount !== this.#resetCount) {
+          return
+        }
+
         const wait = this.#getWait()
         if (wait > 0) {
           const timeoutId = setTimeout(() => {
