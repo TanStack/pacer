@@ -1,5 +1,6 @@
-import { render } from 'preact'
-import { useState } from 'preact/hooks'
+import { TanStackDevtools } from '@tanstack/preact-devtools'
+import { useDebouncedValue } from '@tanstack/preact-pacer'
+import { pacerDevtoolsPlugin } from '@tanstack/preact-pacer-devtools'
 import {
   QueryClient,
   QueryClientProvider,
@@ -7,9 +8,8 @@ import {
   useQuery,
 } from '@tanstack/preact-query'
 import { PreactQueryDevtoolsPanel } from '@tanstack/preact-query-devtools'
-import { TanStackDevtools } from '@tanstack/preact-devtools'
-import { useDebouncedValue } from '@tanstack/preact-pacer'
-import { pacerDevtoolsPlugin } from '@tanstack/preact-pacer-devtools'
+import { render } from 'preact'
+import { useState } from 'preact/hooks'
 
 interface Post {
   id: number

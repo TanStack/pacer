@@ -1,5 +1,6 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { TanStackDevtools } from '@tanstack/react-devtools'
+import { useDebouncer } from '@tanstack/react-pacer'
+import { pacerDevtoolsPlugin } from '@tanstack/react-pacer-devtools'
 import {
   QueryClient,
   QueryClientProvider,
@@ -10,9 +11,8 @@ import {
   useQueryClient,
 } from '@tanstack/react-query'
 import { ReactQueryDevtoolsPanel } from '@tanstack/react-query-devtools'
-import { TanStackDevtools } from '@tanstack/react-devtools'
-import { useDebouncer } from '@tanstack/react-pacer'
-import { pacerDevtoolsPlugin } from '@tanstack/react-pacer-devtools'
+import React from 'react'
+import ReactDOM from 'react-dom/client'
 
 interface Note {
   text: string

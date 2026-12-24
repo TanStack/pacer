@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { TanStackDevtools } from '@tanstack/vue-devtools'
+import { useDebouncer } from '@tanstack/vue-pacer'
+import { pacerDevtoolsPlugin } from '@tanstack/vue-pacer-devtools'
 import {
   queryOptions,
   useMutation,
@@ -8,9 +10,7 @@ import {
   useQueryClient,
 } from '@tanstack/vue-query'
 import { VueQueryDevtoolsPanel } from '@tanstack/vue-query-devtools'
-import { TanStackDevtools } from '@tanstack/vue-devtools'
-import { useDebouncer } from '@tanstack/vue-pacer'
-import { pacerDevtoolsPlugin } from '@tanstack/vue-pacer-devtools'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 
 interface Note {
   text: string

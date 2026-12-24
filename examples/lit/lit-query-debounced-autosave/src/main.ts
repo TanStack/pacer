@@ -1,3 +1,5 @@
+import { TanStackDevtoolsCore } from '@tanstack/devtools'
+import { createDebouncer } from '@tanstack/lit-pacer'
 import {
   QueryClient,
   QueryClientProvider,
@@ -7,11 +9,9 @@ import {
   useMutationState,
   onlineManager,
 } from '@tanstack/lit-query'
-import { LitElement, html } from 'lit'
-import { TanStackDevtoolsCore } from '@tanstack/devtools'
-import { TanstackQueryDevtoolsPanel } from '@tanstack/query-devtools'
-import { createDebouncer } from '@tanstack/lit-pacer'
 import { pacerDevtoolsPlugin } from '@tanstack/pacer-devtools'
+import { TanstackQueryDevtoolsPanel } from '@tanstack/query-devtools'
+import { LitElement, html } from 'lit'
 import type { TanStackDevtoolsPlugin } from '@tanstack/devtools'
 
 interface Note {

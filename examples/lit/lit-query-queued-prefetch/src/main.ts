@@ -1,3 +1,5 @@
+import { TanStackDevtoolsCore } from '@tanstack/devtools'
+import { createAsyncQueuer } from '@tanstack/lit-pacer'
 import {
   QueryClient,
   QueryClientProvider,
@@ -5,11 +7,9 @@ import {
   onlineManager,
   queryOptions,
 } from '@tanstack/lit-query'
-import { LitElement, html, nothing } from 'lit'
-import { TanStackDevtoolsCore } from '@tanstack/devtools'
-import { TanstackQueryDevtoolsPanel } from '@tanstack/query-devtools'
-import { createAsyncQueuer } from '@tanstack/lit-pacer'
 import { pacerDevtoolsPlugin } from '@tanstack/pacer-devtools'
+import { TanstackQueryDevtoolsPanel } from '@tanstack/query-devtools'
+import { LitElement, html, nothing } from 'lit'
 import type { TanStackDevtoolsPlugin } from '@tanstack/devtools'
 
 interface Post {

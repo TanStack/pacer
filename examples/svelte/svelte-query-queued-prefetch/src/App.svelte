@@ -1,13 +1,13 @@
 <script lang="ts">
+  import { TanStackDevtools } from '@tanstack/svelte-devtools'
+  import { createAsyncQueuer } from '@tanstack/svelte-pacer'
+  import { pacerDevtoolsPlugin } from '@tanstack/svelte-pacer-devtools'
   import {
     QueryClient,
     QueryClientProvider,
     createQuery,
     queryOptions,
   } from '@tanstack/svelte-query'
-  import { TanStackDevtools } from '@tanstack/svelte-devtools'
-  import { createAsyncQueuer } from '@tanstack/svelte-pacer'
-  import { pacerDevtoolsPlugin } from '@tanstack/svelte-pacer-devtools'
   import QueryDevtoolsPanel from './QueryDevtoolsPanel.svelte'
 
   interface Post {

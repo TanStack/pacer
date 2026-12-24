@@ -131,7 +131,7 @@ test('shows the prefetcher in the Pacer devtools next to the Query panel', async
     page,
     async () => {
       // Hover a different post each time so the debounced prefetcher updates.
-      const title = titles[hovered++ % titles.length]!
+      const title = titles[hovered++ % titles.length]
       await page.getByRole('link', { name: title, exact: true }).hover()
       await page.clock.runFor(1)
     },

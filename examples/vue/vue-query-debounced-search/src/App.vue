@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { keepPreviousData, useQuery } from '@tanstack/vue-query'
-import { VueQueryDevtoolsPanel } from '@tanstack/vue-query-devtools'
 import { TanStackDevtools } from '@tanstack/vue-devtools'
 import { useDebouncedValue } from '@tanstack/vue-pacer'
 import { pacerDevtoolsPlugin } from '@tanstack/vue-pacer-devtools'
+import { keepPreviousData, useQuery } from '@tanstack/vue-query'
+import { VueQueryDevtoolsPanel } from '@tanstack/vue-query-devtools'
+import { computed, ref } from 'vue'
 
 interface Post {
   id: number

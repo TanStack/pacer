@@ -1,8 +1,8 @@
 <script lang="ts">
+  import { TanstackQueryDevtoolsPanel } from '@tanstack/query-devtools'
   // Svelte Query has no devtools panel component yet, so mount the core panel
   // into the TanStack Devtools plugin container
   import { onlineManager } from '@tanstack/svelte-query'
-  import { TanstackQueryDevtoolsPanel } from '@tanstack/query-devtools'
   import type { QueryClient } from '@tanstack/svelte-query'
 
   let { client, theme }: { client: QueryClient; theme?: 'light' | 'dark' } =

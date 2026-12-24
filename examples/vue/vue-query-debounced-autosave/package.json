@@ -10,16 +10,16 @@
     "test:e2e": "PLAYWRIGHT_TEST_DIR=$PWD/tests/e2e playwright test --config ../../../playwright.config.ts"
   },
   "dependencies": {
-    "@tanstack/vue-devtools": "^0.2.27",
+    "@tanstack/vue-devtools": "^0.2.28",
     "@tanstack/vue-pacer": "workspace:*",
     "@tanstack/vue-pacer-devtools": "workspace:*",
-    "@tanstack/vue-query": "^5.104.2",
-    "@tanstack/vue-query-devtools": "^6.3.2",
-    "vue": "^3.5.43"
+    "@tanstack/vue-query": "^5.107.1",
+    "@tanstack/vue-query-devtools": "^6.4.1",
+    "vue": "^3.5.45"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.9",
-    "vite": "^8.3.2",
-    "vue-tsc": "^3.3.12"
+    "@vitejs/plugin-vue": "^6.0.11",
+    "vite": "^8.3.8",
+    "vue-tsc": "^3.3.14"
   }
 }
