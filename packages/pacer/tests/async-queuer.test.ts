@@ -1659,6 +1659,75 @@ describe('AsyncQueuer', () => {
     })
   })
 
+  describe('releasing active slots', () => {
+    it('should process every item when onItemsChange throws', async () => {
+      const processed: Array<string> = []
+      const asyncQueuer = new AsyncQueuer<string>(
+        (item) => {
+          processed.push(item)
+          return Promise.resolve()
+        },
+        { started: false, initialItems: ['a', 'b'] },
+      )
+      asyncQueuer.setOptions({
+        onItemsChange: () => {
+          throw new Error('callback error')
+        },
+      })
+
+      asyncQueuer.start()
+      await vi.advanceTimersByTimeAsync(100)
+
+      expect(processed).toEqual(['a', 'b'])
+      expect(asyncQueuer.peekActiveItems()).toEqual([])
+    })
+
+    it('should release the slot of a NaN item', async () => {
+      const processed: Array<number> = []
+      const asyncQueuer = new AsyncQueuer<number>(
+        (item) => {
+          processed.push(item)
+          return Promise.resolve()
+        },
+        { started: false, initialItems: [1, NaN, 2] },
+      )
+
+      asyncQueuer.start()
+      await vi.advanceTimersByTimeAsync(100)
+
+      expect(processed).toEqual([1, NaN, 2])
+      expect(asyncQueuer.peekActiveItems()).toEqual([])
+    })
+
+    it('should not execute an item when a subscriber resets the queue as it becomes active', async () => {
+      const processed: Array<string> = []
+      const asyncQueuer = new AsyncQueuer<string>(
+        (item) => {
+          processed.push(item)
+          return Promise.resolve()
+        },
+        { started: false, initialItems: ['old'] },
+      )
+
+      let didReset = false
+      asyncQueuer.store.subscribe(() => {
+        if (!didReset && asyncQueuer.peekActiveItems().length > 0) {
+          didReset = true
+          asyncQueuer.stop()
+          asyncQueuer.abort()
+          asyncQueuer.reset()
+          asyncQueuer.addItem('new')
+        }
+      })
+
+      asyncQueuer.start()
+      await vi.advanceTimersByTimeAsync(100)
+
+      expect(processed).toEqual(['new'])
+      expect(asyncQueuer.peekActiveItems()).toEqual([])
+    })
+  })
+
   describe('concurrency accounting with duplicate items', () => {
     it('should never exceed concurrency when duplicate primitive items complete', async () => {
       let active = 0

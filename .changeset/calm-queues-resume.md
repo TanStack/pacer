@@ -2,4 +2,4 @@
 '@tanstack/pacer': patch
 ---
 
-Fix `AsyncQueuer` stalling when `getItemsFrom` is `'back'` or when a store subscriber adds items, by dequeuing an item and marking it as active in a single state update.
+Fix `AsyncQueuer` stalling because an active slot was never released: when `getItemsFrom` is `'back'`, when a store subscriber adds items, when `onItemsChange` throws, or when an item is `NaN`.

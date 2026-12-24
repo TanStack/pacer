@@ -443,8 +443,14 @@ export class AsyncQueuer<TValue> {
       scheduledAsyncWork = true
       ;(async () => {
         try {
-          this.options.onItemsChange?.(this)
-          await this.#executeItem(nextItem)
+          try {
+            this.options.onItemsChange?.(this)
+          } finally {
+            // skip the item if a subscriber or callback reset the queue
+            if (this.store.state.activeItems.includes(nextItem)) {
+              await this.#executeItem(nextItem)
+            }
+          }
         } catch {
           // errors are already surfaced via onError/errorCount (and rethrown to
           // direct execute/flush callers); swallowing here prevents unhandled
@@ -681,7 +687,10 @@ export class AsyncQueuer<TValue> {
         // remove only one occurrence so duplicate item values keep accurate
         // concurrency accounting
         const remainingActiveItems = [...this.store.state.activeItems]
-        const activeItemIndex = remainingActiveItems.indexOf(item)
+        // unlike indexOf, Object.is also matches NaN
+        const activeItemIndex = remainingActiveItems.findIndex((activeItem) =>
+          Object.is(activeItem, item),
+        )
         if (activeItemIndex !== -1) {
           remainingActiveItems.splice(activeItemIndex, 1)
         }
