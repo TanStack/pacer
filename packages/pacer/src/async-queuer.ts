@@ -434,6 +434,9 @@ export class AsyncQueuer<TValue> {
     // Process items concurrently up to the concurrency limit
     let scheduledAsyncWork = false
     while (
+      // a callback or subscriber may stop the queue while this loop runs
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+      this.store.state.isRunning &&
       this.store.state.activeItems.length < this.#getConcurrency() &&
       this.store.state.items.length > 0
     ) {

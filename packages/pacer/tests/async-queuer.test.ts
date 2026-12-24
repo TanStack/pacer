@@ -1730,6 +1730,39 @@ describe('AsyncQueuer', () => {
       },
     )
 
+    it('should not start an item added while stopped when onItemsChange resets the queue', async () => {
+      const processed: Array<string> = []
+      const asyncQueuer = new AsyncQueuer<string>(
+        (item) => {
+          processed.push(item)
+          return Promise.resolve()
+        },
+        { started: false, initialItems: ['old'] },
+      )
+
+      let didReset = false
+      asyncQueuer.setOptions({
+        onItemsChange: (queuer) => {
+          if (!didReset) {
+            didReset = true
+            queuer.reset()
+            queuer.stop()
+            queuer.addItem('new')
+          }
+        },
+      })
+
+      asyncQueuer.start()
+      await vi.advanceTimersByTimeAsync(100)
+      expect(processed).toEqual([])
+      expect(asyncQueuer.peekPendingItems()).toEqual(['new'])
+
+      asyncQueuer.start()
+      await vi.advanceTimersByTimeAsync(100)
+      expect(processed).toEqual(['new'])
+      expect(asyncQueuer.peekAllItems()).toEqual([])
+    })
+
     it('should keep the slot of an equal item when an execution from before a reset settles', async () => {
       const asyncQueuer = new AsyncQueuer<string>(
         () => new Promise((resolve) => setTimeout(resolve, 20)),
