@@ -4,42 +4,30 @@ import { injectQueuedSignal } from '@tanstack/angular-pacer'
 @Component({
   selector: 'app-root',
   templateUrl: './app.html',
-  styleUrl: './app.css',
 })
 export class App {
-  protected readonly next = signal(1)
-  protected readonly lastProcessed = signal<number | null>(null)
-  protected readonly processed = signal<Array<number>>([])
-
-  private readonly queued = injectQueuedSignal<number>(
-    (item) => {
-      this.lastProcessed.set(item)
-      this.processed.update((prev) => [...prev, item])
-    },
-    {
-      wait: 500,
-      started: true,
-    },
+  readonly source = signal('')
+  readonly currentValue = signal(50)
+  readonly instantExecutions = signal(0)
+  readonly queued = injectQueuedSignal(
+    '',
+    { maxSize: 25, wait: 500 },
+    (state) => state,
   )
-
-  protected readonly items = this.queued
-  private readonly addItem = this.queued.addItem
-  protected readonly queue = this.queued.queuer
-
-  protected enqueue(): void {
-    const value = this.next()
-    this.next.set(value + 1)
-    this.addItem(value)
+  readonly queuer = this.queued.queuer
+  readonly rangeQueued = injectQueuedSignal(
+    50,
+    { maxSize: 100, wait: 100 },
+    (state) => state,
+  )
+  readonly rangeQueue = this.rangeQueued.queuer
+  onSearch(value: string): void {
+    this.source.set(value)
+    this.queued.set(value)
   }
-
-  protected enqueueFive(): void {
-    for (let i = 0; i < 5; i++) {
-      this.enqueue()
-    }
-  }
-
-  protected clearProcessed(): void {
-    this.lastProcessed.set(null)
-    this.processed.set([])
+  onRange(value: number): void {
+    this.currentValue.set(value)
+    this.rangeQueued.set(value)
+    this.instantExecutions.update((count) => count + 1)
   }
 }

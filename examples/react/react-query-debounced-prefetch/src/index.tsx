@@ -1,12 +1,12 @@
-import React, { useEffect } from 'react'
-import ReactDOM from 'react-dom/client'
+import { useDebouncedValue } from '@tanstack/react-pacer'
 import {
   QueryClient,
   QueryClientProvider,
   useQuery,
 } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
-import { useDebouncedValue } from '@tanstack/react-pacer'
+import React, { useEffect } from 'react'
+import ReactDOM from 'react-dom/client'
 
 // Fetch all posts
 const fetchPosts = async () => {
@@ -40,11 +40,14 @@ function PostList({
   >(null)
 
   // debounce the hovered post id to avoid excessive prefetches
-  const [debouncedHoveredPostId] = useDebouncedValue(currentHoveredPostId, {
-    wait: 100, // adjust this value to see the difference
+  const [debouncedHoveredPostId] = useDebouncedValue(
+    currentHoveredPostId,
+    {
+      wait: 100, // adjust this value to see the difference
+    },
     // Alternative to debouncer.Subscribe: pass a selector as 3rd arg to cause re-renders and subscribe to state
     // (state) => state,
-  })
+  )
 
   // perform the prefetch when the debounced hovered post id changes
   useEffect(() => {

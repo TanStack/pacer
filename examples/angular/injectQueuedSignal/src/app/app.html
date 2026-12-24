@@ -1,23 +1,79 @@
-<h1>injectQueuedSignal</h1>
-
-<p>Next: {{ next() }}</p>
-<p>Last processed: {{ lastProcessed() }}</p>
-
-<button (click)="enqueue()">Enqueue</button>
-<button (click)="enqueueFive()">Enqueue x5</button>
-<button (click)="queue.clear()">Clear queue</button>
-<button (click)="clearProcessed()">Clear processed</button>
-
-<p>Queued items: {{ items().length }}</p>
-<ul>
-  @for (item of items(); track $index) {
-  <li>{{ item }}</li>
-  }
-</ul>
-
-<p>Processed: {{ processed().length }}</p>
-<ul>
-  @for (item of processed(); track $index) {
-  <li>{{ item }}</li>
-  }
-</ul>
+<h1>TanStack Pacer injectQueuedSignal Example</h1>
+<section>
+  <h2>Queued search value</h2>
+  <label
+    >Search
+    <input
+      type="search"
+      [value]="source()"
+      (input)="onSearch($any($event.target).value)"
+      placeholder="Enter search term..."
+  /></label>
+  <p>Current Value: {{ queued() }}</p>
+  <p>Queue Size: {{ queuer.state().size }}</p>
+  <p>Queue Full: {{ queuer.state().isFull }}</p>
+  <p>Queue Empty: {{ queuer.state().isEmpty }}</p>
+  <p>Queue Idle: {{ queuer.state().isIdle }}</p>
+  <p>Status: {{ queuer.state().status }}</p>
+  <p>Items Processed: {{ queuer.state().executionCount }}</p>
+  <button
+    type="button"
+    (click)="queuer.execute()"
+    [disabled]="queuer.state().isEmpty"
+  >
+    Process Next
+  </button>
+  <button
+    type="button"
+    (click)="queuer.clear()"
+    [disabled]="queuer.state().isEmpty"
+  >
+    Clear Queue
+  </button>
+  <button
+    type="button"
+    (click)="queuer.reset()"
+    [disabled]="queuer.state().isEmpty"
+  >
+    Reset Queue
+  </button>
+  <button
+    type="button"
+    (click)="queuer.start()"
+    [disabled]="queuer.state().isRunning"
+  >
+    Start Processing
+  </button>
+  <button
+    type="button"
+    (click)="queuer.stop()"
+    [disabled]="!queuer.state().isRunning"
+  >
+    Stop Processing
+  </button>
+</section>
+<section>
+  <h2>Queued range</h2>
+  <label
+    >Current Range
+    <input
+      type="range"
+      min="0"
+      max="100"
+      [value]="currentValue()"
+      (input)="onRange($any($event.target).valueAsNumber)"
+  /></label>
+  <p>Instant Value: {{ currentValue() }}</p>
+  <label
+    >Queued Range
+    <input type="range" min="0" max="100" [value]="rangeQueued()" disabled
+  /></label>
+  <p>Queued Value: {{ rangeQueued() }}</p>
+  <p>Values Submitted: {{ instantExecutions() }}</p>
+  <p>Pending Items: {{ rangeQueue.state().size }}</p>
+  <p>Queue Full: {{ rangeQueue.state().isFull }}</p>
+  <p>Queue Empty: {{ rangeQueue.state().isEmpty }}</p>
+  <p>Queue Idle: {{ rangeQueue.state().isIdle }}</p>
+  <p>Status: {{ rangeQueue.state().status }}</p>
+  <p>Items Processed: {{ rangeQueue.state().executionCount }}</p>
+</section>

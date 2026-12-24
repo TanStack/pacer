@@ -6,35 +6,28 @@ import { injectThrottledValue } from '@tanstack/angular-pacer'
   templateUrl: './app.html',
 })
 export class App {
-  // Immediate input
-  protected readonly instantInput = signal('')
-
-  // Throttled value (500ms) + throttler state
-  protected readonly throttled = injectThrottledValue(
-    this.instantInput,
-    { wait: 500 },
-    (state) => ({
-      isPending: state.isPending,
-    }),
-  )
-  protected readonly throttler = this.throttled.throttler
-
-  protected onInput(e: Event): void {
-    const v = (e.target as HTMLInputElement).value
-    this.instantInput.set(v)
+  readonly instantCount = signal(0)
+  readonly search = signal('')
+  readonly currentValue = signal(50)
+  readonly instantExecutions = signal(1)
+  readonly controlledCount = injectThrottledValue(this.instantCount, () => ({
+    wait: 1000,
+  }))
+  readonly controlledSearch = injectThrottledValue(this.search, () => ({
+    wait: 1000,
+  }))
+  readonly controlledValue = injectThrottledValue(this.currentValue, () => ({
+    wait: 250,
+  }))
+  increment(): void {
+    const next = this.instantCount() + 1
+    this.instantCount.set(next)
   }
-
-  protected clear(): void {
-    this.instantInput.set('')
+  onSearch(value: string): void {
+    this.search.set(value)
   }
-
-  protected hammerInput(): void {
-    for (let i = 0; i < 12; i++) {
-      this.instantInput.set(`${Date.now()}-${i}`)
-    }
-  }
-
-  protected cancelPending(): void {
-    this.throttler.cancel()
+  onRange(value: number): void {
+    this.currentValue.set(value)
+    this.instantExecutions.update((count) => count + 1)
   }
 }

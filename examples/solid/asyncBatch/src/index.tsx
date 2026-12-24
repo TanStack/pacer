@@ -1,6 +1,6 @@
+import { asyncBatch } from '@tanstack/solid-pacer/async-batcher'
 import { For, createSignal } from 'solid-js'
 import { render } from 'solid-js/web'
-import { asyncBatch } from '@tanstack/solid-pacer/async-batcher'
 
 const fakeProcessingTime = 1000
 
@@ -183,13 +183,7 @@ function App() {
         <div>
           <h3>Errors ({errors().length})</h3>
           <div>
-            <For each={errors()}>
-              {(error, index) => (
-                <div>
-                  {index() + 1}: {error}
-                </div>
-              )}
-            </For>
+            <For each={errors()}>{(error) => <div>{error}</div>}</For>
           </div>
           <button onClick={() => setErrors([])}>Clear Errors</button>
         </div>

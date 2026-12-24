@@ -1,6 +1,6 @@
+import { Debouncer } from '@tanstack/pacer'
 import { render } from 'solid-js/web'
 import { afterEach, expect, it, vi } from 'vitest'
-import { Debouncer } from '@tanstack/pacer'
 import {
   PacerContextProvider,
   usePacerDevtoolsState,

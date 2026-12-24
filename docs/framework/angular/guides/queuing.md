@@ -43,21 +43,20 @@ Choose another utility when:
 
 ## Choose an API
 
-- `injectQueuedSignal` or `injectQueuedValue` for queue-driven signals
+- `injectQueuedValue` to queue observed source values
+- `injectQueuedSignal` to queue individual `set` and `update` operations
+- `injectQueuerItems` for a signal of pending queue items
 - `injectQueuer` for direct queue lifecycle and ordering control
 
-Use the queued state or value API when queue contents drive the UI. Use the instance API for ordering, capacity, expiration, pause, resume, flush, and manual processing.
+Use the items helper when queue contents drive the UI. Use the instance API for ordering, capacity, expiration, pause, resume, flush, and manual processing.
 
 ## Angular example
 
 ```ts
-import { injectQueuedSignal } from '@tanstack/angular-pacer'
+import { injectQueuerItems } from '@tanstack/angular-pacer'
 
 export class JobQueueComponent {
-  readonly queued = injectQueuedSignal(processJob, { wait: 500 }, (state) => ({
-    items: state.items,
-    isRunning: state.isRunning,
-  }))
+  readonly queued = injectQueuerItems(processJob, { wait: 500 })
 
   add() {
     this.queued.addItem(nextJob())
@@ -68,6 +67,43 @@ export class JobQueueComponent {
 The focused snippets later in this guide use `injectQueuer` and assume they run inside an Angular injection context.
 
 Pass `initialItems` when work is already available at creation time. The queue applies its normal insertion and capacity rules, and automatic processing can begin immediately unless `started: false` is set.
+
+## Reading pending items
+
+`queued()` returns the waiting items as a readonly array. Use the `addItem` shortcut to enqueue items and `queued.queuer` to control processing:
+
+```ts
+const queued = injectQueuerItems(processItem, { started: false })
+queued.addItem('first')
+queued.addItem('second')
+console.log(queued()) // ['first', 'second']
+queued.queuer.start()
+```
+
+Pass a third-argument selector to expose counters or running state through `queued.queuer.state()`. The items signal still returns the waiting items.
+
+## Queued values
+
+`injectQueuedValue` returns the last processed source value. It queues the initial value and subsequent values observed by Angular effects. Multiple source writes before an effect runs are observed as one change.
+
+```ts
+const source = signal('')
+const queued = injectQueuedValue(source, { wait: 500 })
+source.set('next')
+console.log(queued()) // Last processed value.
+```
+
+`injectQueuedSignal` returns an editable signal whose accepted writes are queued individually. Each updater runs against the value at processing time:
+
+```ts
+const count = injectQueuedSignal(0, { started: false })
+count.set(1)
+count.update((previous) => previous + 2)
+count.queuer.flush()
+console.log(count()) // 3
+```
+
+Both helpers accept a selector for their attached `queuer.state()`. The editable helper queues replacement values or updater functions. Updaters are evaluated against the committed value when processed, matching the delayed setter behavior of React and Solid.
 
 ## Ordering items
 
@@ -237,11 +273,15 @@ queuer.reset()
 
 ## Configuring and observing the queue
 
-Use `setOptions()` to update future behavior. Changing `started` through `setOptions()` does not call `start()` or `stop()`.
+Use an options function to read reactive configuration:
 
 ```ts
-queuer.setOptions({ wait: 250, maxSize: 20 })
-queuer.start()
+import { signal } from '@angular/core'
+
+const options = signal({ wait: 500, maxSize: 10 })
+const queuer = injectQueuer(processItem, options)
+
+options.set({ wait: 250, maxSize: 20 })
 ```
 
 The `wait` option may be a function that receives the queuer instance:
@@ -265,7 +305,7 @@ The adapter stops automatic processing when its owner is destroyed. Providing `o
 
 ## Reactive state
 
-The adapter subscribes only to the state returned by the selector argument. Without a selector, the adapter state is empty. Create the utility in an Angular injection context, usually as a component or service field initializer and select only fields used by the view:
+Pass a selector to expose the state used by your view through `state()`. Without a selector, `state()` returns `{}`:
 
 ```ts
 const queuer = injectQueuer(processItem, { wait: 250 }, (state) => ({
@@ -276,7 +316,7 @@ const queuer = injectQueuer(processItem, { wait: 250 }, (state) => ({
 console.log(queuer.state().size, queuer.state().isRunning)
 ```
 
-Option functions and lifecycle callbacks receive the underlying public utility instance. The `.store.state` reads inside those callbacks in the examples above are supported. Rendering code should read the selected adapter state shown here.
+Option callbacks receive the core utility instance. Read the selected `state()` signal in templates.
 
 `initialState` can restore selected queue state that your app has persisted. If it includes `items`, they take precedence over `initialItems`; `initialState.isRunning` likewise takes precedence over `started`. Restore only durable fields. Pending timers are not restored.
 

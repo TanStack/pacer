@@ -1,6 +1,6 @@
 import { Store } from '@tanstack/store'
-import { parseFunctionOrValue } from './utils'
 import { emitChange, pacerEventClient } from './event-client'
+import { parseFunctionOrValue } from './utils'
 
 export interface QueuerState<TValue> {
   /**
@@ -434,8 +434,8 @@ export class Queuer<TValue> {
         ? this.options.getPriority!(item)
         : (item as any)?.priority
 
-    const items = this.store.state.items
-    const itemTimestamps = this.store.state.itemTimestamps
+    const items = [...this.store.state.items]
+    const itemTimestamps = [...this.store.state.itemTimestamps]
 
     if (priority !== undefined) {
       // Insert based on priority - higher priority items go to front
