@@ -290,7 +290,7 @@ Pass default options to `createPacerScope`. Every utility created through that s
 
 ```ts
 const scope = createPacerScope({
-  debouncer: { wait: 500 },
+  debouncer: { leading: true },
   asyncQueuer: { concurrency: 3 },
   rateLimiter: { limit: 5, window: 60_000 },
 })

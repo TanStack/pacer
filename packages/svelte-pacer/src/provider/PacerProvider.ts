@@ -13,15 +13,15 @@ import type { SveltePacerOptions } from '../types'
 
 export interface PacerProviderOptions {
   asyncBatcher?: Partial<SvelteAsyncBatcherOptions<any, any>>
-  asyncDebouncer?: Partial<SvelteAsyncDebouncerOptions<any, any>>
+  asyncDebouncer?: Partial<Omit<SvelteAsyncDebouncerOptions<any, any>, 'wait'>>
   asyncQueuer?: Partial<SvelteAsyncQueuerOptions<any, any>>
   asyncRateLimiter?: Partial<SvelteAsyncRateLimiterOptions<any, any>>
-  asyncThrottler?: Partial<SvelteAsyncThrottlerOptions<any, any>>
+  asyncThrottler?: Partial<Omit<SvelteAsyncThrottlerOptions<any, any>, 'wait'>>
   batcher?: Partial<SvelteBatcherOptions<any, any>>
-  debouncer?: Partial<SvelteDebouncerOptions<any, any>>
+  debouncer?: Partial<Omit<SvelteDebouncerOptions<any, any>, 'wait'>>
   queuer?: Partial<SvelteQueuerOptions<any, any>>
   rateLimiter?: Partial<SvelteRateLimiterOptions<any, any>>
-  throttler?: Partial<SvelteThrottlerOptions<any, any>>
+  throttler?: Partial<Omit<SvelteThrottlerOptions<any, any>, 'wait'>>
 }
 
 const PacerContext = Symbol('Pacer')

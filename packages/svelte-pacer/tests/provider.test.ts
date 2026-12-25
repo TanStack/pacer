@@ -3,7 +3,7 @@ import { expect, it } from 'vitest'
 import { createDebouncer } from '../src'
 import ProviderHost from './ProviderHost.svelte'
 import { source } from './source.svelte'
-import type { SvelteDebouncer } from '../src'
+import type { PacerProviderOptions, SvelteDebouncer } from '../src'
 
 it('tracks provider defaults and preserves local overrides', async () => {
   const enabled = source(false)
@@ -31,4 +31,20 @@ it('tracks provider defaults and preserves local overrides', async () => {
   expect(local.options.enabled).toBe(false)
   await unmount(component)
   target.remove()
+})
+
+it('keeps wait out of debouncer and throttler provider defaults', () => {
+  const defaults: PacerProviderOptions = {
+    // @ts-expect-error pass `wait` when creating each utility
+    asyncDebouncer: { wait: 100 },
+    // @ts-expect-error pass `wait` when creating each utility
+    asyncThrottler: { wait: 100 },
+    // @ts-expect-error pass `wait` when creating each utility
+    debouncer: { wait: 100 },
+    // @ts-expect-error pass `wait` when creating each utility
+    throttler: { wait: 100 },
+    batcher: { wait: 100 },
+    queuer: { wait: 100 },
+  }
+  expect(defaults.queuer?.wait).toBe(100)
 })

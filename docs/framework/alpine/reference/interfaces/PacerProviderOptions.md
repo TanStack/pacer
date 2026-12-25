@@ -22,7 +22,7 @@ Defined in: [provider/PacerProvider.ts:15](https://github.com/TanStack/pacer/blo
 ### asyncDebouncer?
 
 ```ts
-optional asyncDebouncer?: Partial<AlpineAsyncDebouncerOptions<any, any>>;
+optional asyncDebouncer?: Partial<Omit<AlpineAsyncDebouncerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [provider/PacerProvider.ts:16](https://github.com/TanStack/pacer/blob/main/packages/alpine-pacer/src/provider/PacerProvider.ts#L16)
@@ -52,7 +52,7 @@ Defined in: [provider/PacerProvider.ts:18](https://github.com/TanStack/pacer/blo
 ### asyncThrottler?
 
 ```ts
-optional asyncThrottler?: Partial<AlpineAsyncThrottlerOptions<any, any>>;
+optional asyncThrottler?: Partial<Omit<AlpineAsyncThrottlerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [provider/PacerProvider.ts:19](https://github.com/TanStack/pacer/blob/main/packages/alpine-pacer/src/provider/PacerProvider.ts#L19)
@@ -72,7 +72,7 @@ Defined in: [provider/PacerProvider.ts:20](https://github.com/TanStack/pacer/blo
 ### debouncer?
 
 ```ts
-optional debouncer?: Partial<AlpineDebouncerOptions<any, any>>;
+optional debouncer?: Partial<Omit<AlpineDebouncerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [provider/PacerProvider.ts:21](https://github.com/TanStack/pacer/blob/main/packages/alpine-pacer/src/provider/PacerProvider.ts#L21)
@@ -102,7 +102,7 @@ Defined in: [provider/PacerProvider.ts:23](https://github.com/TanStack/pacer/blo
 ### throttler?
 
 ```ts
-optional throttler?: Partial<AlpineThrottlerOptions<any, any>>;
+optional throttler?: Partial<Omit<AlpineThrottlerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [provider/PacerProvider.ts:24](https://github.com/TanStack/pacer/blob/main/packages/alpine-pacer/src/provider/PacerProvider.ts#L24)

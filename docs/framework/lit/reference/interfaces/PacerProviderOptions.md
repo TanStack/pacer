@@ -22,7 +22,7 @@ Defined in: [provider/PacerProvider.ts:16](https://github.com/TanStack/pacer/blo
 ### asyncDebouncer?
 
 ```ts
-optional asyncDebouncer?: Partial<LitAsyncDebouncerOptions<any, any>>;
+optional asyncDebouncer?: Partial<Omit<LitAsyncDebouncerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [provider/PacerProvider.ts:17](https://github.com/TanStack/pacer/blob/main/packages/lit-pacer/src/provider/PacerProvider.ts#L17)
@@ -52,7 +52,7 @@ Defined in: [provider/PacerProvider.ts:19](https://github.com/TanStack/pacer/blo
 ### asyncThrottler?
 
 ```ts
-optional asyncThrottler?: Partial<LitAsyncThrottlerOptions<any, any>>;
+optional asyncThrottler?: Partial<Omit<LitAsyncThrottlerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [provider/PacerProvider.ts:20](https://github.com/TanStack/pacer/blob/main/packages/lit-pacer/src/provider/PacerProvider.ts#L20)
@@ -72,7 +72,7 @@ Defined in: [provider/PacerProvider.ts:21](https://github.com/TanStack/pacer/blo
 ### debouncer?
 
 ```ts
-optional debouncer?: Partial<LitDebouncerOptions<any, any>>;
+optional debouncer?: Partial<Omit<LitDebouncerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [provider/PacerProvider.ts:22](https://github.com/TanStack/pacer/blob/main/packages/lit-pacer/src/provider/PacerProvider.ts#L22)
@@ -102,7 +102,7 @@ Defined in: [provider/PacerProvider.ts:24](https://github.com/TanStack/pacer/blo
 ### throttler?
 
 ```ts
-optional throttler?: Partial<LitThrottlerOptions<any, any>>;
+optional throttler?: Partial<Omit<LitThrottlerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [provider/PacerProvider.ts:25](https://github.com/TanStack/pacer/blob/main/packages/lit-pacer/src/provider/PacerProvider.ts#L25)

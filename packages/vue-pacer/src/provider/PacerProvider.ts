@@ -20,15 +20,15 @@ import type { VuePacerOptions } from '../types'
 
 export interface PacerProviderOptions {
   asyncBatcher?: Partial<VueAsyncBatcherOptions<any, any>>
-  asyncDebouncer?: Partial<VueAsyncDebouncerOptions<any, any>>
+  asyncDebouncer?: Partial<Omit<VueAsyncDebouncerOptions<any, any>, 'wait'>>
   asyncQueuer?: Partial<VueAsyncQueuerOptions<any, any>>
   asyncRateLimiter?: Partial<VueAsyncRateLimiterOptions<any, any>>
-  asyncThrottler?: Partial<VueAsyncThrottlerOptions<any, any>>
+  asyncThrottler?: Partial<Omit<VueAsyncThrottlerOptions<any, any>, 'wait'>>
   batcher?: Partial<VueBatcherOptions<any, any>>
-  debouncer?: Partial<VueDebouncerOptions<any, any>>
+  debouncer?: Partial<Omit<VueDebouncerOptions<any, any>, 'wait'>>
   queuer?: Partial<VueQueuerOptions<any, any>>
   rateLimiter?: Partial<VueRateLimiterOptions<any, any>>
-  throttler?: Partial<VueThrottlerOptions<any, any>>
+  throttler?: Partial<Omit<VueThrottlerOptions<any, any>, 'wait'>>
 }
 
 const PacerContext: InjectionKey<() => PacerProviderOptions> = Symbol('Pacer')

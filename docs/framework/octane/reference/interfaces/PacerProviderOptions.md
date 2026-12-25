@@ -22,7 +22,7 @@ Defined in: [provider/PacerProvider.ts:14](https://github.com/TanStack/pacer/blo
 ### asyncDebouncer?
 
 ```ts
-optional asyncDebouncer?: Partial<OctaneAsyncDebouncerOptions<any, any>>;
+optional asyncDebouncer?: Partial<Omit<OctaneAsyncDebouncerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [provider/PacerProvider.ts:15](https://github.com/TanStack/pacer/blob/main/packages/octane-pacer/src/provider/PacerProvider.ts#L15)
@@ -52,7 +52,7 @@ Defined in: [provider/PacerProvider.ts:17](https://github.com/TanStack/pacer/blo
 ### asyncThrottler?
 
 ```ts
-optional asyncThrottler?: Partial<OctaneAsyncThrottlerOptions<any, any>>;
+optional asyncThrottler?: Partial<Omit<OctaneAsyncThrottlerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [provider/PacerProvider.ts:18](https://github.com/TanStack/pacer/blob/main/packages/octane-pacer/src/provider/PacerProvider.ts#L18)
@@ -72,7 +72,7 @@ Defined in: [provider/PacerProvider.ts:19](https://github.com/TanStack/pacer/blo
 ### debouncer?
 
 ```ts
-optional debouncer?: Partial<OctaneDebouncerOptions<any, any>>;
+optional debouncer?: Partial<Omit<OctaneDebouncerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [provider/PacerProvider.ts:20](https://github.com/TanStack/pacer/blob/main/packages/octane-pacer/src/provider/PacerProvider.ts#L20)
@@ -102,7 +102,7 @@ Defined in: [provider/PacerProvider.ts:22](https://github.com/TanStack/pacer/blo
 ### throttler?
 
 ```ts
-optional throttler?: Partial<OctaneThrottlerOptions<any, any>>;
+optional throttler?: Partial<Omit<OctaneThrottlerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [provider/PacerProvider.ts:23](https://github.com/TanStack/pacer/blob/main/packages/octane-pacer/src/provider/PacerProvider.ts#L23)

@@ -246,7 +246,7 @@ export function Root() {
   return (
     <PacerProvider
       defaultOptions={{
-        debouncer: { wait: 500 },
+        debouncer: { leading: true },
         asyncQueuer: { concurrency: 3 },
         rateLimiter: { limit: 5, window: 60_000 },
       }}

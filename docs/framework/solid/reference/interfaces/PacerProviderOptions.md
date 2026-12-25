@@ -22,7 +22,7 @@ Defined in: [provider/PacerProvider.tsx:15](https://github.com/TanStack/pacer/bl
 ### asyncDebouncer?
 
 ```ts
-optional asyncDebouncer?: Partial<SolidAsyncDebouncerOptions<any, any>>;
+optional asyncDebouncer?: Partial<Omit<SolidAsyncDebouncerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [provider/PacerProvider.tsx:16](https://github.com/TanStack/pacer/blob/main/packages/solid-pacer/src/provider/PacerProvider.tsx#L16)
@@ -52,7 +52,7 @@ Defined in: [provider/PacerProvider.tsx:18](https://github.com/TanStack/pacer/bl
 ### asyncThrottler?
 
 ```ts
-optional asyncThrottler?: Partial<SolidAsyncThrottlerOptions<any, any>>;
+optional asyncThrottler?: Partial<Omit<SolidAsyncThrottlerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [provider/PacerProvider.tsx:19](https://github.com/TanStack/pacer/blob/main/packages/solid-pacer/src/provider/PacerProvider.tsx#L19)
@@ -72,7 +72,7 @@ Defined in: [provider/PacerProvider.tsx:20](https://github.com/TanStack/pacer/bl
 ### debouncer?
 
 ```ts
-optional debouncer?: Partial<SolidDebouncerOptions<any, any>>;
+optional debouncer?: Partial<Omit<SolidDebouncerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [provider/PacerProvider.tsx:21](https://github.com/TanStack/pacer/blob/main/packages/solid-pacer/src/provider/PacerProvider.tsx#L21)
@@ -102,7 +102,7 @@ Defined in: [provider/PacerProvider.tsx:23](https://github.com/TanStack/pacer/bl
 ### throttler?
 
 ```ts
-optional throttler?: Partial<SolidThrottlerOptions<any, any>>;
+optional throttler?: Partial<Omit<SolidThrottlerOptions<any, any>, "wait">>;
 ```
 
 Defined in: [provider/PacerProvider.tsx:24](https://github.com/TanStack/pacer/blob/main/packages/solid-pacer/src/provider/PacerProvider.tsx#L24)
