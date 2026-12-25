@@ -9,7 +9,7 @@ title: asyncDebounce
 function asyncDebounce<TFn>(fn, initialOptions): (...args) => Promise<Awaited<ReturnType<TFn>> | undefined>;
 ```
 
-Defined in: [async-debouncer.ts:561](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-debouncer.ts#L561)
+Defined in: [async-debouncer.ts:581](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-debouncer.ts#L581)
 
 Creates an async debounced function that delays execution until after a specified wait time.
 The debounced function will only execute once the wait period has elapsed without any new calls.

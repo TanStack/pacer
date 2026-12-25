@@ -79,7 +79,7 @@ const result = await throttler.maybeExecute(inputElement.value);
 new AsyncThrottler<TFn>(fn, initialOptions): AsyncThrottler<TFn>;
 ```
 
-Defined in: [async-throttler.ts:242](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-throttler.ts#L242)
+Defined in: [async-throttler.ts:244](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-throttler.ts#L244)
 
 #### Parameters
 
@@ -113,7 +113,7 @@ Defined in: [async-throttler.ts:236](https://github.com/TanStack/pacer/blob/main
 fn: TFn;
 ```
 
-Defined in: [async-throttler.ts:243](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-throttler.ts#L243)
+Defined in: [async-throttler.ts:245](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-throttler.ts#L245)
 
 ***
 
@@ -153,7 +153,7 @@ Defined in: [async-throttler.ts:231](https://github.com/TanStack/pacer/blob/main
 abort(): void;
 ```
 
-Defined in: [async-throttler.ts:535](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-throttler.ts#L535)
+Defined in: [async-throttler.ts:548](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-throttler.ts#L548)
 
 Aborts all ongoing executions with the internal abort controllers.
 Does NOT cancel any pending execution that have not started yet.
@@ -170,7 +170,7 @@ Does NOT cancel any pending execution that have not started yet.
 cancel(): void;
 ```
 
-Defined in: [async-throttler.ts:545](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-throttler.ts#L545)
+Defined in: [async-throttler.ts:559](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-throttler.ts#L559)
 
 Cancels any pending execution that have not started yet.
 Does NOT abort any execution already in progress.
@@ -187,9 +187,10 @@ Does NOT abort any execution already in progress.
 flush(): Promise<Awaited<ReturnType<TFn>> | undefined>;
 ```
 
-Defined in: [async-throttler.ts:464](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-throttler.ts#L464)
+Defined in: [async-throttler.ts:474](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-throttler.ts#L474)
 
 Processes the current pending execution immediately
+The original maybeExecute call and flush share the execution's result or error.
 
 #### Returns
 
@@ -203,10 +204,12 @@ Processes the current pending execution immediately
 getAbortSignal(maybeExecuteCount?): AbortSignal | null;
 ```
 
-Defined in: [async-throttler.ts:525](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-throttler.ts#L525)
+Defined in: [async-throttler.ts:536](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-throttler.ts#L536)
 
 Returns the AbortSignal for a specific execution.
-If no maybeExecuteCount is provided, returns the signal for the most recent execution.
+If no maybeExecuteCount is provided, returns the signal for the latest active execution.
+Capture the signal before awaiting work, since another execution may start meanwhile.
+Explicit counts refer to executions started since the most recent reset().
 Returns null if no execution is found or not currently executing.
 
 #### Parameters
@@ -248,7 +251,7 @@ const throttler = new AsyncThrottler(
 maybeExecute(...args): Promise<Awaited<ReturnType<TFn>> | undefined>;
 ```
 
-Defined in: [async-throttler.ts:338](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-throttler.ts#L338)
+Defined in: [async-throttler.ts:340](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-throttler.ts#L340)
 
 Attempts to execute the throttled function. The execution behavior depends on the throttler options:
 
@@ -290,9 +293,11 @@ await throttled.maybeExecute('c', 'd');
 reset(): void;
 ```
 
-Defined in: [async-throttler.ts:559](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-throttler.ts#L559)
+Defined in: [async-throttler.ts:572](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-throttler.ts#L572)
 
-Resets the debouncer state to its default values
+Resets counters and pending state without aborting active executions.
+Active executions remain abortable and keep isExecuting true until they settle.
+Explicit execution count lookups start over after reset().
 
 #### Returns
 
@@ -306,7 +311,7 @@ Resets the debouncer state to its default values
 setOptions(newOptions): void;
 ```
 
-Defined in: [async-throttler.ts:270](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-throttler.ts#L270)
+Defined in: [async-throttler.ts:272](https://github.com/TanStack/pacer/blob/main/packages/pacer/src/async-throttler.ts#L272)
 
 Updates the async throttler options
 
