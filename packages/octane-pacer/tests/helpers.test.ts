@@ -1,4 +1,5 @@
-import { createRoot, drainPassiveEffects, flushSync } from 'octane'
+import { createRoot, flushSync } from 'octane'
+import { drainPassiveEffects } from 'octane/internal/client'
 import { afterEach, expect, it, vi } from 'vitest'
 import { Fixture, capture } from './Helpers.tsrx'
 

@@ -56,11 +56,11 @@
     />{#if loading}<div>Loading...</div>{/if}
   </div>
   <table>
-    <tbody
-      ><tr><td>Instant Search:</td><td>{searchText}</td></tr><tr
-        ><td>Debounced Search:</td><td>{debouncedSearchText}</td></tr
-      ></tbody
-    >
+    <tbody>
+      <tr><td>Instant Search:</td><td>{searchText}</td></tr><tr>
+        <td>Debounced Search:</td><td>{debouncedSearchText}</td>
+      </tr>
+    </tbody>
   </table>
   <div>
     <h3>Search Results:</h3>

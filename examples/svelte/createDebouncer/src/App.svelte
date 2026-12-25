@@ -80,8 +80,10 @@
     <div>
       <button onclick={increment}>Increment</button><button
         onclick={() => debouncer.flush()}
-        style="margin-left: 10px">Flush</button
+        style="margin-left: 10px"
       >
+        Flush
+      </button>
     </div>
     <debouncer.Subscribe selector={(state) => state}>
       {#snippet children(state)}
@@ -141,17 +143,17 @@
           step="50"
           bind:value={wait}
         />
-      </label><label
-        ><input type="checkbox" bind:checked={enabled} />Enabled</label
-      >
+      </label><label>
+        <input type="checkbox" bind:checked={enabled} />Enabled
+      </label>
       <p>
         Changing the delay affects the next scheduled call. Disabling cancels
         pending work.
       </p>
     </fieldset>
     <div style="margin-bottom: 20px">
-      <label
-        >Current Range:<input
+      <label>
+        Current Range:<input
           type="range"
           min="0"
           max="100"
@@ -162,8 +164,8 @@
       </label>
     </div>
     <div style="margin-bottom: 20px">
-      <label
-        >Debounced Range (Readonly):<input
+      <label>
+        Debounced Range (Readonly):<input
           type="range"
           min="0"
           max="100"
@@ -183,25 +185,26 @@
         >
           {#snippet children({ isPending, executionCount })}
             <tr><td>Is Pending:</td><td>{isPending.toString()}</td></tr>
-            <tr><td>Instant Executions:</td><td>{instantExecutionCount}</td></tr
-            >
+            <tr>
+              <td>Instant Executions:</td><td>{instantExecutionCount}</td>
+            </tr>
             <tr><td>Debounced Executions:</td><td>{executionCount}</td></tr>
-            <tr
-              ><td>Saved Executions:</td><td
-                >{instantExecutionCount - executionCount}</td
-              ></tr
-            >
-            <tr
-              ><td>% Reduction:</td><td
-                >{instantExecutionCount === 0
+            <tr>
+              <td>Saved Executions:</td><td>
+                {instantExecutionCount - executionCount}
+              </td>
+            </tr>
+            <tr>
+              <td>% Reduction:</td><td>
+                {instantExecutionCount === 0
                   ? '0'
                   : Math.round(
                       ((instantExecutionCount - executionCount) /
                         instantExecutionCount) *
                         100,
-                    )}%</td
-              ></tr
-            >
+                    )}%
+              </td>
+            </tr>
           {/snippet}
         </setValueDebouncer.Subscribe>
       </tbody>

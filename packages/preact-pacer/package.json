@@ -62,11 +62,11 @@
   },
   "dependencies": {
     "@tanstack/pacer": "workspace:*",
-    "@tanstack/preact-store": "^0.13.5"
+    "@tanstack/preact-store": "^0.13.6"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
-    "preact": "^11.2.0"
+    "preact": "^11.3.0"
   },
   "peerDependencies": {
     "preact": ">=10.0.0"

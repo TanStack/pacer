@@ -55,7 +55,8 @@
       items: state.items,
       isRunning: state.isRunning,
     })}
-    >{#snippet children({
+  >
+    {#snippet children({
       size,
       isFull,
       isEmpty,
@@ -106,17 +107,24 @@
           }}
           disabled={isFull}
         >
-          Add Async Task</button
-        ><button onclick={() => asyncQueuer.getNextItem()}>Get Next Item</button
-        ><button onclick={() => asyncQueuer.clear()} disabled={isEmpty}>
-          Clear Queue</button
-        ><br /><button onclick={() => asyncQueuer.start()} disabled={isRunning}>
-          Start Processing</button
-        ><button onclick={() => asyncQueuer.stop()} disabled={!isRunning}>
+          Add Async Task
+        </button><button onclick={() => asyncQueuer.getNextItem()}>
+          Get Next Item
+        </button><button onclick={() => asyncQueuer.clear()} disabled={isEmpty}>
+          Clear Queue
+        </button><br /><button
+          onclick={() => asyncQueuer.start()}
+          disabled={isRunning}
+        >
+          Start Processing
+        </button><button
+          onclick={() => asyncQueuer.stop()}
+          disabled={!isRunning}
+        >
           Stop Processing
         </button>
-      </div>{/snippet}</asyncQueuer.Subscribe
-  >
+      </div>{/snippet}
+  </asyncQueuer.Subscribe>
   <pre style="margin-top: 20px"><asyncQueuer.Subscribe
       selector={(state) => state}
       >{#snippet children(state)}{JSON.stringify(

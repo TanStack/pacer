@@ -66,11 +66,11 @@
   <div>
     <h1>TanStack Pacer debounce Example 1</h1>
     <table>
-      <tbody
-        ><tr><td>Instant Count:</td><td>{instantCount}</td></tr><tr
-          ><td>Debounced Count:</td><td>{debouncedCount}</td></tr
-        ></tbody
-      >
+      <tbody>
+        <tr><td>Instant Count:</td><td>{instantCount}</td></tr><tr>
+          <td>Debounced Count:</td><td>{debouncedCount}</td>
+        </tr>
+      </tbody>
     </table>
     <div><button onclick={increment}>Increment</button></div>
   </div>
@@ -87,39 +87,39 @@
       />
     </div>
     <table>
-      <tbody
-        ><tr><td>Instant Search:</td><td>{searchText}</td></tr><tr
-          ><td>Debounced Search:</td><td>{debouncedSearchText}</td></tr
-        ></tbody
-      >
+      <tbody>
+        <tr><td>Instant Search:</td><td>{searchText}</td></tr><tr>
+          <td>Debounced Search:</td><td>{debouncedSearchText}</td>
+        </tr>
+      </tbody>
     </table>
   </div>
   <hr />
   <div>
     <h1>TanStack Pacer debounce Example 3</h1>
     <div style="margin-bottom: 20px">
-      <label
-        >Instant Range:<input
+      <label>
+        Instant Range:<input
           type="range"
           min="0"
           max="100"
           value={instantValue}
           oninput={handleRangeChange}
           style="width: 100%"
-        /><span>{instantValue}</span></label
-      >
+        /><span>{instantValue}</span>
+      </label>
     </div>
     <div>
-      <label
-        >Debounced Range (Readonly):<input
+      <label>
+        Debounced Range (Readonly):<input
           type="range"
           min="0"
           max="100"
           value={debouncedValue}
           disabled
           style="width: 100%"
-        /><span>{debouncedValue}</span></label
-      >
+        /><span>{debouncedValue}</span>
+      </label>
     </div>
   </div>
 </div>

@@ -94,7 +94,8 @@
       errorCount: state.errorCount,
       totalItemsProcessed: state.totalItemsProcessed,
     })}
-    >{#snippet children({
+  >
+    {#snippet children({
       size,
       isExecuting,
       status,
@@ -110,20 +111,23 @@
         <div>Successful Batches: {successCount}</div>
         <div>Failed Batches: {errorCount}</div>
         <div>Total Items Processed: {totalItemsProcessed}</div>
-      </div>{/snippet}</asyncBatcher.Subscribe
-  ><asyncBatcher.Subscribe selector={(state) => ({ items: state.items })}
-    >{#snippet children({ items })}<div>
+      </div>{/snippet}
+  </asyncBatcher.Subscribe><asyncBatcher.Subscribe
+    selector={(state) => ({ items: state.items })}
+  >
+    {#snippet children({ items })}<div>
         <h3>Current Batch Items</h3>
         <div style="min-height: 100px">
-          {#if items.length === 0}<em>No items in current batch</em
-            >{:else}{#each items as item, index (index)}<div>
+          {#if items.length === 0}<em>
+              No items in current batch
+            </em>{:else}{#each items as item, index (index)}<div>
                 {index + 1}: {item.value} (added at{' '}{new Date(
                   item.timestamp,
                 ).toLocaleTimeString()})
               </div>{/each}{/if}
         </div>
-      </div>{/snippet}</asyncBatcher.Subscribe
-  >
+      </div>{/snippet}
+  </asyncBatcher.Subscribe>
   <div>
     <h3>Controls</h3>
     <div
@@ -132,31 +136,33 @@
       <button onclick={() => addItem(false)}>Add Regular Item</button><button
         onclick={() => addItem(true)}
       >
-        Add Urgent Item (Processes Immediately)</button
-      ><asyncBatcher.Subscribe
+        Add Urgent Item (Processes Immediately)
+      </button><asyncBatcher.Subscribe
         selector={(state) => ({
           size: state.size,
           isExecuting: state.isExecuting,
         })}
-        >{#snippet children({ size, isExecuting })}<button
+      >
+        {#snippet children({ size, isExecuting })}<button
             disabled={size === 0 || isExecuting}
             onclick={executeCurrentBatch}
           >
-            Process Current Batch Now</button
-          ><button
+            Process Current Batch Now
+          </button><button
             onclick={() => asyncBatcher.clear()}
             disabled={size === 0 || isExecuting}
           >
             Clear Current Batch
-          </button>{/snippet}</asyncBatcher.Subscribe
-      >
+          </button>{/snippet}
+      </asyncBatcher.Subscribe>
     </div>
   </div>
   <div>
     <h3>Processed Batches ({processedBatches.length})</h3>
     <div>
-      {#if processedBatches.length === 0}<em>No batches processed yet</em
-        >{:else}{#each processedBatches as batch, index (index)}<div>
+      {#if processedBatches.length === 0}<em>
+          No batches processed yet
+        </em>{:else}{#each processedBatches as batch, index (index)}<div>
             <strong>Batch {index + 1}</strong> (processed at{' '}{new Date(
               batch.timestamp,
             ).toLocaleTimeString()})
@@ -170,13 +176,13 @@
         {#each errors as error, index (index)}<div>{error}</div>{/each}
       </div>
       <button onclick={() => (errors = [])}>Clear Errors</button>
-    </div>{/if}<asyncBatcher.Subscribe selector={(state) => state}
-    >{#snippet children(state)}<pre style="margin-top: 20px">{JSON.stringify(
+    </div>{/if}<asyncBatcher.Subscribe selector={(state) => state}>
+    {#snippet children(state)}<pre style="margin-top: 20px">{JSON.stringify(
           state,
           null,
           2,
-        )}</pre>{/snippet}</asyncBatcher.Subscribe
-  >
+        )}</pre>{/snippet}
+  </asyncBatcher.Subscribe>
 </div>
 {#if import.meta.env.DEV}<TanStackDevtools
     plugins={[pacerDevtoolsPlugin()]}

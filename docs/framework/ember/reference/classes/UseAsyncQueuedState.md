@@ -69,10 +69,10 @@ useAsyncQueuer
 ### Constructor
 
 ```ts
-new UseAsyncQueuedState<TValue, TSelected>(owner?): UseAsyncQueuedState;
+new UseAsyncQueuedState<TValue, TSelected>(owner?): UseAsyncQueuedState<TValue, TSelected>;
 ```
 
-Defined in: node\_modules/.pnpm/ember-source@7.4.0\_@glimmer+component@2.2.1\_supports-color@7.2.0\_\_supports-color@7.2.0/node\_modules/ember-source/types/stable/@ember/object/index.d.ts:28
+Defined in: node\_modules/.pnpm/ember-source@7.5.0\_@glimmer+component@2.2.1\_supports-color@7.2.0/node\_modules/ember-source/types/stable/@ember/object/core.d.ts:78
 
 #### Parameters
 
@@ -82,7 +82,7 @@ Defined in: node\_modules/.pnpm/ember-source@7.4.0\_@glimmer+component@2.2.1\_su
 
 #### Returns
 
-`UseAsyncQueuedState`
+`UseAsyncQueuedState`\<`TValue`, `TSelected`\>
 
 #### Inherited from
 

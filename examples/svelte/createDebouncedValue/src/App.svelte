@@ -54,11 +54,11 @@
   <div>
     <h1>TanStack Pacer createDebouncedValue Example 1</h1>
     <table>
-      <tbody
-        ><tr><td>Instant Count:</td><td>{instantCount}</td></tr><tr
-          ><td>Debounced Count:</td><td>{debouncedCount()}</td></tr
-        ></tbody
-      >
+      <tbody>
+        <tr><td>Instant Count:</td><td>{instantCount}</td></tr><tr>
+          <td>Debounced Count:</td><td>{debouncedCount()}</td>
+        </tr>
+      </tbody>
     </table>
     <div><button onclick={increment}>Increment</button></div>
   </div>
@@ -75,66 +75,69 @@
       />
     </div>
     <table>
-      <tbody
-        ><tr><td>Instant Search:</td><td>{instantSearch}</td></tr><tr
-          ><td>Debounced Search:</td><td>{debouncedSearch()}</td></tr
-        ></tbody
-      >
+      <tbody>
+        <tr><td>Instant Search:</td><td>{instantSearch}</td></tr><tr>
+          <td>Debounced Search:</td><td>{debouncedSearch()}</td>
+        </tr>
+      </tbody>
     </table>
   </div>
   <hr />
   <div>
     <h1>TanStack Pacer createDebouncedValue Example 3</h1>
     <div style="margin-bottom: 20px">
-      <label
-        >Current Range:<input
+      <label>
+        Current Range:<input
           type="range"
           min="0"
           max="100"
           value={currentValue}
           oninput={handleRangeChange}
           style="width: 100%"
-        /><span>{currentValue}</span></label
-      >
+        /><span>{currentValue}</span>
+      </label>
     </div>
     <div style="margin-bottom: 20px">
-      <label
-        >Debounced Range (Readonly):<input
+      <label>
+        Debounced Range (Readonly):<input
           type="range"
           min="0"
           max="100"
           value={debouncedValue()}
           disabled
           style="width: 100%"
-        /><span>{debouncedValue()}</span></label
-      >
+        /><span>{debouncedValue()}</span>
+      </label>
     </div>
     <debouncer.Subscribe
       selector={(state) => ({
         isPending: state.isPending,
         executionCount: state.executionCount,
       })}
-      >{#snippet children({ isPending, executionCount })}<table>
-          <tbody
-            ><tr><td>Is Pending:</td><td>{isPending.toString()}</td></tr><tr
-              ><td>Values Submitted:</td><td>{submittedCount}</td></tr
-            ><tr><td>Debounced Executions:</td><td>{executionCount}</td></tr><tr
-              ><td>Saved Executions:</td><td
-                >{submittedCount - executionCount}</td
-              ></tr
-            ><tr
-              ><td>% Reduction:</td><td
-                >{#if submittedCount === 0}{'0'}{:else}{Math.round(
+    >
+      {#snippet children({ isPending, executionCount })}<table>
+          <tbody>
+            <tr><td>Is Pending:</td><td>{isPending.toString()}</td></tr><tr>
+              <td>Values Submitted:</td><td>{submittedCount}</td>
+            </tr><tr>
+              <td>Debounced Executions:</td><td>{executionCount}</td>
+            </tr><tr>
+              <td>Saved Executions:</td><td>
+                {submittedCount - executionCount}
+              </td>
+            </tr><tr>
+              <td>% Reduction:</td><td>
+                {#if submittedCount === 0}{'0'}{:else}{Math.round(
                     ((submittedCount - executionCount) / submittedCount) * 100,
                   )}{/if}%
-              </td></tr
-            ></tbody
-          >
+              </td>
+            </tr>
+          </tbody>
         </table>
         <div style="color: #666; font-size: 0.9em">
           <p>Debounced to 250ms wait time</p>
-        </div>{/snippet}</debouncer.Subscribe
-    >
+        </div>{/snippet}
+    </debouncer.Subscribe>
     <pre style="margin-top: 20px"><debouncer.Subscribe
         selector={(state) => state}
         >{#snippet children(state)}{JSON.stringify(

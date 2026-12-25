@@ -86,21 +86,24 @@
       isPending: state.isPending,
       successCount: state.successCount,
     })}
-    >{#snippet children({ isExecuting, isPending, successCount })}<div>
+  >
+    {#snippet children({ isExecuting, isPending, successCount })}<div>
         <p>API calls made: {successCount}</p>
         {#if results.length > 0}<ul>
             {#each results as item, index (index)}<li>{item.title}</li>{/each}
           </ul>{/if}{#if isPending}<p>Pending...</p>{:else}{#if isExecuting}<p>
               Executing...
             </p>{:else}{/if}{/if}
-      </div>{/snippet}</setSearchAsyncThrottler.Subscribe
-  ><setSearchAsyncThrottler.Subscribe selector={(state) => state}
-    >{#snippet children(state)}<pre style="margin-top: 20px">{JSON.stringify(
+      </div>{/snippet}
+  </setSearchAsyncThrottler.Subscribe><setSearchAsyncThrottler.Subscribe
+    selector={(state) => state}
+  >
+    {#snippet children(state)}<pre style="margin-top: 20px">{JSON.stringify(
           state,
           null,
           2,
-        )}</pre>{/snippet}</setSearchAsyncThrottler.Subscribe
-  >
+        )}</pre>{/snippet}
+  </setSearchAsyncThrottler.Subscribe>
 </div>
 {#if import.meta.env.DEV}<TanStackDevtools
     plugins={[pacerDevtoolsPlugin()]}

@@ -199,16 +199,16 @@
       Instant Slider (Move this slider to see the utilities in action)
     </h2>
     <div style={`margin-bottom: ${'15px'}`}>
-      <label
-        ><strong>Current Value: {currentValue}</strong><input
+      <label>
+        <strong>Current Value: {currentValue}</strong><input
           max="100"
           min="0"
           oninput={handleRangeChange}
           style={`width: ${'100%'}; margin: ${'8px 0'}`}
           type="range"
           value={currentValue}
-        /></label
-      >
+        />
+      </label>
     </div>
     <div style={`margin-bottom: ${'15px'}`}>
       <strong>Total Interactions:</strong>{' '}{instantExecutionCount}
@@ -219,7 +219,8 @@
   >
     {#each utilityMetadata as utility, index (index)}<utility.util.Subscribe
         selector={selectState}
-        >{#snippet children(state)}<div
+      >
+        {#snippet children(state)}<div
             style={`border: ${`2px solid ${utility.color}`}; border-radius: ${'6px'}; padding: ${'10px'}; background-color: ${
               getSyncStatus(utility.value, utility.name, state).isPending
                 ? 'rgba(254, 249, 195, 0.4)' // yellowish if pending
@@ -240,9 +241,9 @@
             </p>
             <div style={`margin-bottom: ${'12px'}`}>
               <div style={`margin-bottom: ${'4px'}`}>
-                <strong style={`font-size: ${'0.9em'}`}
-                  >Value: {utility.value}</strong
-                >
+                <strong style={`font-size: ${'0.9em'}`}>
+                  Value: {utility.value}
+                </strong>
               </div>
               <div style={`margin-bottom: ${'6px'}`}>
                 {#if getSyncStatus(utility.value, utility.name, state).isOutOfSync}<span
@@ -258,7 +259,8 @@
                     }`}
                     title={getSyncStatus(utility.value, utility.name, state)
                       .tooltip}
-                    ><svg
+                  >
+                    <svg
                       width="12"
                       height="12"
                       viewBox="0 0 24 24"
@@ -273,10 +275,11 @@
                       <line x1="12" y1="9" x2="12" y2="13" />
                       <line x1="12" y1="17" x2="12.01" y2="17" />
                     </svg>{getSyncStatus(utility.value, utility.name, state)
-                      .statusText}</span
-                  >{:else}<span
+                      .statusText}
+                  </span>{:else}<span
                     style={`display: ${'flex'}; align-items: ${'center'}; gap: ${'3px'}; color: ${'#10b981'}; font-size: ${'0.8em'}`}
-                    ><svg
+                  >
+                    <svg
                       width="12"
                       height="12"
                       viewBox="0 0 24 24"
@@ -288,8 +291,8 @@
                       <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                       <polyline points="22,4 12,14.01 9,11.01" />
                     </svg>{getSyncStatus(utility.value, utility.name, state)
-                      .statusText}</span
-                  >{/if}
+                      .statusText}
+                  </span>{/if}
               </div>
               <input
                 onclick={explainReadonly}
@@ -306,8 +309,9 @@
             >
               <div><strong>Executions:</strong>{' '}{state.executionCount}</div>
               <div>
-                <strong>Reduction:</strong
-                >{' '}{#if instantExecutionCount === 0}{'0'}{:else}{Math.round(
+                <strong>
+                  Reduction:
+                </strong>{' '}{#if instantExecutionCount === 0}{'0'}{:else}{Math.round(
                     ((instantExecutionCount - state.executionCount) /
                       instantExecutionCount) *
                       100,
@@ -321,8 +325,9 @@
                   <strong>Batch Size:</strong>{' '}{state.size}
                 </div>
                 <div>
-                  <strong>Items Processed:</strong
-                  >{' '}{state.totalItemsProcessed}
+                  <strong>
+                    Items Processed:
+                  </strong>{' '}{state.totalItemsProcessed}
                 </div>{/if}
               <div><strong>Status:</strong>{' '}{state.status}</div>
             </div>
@@ -332,8 +337,8 @@
               >
                 Flush
               </button>{/if}
-          </div>{/snippet}</utility.util.Subscribe
-      >{/each}
+          </div>{/snippet}
+      </utility.util.Subscribe>{/each}
   </div>
   <div style={`margin-top: ${'20px'}`}>
     <h2 style={`font-size: ${'1.2em'}; margin-bottom: ${'10px'}`}>
@@ -344,7 +349,8 @@
     >
       {#each utilityMetadata as utility, index (index)}<utility.util.Subscribe
           selector={selectState}
-          >{#snippet children(state)}<div>
+        >
+          {#snippet children(state)}<div>
               <h4
                 style={`color: ${utility.color}; margin: ${'0 0 5px 0'}; font-size: ${'0.9em'}`}
               >
@@ -356,8 +362,8 @@
                   null,
                   2,
                 )}</pre>
-            </div>{/snippet}</utility.util.Subscribe
-        >{/each}
+            </div>{/snippet}
+        </utility.util.Subscribe>{/each}
     </div>
   </div>
 </div>

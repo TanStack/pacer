@@ -10,14 +10,14 @@
     "test:e2e": "PLAYWRIGHT_TEST_DIR=$PWD/tests/e2e playwright test --config ../../../playwright.config.ts"
   },
   "dependencies": {
-    "@tanstack/solid-devtools": "0.8.14",
+    "@tanstack/solid-devtools": "0.9.2",
     "@tanstack/solid-pacer": "^0.24.0",
     "@tanstack/solid-pacer-devtools": "0.8.1",
-    "solid-js": "^1.9.19"
+    "solid-js": "^1.9.21"
   },
   "devDependencies": {
-    "vite": "^8.3.8",
-    "vite-plugin-solid": "^2.11.16"
+    "vite": "^8.4.4",
+    "vite-plugin-solid": "^2.11.17"
   },
   "browserslist": {
     "production": [

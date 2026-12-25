@@ -54,23 +54,23 @@
 <div>
   <h1>TanStack Pacer asyncRateLimit Example</h1>
   <div style="display: grid; gap: 0.5rem; margin-bottom: 1rem">
-    <label
-      ><input
+    <label>
+      <input
         type="radio"
         name="windowType"
         value="fixed"
         checked={windowType === 'fixed'}
         oninput={() => (windowType = 'fixed')}
-      />Fixed Window</label
-    ><label
-      ><input
+      />Fixed Window
+    </label><label>
+      <input
         type="radio"
         name="windowType"
         value="sliding"
         checked={windowType === 'sliding'}
         oninput={() => (windowType = 'sliding')}
-      />Sliding Window</label
-    >
+      />Sliding Window
+    </label>
   </div>
   <div>
     <input
@@ -86,11 +86,11 @@
     />{#if loading}<div>Loading...</div>{/if}
   </div>
   <table>
-    <tbody
-      ><tr><td>Instant Search:</td><td>{searchText}</td></tr><tr
-        ><td>Rate Limited Search:</td><td>{rateLimitedSearchText}</td></tr
-      ></tbody
-    >
+    <tbody>
+      <tr><td>Instant Search:</td><td>{searchText}</td></tr><tr>
+        <td>Rate Limited Search:</td><td>{rateLimitedSearchText}</td>
+      </tr>
+    </tbody>
   </table>
   <div>
     <h3>Search Results:</h3>

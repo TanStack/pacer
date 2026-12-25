@@ -1,3 +1,6 @@
+// Compiled app components import this. The prebuilt panel from devtools-utils
+// does not, and these tests mount it without a compiled parent.
+import 'svelte/internal/init-operations'
 import { mount, tick, unmount } from 'svelte'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
@@ -104,6 +107,8 @@ it.each(['development', 'production'])(
 it('keeps the explicit production entry functional in production', async () => {
   vi.stubEnv('NODE_ENV', 'production')
   // resetModules reloads Svelte too; mount with the same runtime as this entry.
+  // @ts-expect-error Svelte publishes no types for this entry.
+  await import('svelte/internal/init-operations')
   const runtime = await import('svelte')
   const entry = await import('../src/production')
   const productionPanel = runtime.mount(entry.pacerDevtoolsPlugin().component, {

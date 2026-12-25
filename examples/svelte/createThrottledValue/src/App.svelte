@@ -53,11 +53,11 @@
   <div>
     <h1>TanStack Pacer createThrottledValue Example 1</h1>
     <table>
-      <tbody
-        ><tr><td>Instant Count:</td><td>{instantCount}</td></tr><tr
-          ><td>Throttled Count:</td><td>{throttledCount()}</td></tr
-        ></tbody
-      >
+      <tbody>
+        <tr><td>Instant Count:</td><td>{instantCount}</td></tr><tr>
+          <td>Throttled Count:</td><td>{throttledCount()}</td>
+        </tr>
+      </tbody>
     </table>
     <div><button onclick={increment}>Increment</button></div>
   </div>
@@ -74,64 +74,65 @@
       />
     </div>
     <table>
-      <tbody
-        ><tr><td>Instant Search:</td><td>{instantSearch}</td></tr><tr
-          ><td>Throttled Search:</td><td>{throttledSearch()}</td></tr
-        ></tbody
-      >
+      <tbody>
+        <tr><td>Instant Search:</td><td>{instantSearch}</td></tr><tr>
+          <td>Throttled Search:</td><td>{throttledSearch()}</td>
+        </tr>
+      </tbody>
     </table>
   </div>
   <hr />
   <div>
     <h1>TanStack Pacer createThrottledValue Example 3</h1>
     <div style="margin-bottom: 20px">
-      <label
-        >Current Range:<input
+      <label>
+        Current Range:<input
           type="range"
           min="0"
           max="100"
           value={currentValue}
           oninput={handleRangeChange}
           style="width: 100%"
-        /><span>{currentValue}</span></label
-      >
+        /><span>{currentValue}</span>
+      </label>
     </div>
     <div style="margin-bottom: 20px">
-      <label
-        >Throttled Range (Readonly):<input
+      <label>
+        Throttled Range (Readonly):<input
           type="range"
           min="0"
           max="100"
           value={throttledValue()}
           disabled
           style="width: 100%"
-        /><span>{throttledValue()}</span></label
-      >
+        /><span>{throttledValue()}</span>
+      </label>
     </div>
     <throttler.Subscribe
       selector={(state) => ({
         executionCount: state.executionCount,
       })}
-      >{#snippet children({ executionCount })}<table>
-          <tbody
-            ><tr><td>Values Submitted:</td><td>{submittedCount}</td></tr><tr
-              ><td>Throttled Execution Count:</td><td>{executionCount}</td></tr
-            ><tr
-              ><td>Saved Executions:</td><td
-                >{submittedCount - executionCount} ({submittedCount > 0
+    >
+      {#snippet children({ executionCount })}<table>
+          <tbody>
+            <tr><td>Values Submitted:</td><td>{submittedCount}</td></tr><tr>
+              <td>Throttled Execution Count:</td><td>{executionCount}</td>
+            </tr><tr>
+              <td>Saved Executions:</td><td>
+                {submittedCount - executionCount} ({submittedCount > 0
                   ? (
                       ((submittedCount - executionCount) / submittedCount) *
                       100
                     ).toFixed(2)
                   : 0}% Reduction in execution calls)
-              </td></tr
-            ></tbody
-          >
+              </td>
+            </tr>
+          </tbody>
         </table>
         <div style="color: #666; font-size: 0.9em">
           <p>Throttled to 1 update per 250ms</p>
-        </div>{/snippet}</throttler.Subscribe
-    >
+        </div>{/snippet}
+    </throttler.Subscribe>
     <pre style="margin-top: 20px"><throttler.Subscribe
         selector={(state) => state}
         >{#snippet children(state)}{JSON.stringify(

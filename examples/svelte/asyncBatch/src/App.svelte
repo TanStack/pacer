@@ -121,8 +121,9 @@
   <div>
     <h3>Current Pending Items</h3>
     <div style="min-height: 100px">
-      {#if pendingItems.length === 0}<em>No items pending</em
-        >{:else}{#each pendingItems as item, index (index)}<div>
+      {#if pendingItems.length === 0}<em>
+          No items pending
+        </em>{:else}{#each pendingItems as item, index (index)}<div>
             {index + 1}: {item.value} (added at{' '}{new Date(
               item.timestamp,
             ).toLocaleTimeString()})
@@ -141,20 +142,21 @@
       </button>
     </div>
     <div>
-      <label
-        ><input
+      <label>
+        <input
           type="checkbox"
           checked={shouldFail}
           oninput={(e) => (shouldFail = (e.target as HTMLInputElement).checked)}
-        />{' '}Simulate random failures (30% chance)</label
-      >
+        />{' '}Simulate random failures (30% chance)
+      </label>
     </div>
   </div>
   <div>
     <h3>Processed Batches ({processedBatches.length})</h3>
     <div>
-      {#if processedBatches.length === 0}<em>No batches processed yet</em
-        >{:else}{#each processedBatches as batch, index (index)}<div>
+      {#if processedBatches.length === 0}<em>
+          No batches processed yet
+        </em>{:else}{#each processedBatches as batch, index (index)}<div>
             <strong>Batch {index + 1}</strong> (processed at{' '}{new Date(
               batch.timestamp,
             ).toLocaleTimeString()})

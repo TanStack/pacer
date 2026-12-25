@@ -52,7 +52,8 @@
       items: state.items,
       isRunning: state.isRunning,
     })}
-    >{#snippet children({
+  >
+    {#snippet children({
       size,
       isFull,
       isEmpty,
@@ -104,25 +105,34 @@
           }}
           disabled={isFull}
         >
-          Add Async Task</button
-        ><button onclick={() => asyncQueuer.getNextItem()}>Get Next Item</button
-        ><button onclick={() => asyncQueuer.clear()} disabled={isEmpty}>
-          Clear Queue</button
-        ><button onclick={() => asyncQueuer.flush()} disabled={isEmpty}>
-          Flush Queue</button
-        ><button onclick={() => asyncQueuer.start()} disabled={isRunning}>
-          Start Processing</button
-        ><button onclick={() => asyncQueuer.stop()} disabled={!isRunning}>
-          Stop Processing</button
-        ><button onclick={() => asyncQueuer.reset()}>Reset Queue</button>
-      </div>{/snippet}</asyncQueuer.Subscribe
-  ><asyncQueuer.Subscribe selector={(state) => state}
-    >{#snippet children(state)}<pre style="margin-top: 20px">{JSON.stringify(
+          Add Async Task
+        </button><button onclick={() => asyncQueuer.getNextItem()}>
+          Get Next Item
+        </button><button onclick={() => asyncQueuer.clear()} disabled={isEmpty}>
+          Clear Queue
+        </button><button onclick={() => asyncQueuer.flush()} disabled={isEmpty}>
+          Flush Queue
+        </button><button
+          onclick={() => asyncQueuer.start()}
+          disabled={isRunning}
+        >
+          Start Processing
+        </button><button
+          onclick={() => asyncQueuer.stop()}
+          disabled={!isRunning}
+        >
+          Stop Processing
+        </button><button onclick={() => asyncQueuer.reset()}>
+          Reset Queue
+        </button>
+      </div>{/snippet}
+  </asyncQueuer.Subscribe><asyncQueuer.Subscribe selector={(state) => state}>
+    {#snippet children(state)}<pre style="margin-top: 20px">{JSON.stringify(
           state,
           null,
           2,
-        )}</pre>{/snippet}</asyncQueuer.Subscribe
-  >
+        )}</pre>{/snippet}
+  </asyncQueuer.Subscribe>
 </div>
 {#if import.meta.env.DEV}<TanStackDevtools
     plugins={[pacerDevtoolsPlugin()]}

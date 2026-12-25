@@ -58,7 +58,7 @@
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
     "@testing-library/preact": "^3.2.6",
-    "csstype": "^3.2.3",
-    "preact": "^11.2.0"
+    "csstype": "^3.2.4",
+    "preact": "^11.3.0"
   }
 }

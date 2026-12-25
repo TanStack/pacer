@@ -66,31 +66,31 @@
   "dependencies": {
     "@embroider/addon-shim": "^1.11.0",
     "@tanstack/pacer": "workspace:*",
-    "@tanstack/store": "^0.11.2"
+    "@tanstack/store": "^0.11.3"
   },
   "devDependencies": {
-    "@babel/core": "8.1.2",
-    "@babel/plugin-transform-typescript": "8.0.6",
+    "@babel/core": "8.1.9",
+    "@babel/plugin-transform-typescript": "8.1.8",
     "@ember/app-tsconfig": "2.1.0",
-    "@ember/test-helpers": "^5.8.0",
-    "@embroider/core": "4.6.10",
+    "@ember/test-helpers": "^5.8.1",
+    "@embroider/core": "4.6.11",
     "@embroider/macros": "1.21.4",
-    "@embroider/vite": "^1.8.0",
+    "@embroider/vite": "^1.8.6",
     "@glimmer/component": "2.2.1",
-    "@glint/ember-tsc": "1.14.3",
-    "@glint/template": "1.11.1",
-    "@glint/tsserver-plugin": "2.7.16",
-    "@rollup/plugin-babel": "7.1.0",
+    "@glint/ember-tsc": "1.15.0",
+    "@glint/template": "1.11.2",
+    "@glint/tsserver-plugin": "2.8.0",
+    "@rollup/plugin-babel": "7.2.1",
     "@types/qunit": "^2.19.14",
-    "babel-plugin-ember-template-compilation": "4.0.1",
+    "babel-plugin-ember-template-compilation": "4.0.2",
     "decorator-transforms": "2.4.0",
-    "ember-qunit": "^9.2.0",
-    "ember-source": "7.4.0",
-    "ember-strict-application-resolver": "0.1.1",
+    "ember-qunit": "^9.3.0",
+    "ember-source": "7.5.0",
+    "ember-strict-application-resolver": "0.2.0",
     "qunit": "^3.0.0",
     "qunit-dom": "^3.6.0",
     "testem": "^3.21.5",
-    "vite": "^8.3.8"
+    "vite": "^8.4.4"
   },
   "peerDependencies": {
     "ember-source": ">=6.8.0"
