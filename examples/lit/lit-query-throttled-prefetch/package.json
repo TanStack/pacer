@@ -10,9 +10,10 @@
     "test:e2e": "PLAYWRIGHT_TEST_DIR=$PWD/tests/e2e playwright test --config ../../../playwright.config.ts"
   },
   "dependencies": {
+    "@tanstack/devtools": "^0.16.0",
     "@tanstack/lit-pacer": "workspace:*",
     "@tanstack/lit-query": "^0.2.38",
-    "@tanstack/query-core": "^5.107.1",
+    "@tanstack/pacer-devtools": "workspace:*",
     "@tanstack/query-devtools": "^5.107.1",
     "lit": "^3.3.3"
   },

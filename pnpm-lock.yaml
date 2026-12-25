@@ -288,7 +288,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -310,7 +310,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -332,7 +332,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -354,7 +354,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -376,7 +376,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -398,7 +398,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -420,7 +420,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -442,7 +442,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -464,7 +464,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -486,7 +486,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -508,7 +508,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -530,7 +530,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -552,7 +552,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -574,7 +574,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -596,7 +596,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -618,7 +618,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -640,7 +640,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -662,7 +662,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -684,7 +684,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -706,7 +706,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -728,7 +728,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -750,7 +750,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -772,7 +772,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -794,7 +794,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -816,7 +816,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -838,7 +838,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -926,7 +926,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -948,7 +948,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -970,7 +970,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -992,7 +992,7 @@ importers:
         version: link:../../../packages/alpine-pacer
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/pacer-devtools
@@ -1029,7 +1029,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -1084,7 +1084,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -1139,7 +1139,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -1194,7 +1194,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -1249,7 +1249,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -1304,7 +1304,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -1359,7 +1359,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -1414,7 +1414,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -1469,7 +1469,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -1524,7 +1524,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -1579,7 +1579,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -1634,7 +1634,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -1689,7 +1689,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -1744,7 +1744,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -1799,7 +1799,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -1854,7 +1854,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -1909,7 +1909,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -1964,7 +1964,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -2019,7 +2019,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -2074,7 +2074,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -2129,7 +2129,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -2184,7 +2184,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -2239,7 +2239,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -2294,7 +2294,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -2349,7 +2349,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -2404,7 +2404,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -2459,7 +2459,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -2514,7 +2514,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -2569,7 +2569,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -2624,7 +2624,7 @@ importers:
         version: 22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.2.6(@angular/common@22.2.6(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
       '@tanstack/angular-devtools':
         specifier: ^0.0.13
-        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/angular-pacer':
         specifier: workspace:*
         version: link:../../../packages/angular-pacer
@@ -2670,7 +2670,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -2743,7 +2743,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -2816,7 +2816,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -2889,7 +2889,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -2962,7 +2962,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -3035,7 +3035,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -3108,7 +3108,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -3400,7 +3400,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -3473,7 +3473,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -3546,7 +3546,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -3619,7 +3619,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -3692,7 +3692,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -3765,7 +3765,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -3838,7 +3838,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -3911,7 +3911,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -3984,7 +3984,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -4057,7 +4057,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -4130,7 +4130,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -4203,7 +4203,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -4276,7 +4276,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -4349,7 +4349,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -4422,7 +4422,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -4495,7 +4495,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -4568,7 +4568,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -4641,7 +4641,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -4714,7 +4714,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -4787,7 +4787,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -4860,7 +4860,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -4933,7 +4933,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -5006,7 +5006,7 @@ importers:
         version: 2.2.1(supports-color@7.2.0)
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/ember-pacer':
         specifier: workspace:*
         version: link:../../../packages/ember-pacer
@@ -5070,7 +5070,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5089,7 +5089,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5108,7 +5108,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5127,7 +5127,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5146,7 +5146,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5165,7 +5165,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5184,7 +5184,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5203,7 +5203,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5222,7 +5222,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5241,7 +5241,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5260,7 +5260,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5279,7 +5279,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5298,7 +5298,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5317,7 +5317,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5336,7 +5336,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5355,7 +5355,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5374,7 +5374,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5393,7 +5393,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5412,7 +5412,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5431,7 +5431,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5450,7 +5450,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5469,7 +5469,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5488,7 +5488,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5507,7 +5507,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5526,7 +5526,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5545,7 +5545,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5560,17 +5560,70 @@ importers:
         specifier: ^8.3.8
         version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1)
 
-  examples/lit/lit-query-debounced-prefetch:
+  examples/lit/lit-query-debounced-autosave:
     dependencies:
+      '@tanstack/devtools':
+        specifier: ^0.16.0
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
       '@tanstack/lit-query':
         specifier: ^0.2.38
         version: 0.2.38(lit@3.3.3)
-      '@tanstack/query-core':
+      '@tanstack/pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/pacer-devtools
+      '@tanstack/query-devtools':
         specifier: ^5.107.1
-        version: 5.107.1
+        version: 5.107.1(csstype@3.2.3)
+      lit:
+        specifier: ^3.3.3
+        version: 3.3.3
+    devDependencies:
+      vite:
+        specifier: ^8.3.8
+        version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1)
+
+  examples/lit/lit-query-debounced-prefetch:
+    dependencies:
+      '@tanstack/devtools':
+        specifier: ^0.16.0
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
+      '@tanstack/lit-pacer':
+        specifier: workspace:*
+        version: link:../../../packages/lit-pacer
+      '@tanstack/lit-query':
+        specifier: ^0.2.38
+        version: 0.2.38(lit@3.3.3)
+      '@tanstack/pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/pacer-devtools
+      '@tanstack/query-devtools':
+        specifier: ^5.107.1
+        version: 5.107.1(csstype@3.2.3)
+      lit:
+        specifier: ^3.3.3
+        version: 3.3.3
+    devDependencies:
+      vite:
+        specifier: ^8.3.8
+        version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1)
+
+  examples/lit/lit-query-debounced-search:
+    dependencies:
+      '@tanstack/devtools':
+        specifier: ^0.16.0
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
+      '@tanstack/lit-pacer':
+        specifier: workspace:*
+        version: link:../../../packages/lit-pacer
+      '@tanstack/lit-query':
+        specifier: ^0.2.38
+        version: 0.2.38(lit@3.3.3)
+      '@tanstack/pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/pacer-devtools
       '@tanstack/query-devtools':
         specifier: ^5.107.1
         version: 5.107.1(csstype@3.2.3)
@@ -5584,15 +5637,18 @@ importers:
 
   examples/lit/lit-query-queued-prefetch:
     dependencies:
+      '@tanstack/devtools':
+        specifier: ^0.16.0
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
       '@tanstack/lit-query':
         specifier: ^0.2.38
         version: 0.2.38(lit@3.3.3)
-      '@tanstack/query-core':
-        specifier: ^5.107.1
-        version: 5.107.1
+      '@tanstack/pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/pacer-devtools
       '@tanstack/query-devtools':
         specifier: ^5.107.1
         version: 5.107.1(csstype@3.2.3)
@@ -5606,15 +5662,18 @@ importers:
 
   examples/lit/lit-query-throttled-prefetch:
     dependencies:
+      '@tanstack/devtools':
+        specifier: ^0.16.0
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
       '@tanstack/lit-query':
         specifier: ^0.2.38
         version: 0.2.38(lit@3.3.3)
-      '@tanstack/query-core':
-        specifier: ^5.107.1
-        version: 5.107.1
+      '@tanstack/pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/pacer-devtools
       '@tanstack/query-devtools':
         specifier: ^5.107.1
         version: 5.107.1(csstype@3.2.3)
@@ -5630,7 +5689,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5649,7 +5708,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5668,7 +5727,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5687,7 +5746,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/lit-pacer':
         specifier: workspace:*
         version: link:../../../packages/lit-pacer
@@ -5944,7 +6003,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/octane-pacer':
         specifier: workspace:*
         version: link:../../../packages/octane-pacer
@@ -6038,7 +6097,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/octane-pacer':
         specifier: workspace:*
         version: link:../../../packages/octane-pacer
@@ -6088,7 +6147,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/octane-pacer':
         specifier: workspace:*
         version: link:../../../packages/octane-pacer
@@ -6138,7 +6197,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/octane-pacer':
         specifier: workspace:*
         version: link:../../../packages/octane-pacer
@@ -6166,7 +6225,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/octane-pacer':
         specifier: workspace:*
         version: link:../../../packages/octane-pacer
@@ -6216,7 +6275,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/octane-pacer':
         specifier: workspace:*
         version: link:../../../packages/octane-pacer
@@ -6266,7 +6325,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/octane-pacer':
         specifier: workspace:*
         version: link:../../../packages/octane-pacer
@@ -6360,7 +6419,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/octane-pacer':
         specifier: workspace:*
         version: link:../../../packages/octane-pacer
@@ -6432,7 +6491,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/octane-pacer':
         specifier: workspace:*
         version: link:../../../packages/octane-pacer
@@ -6526,7 +6585,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/octane-pacer':
         specifier: workspace:*
         version: link:../../../packages/octane-pacer
@@ -6620,7 +6679,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/octane-pacer':
         specifier: workspace:*
         version: link:../../../packages/octane-pacer
@@ -6648,7 +6707,7 @@ importers:
     dependencies:
       '@tanstack/devtools':
         specifier: ^0.16.0
-        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/octane-pacer':
         specifier: workspace:*
         version: link:../../../packages/octane-pacer
@@ -6784,11 +6843,151 @@ importers:
         specifier: ^8.3.8
         version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.0)
 
+  examples/preact/preact-query-debounced-autosave:
+    dependencies:
+      '@tanstack/preact-devtools':
+        specifier: ^0.10.15
+        version: 0.10.15(csstype@3.2.3)(preact@11.2.0)(solid-js@1.9.21)
+      '@tanstack/preact-pacer':
+        specifier: workspace:*
+        version: link:../../../packages/preact-pacer
+      '@tanstack/preact-pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/preact-pacer-devtools
+      '@tanstack/preact-query':
+        specifier: ^5.104.2
+        version: 5.108.9(preact@11.2.0)
+      '@tanstack/preact-query-devtools':
+        specifier: ^5.104.2
+        version: 5.108.9(@tanstack/preact-query@5.108.9(preact@11.2.0))(preact@11.2.0)
+      preact:
+        specifier: ^11.2.0
+        version: 11.2.0
+    devDependencies:
+      '@preact/preset-vite':
+        specifier: ^2.10.6
+        version: 2.10.6(@babel/core@7.29.7(supports-color@8.1.1))(preact@11.2.0)(rollup@4.60.1)(supports-color@8.1.1)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1))
+      vite:
+        specifier: ^8.3.8
+        version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1)
+
+  examples/preact/preact-query-debounced-prefetch:
+    dependencies:
+      '@tanstack/preact-devtools':
+        specifier: ^0.10.15
+        version: 0.10.15(csstype@3.2.3)(preact@11.2.0)(solid-js@1.9.21)
+      '@tanstack/preact-pacer':
+        specifier: workspace:*
+        version: link:../../../packages/preact-pacer
+      '@tanstack/preact-pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/preact-pacer-devtools
+      '@tanstack/preact-query':
+        specifier: ^5.104.2
+        version: 5.108.9(preact@11.2.0)
+      '@tanstack/preact-query-devtools':
+        specifier: ^5.104.2
+        version: 5.108.9(@tanstack/preact-query@5.108.9(preact@11.2.0))(preact@11.2.0)
+      preact:
+        specifier: ^11.2.0
+        version: 11.2.0
+    devDependencies:
+      '@preact/preset-vite':
+        specifier: ^2.10.6
+        version: 2.10.6(@babel/core@7.29.7(supports-color@8.1.1))(preact@11.2.0)(rollup@4.60.1)(supports-color@8.1.1)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1))
+      vite:
+        specifier: ^8.3.8
+        version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1)
+
+  examples/preact/preact-query-debounced-search:
+    dependencies:
+      '@tanstack/preact-devtools':
+        specifier: ^0.10.15
+        version: 0.10.15(csstype@3.2.3)(preact@11.2.0)(solid-js@1.9.21)
+      '@tanstack/preact-pacer':
+        specifier: workspace:*
+        version: link:../../../packages/preact-pacer
+      '@tanstack/preact-pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/preact-pacer-devtools
+      '@tanstack/preact-query':
+        specifier: ^5.104.2
+        version: 5.108.9(preact@11.2.0)
+      '@tanstack/preact-query-devtools':
+        specifier: ^5.104.2
+        version: 5.108.9(@tanstack/preact-query@5.108.9(preact@11.2.0))(preact@11.2.0)
+      preact:
+        specifier: ^11.2.0
+        version: 11.2.0
+    devDependencies:
+      '@preact/preset-vite':
+        specifier: ^2.10.6
+        version: 2.10.6(@babel/core@7.29.7(supports-color@8.1.1))(preact@11.2.0)(rollup@4.60.1)(supports-color@8.1.1)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1))
+      vite:
+        specifier: ^8.3.8
+        version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1)
+
+  examples/preact/preact-query-queued-prefetch:
+    dependencies:
+      '@tanstack/preact-devtools':
+        specifier: ^0.10.15
+        version: 0.10.15(csstype@3.2.3)(preact@11.2.0)(solid-js@1.9.21)
+      '@tanstack/preact-pacer':
+        specifier: workspace:*
+        version: link:../../../packages/preact-pacer
+      '@tanstack/preact-pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/preact-pacer-devtools
+      '@tanstack/preact-query':
+        specifier: ^5.104.2
+        version: 5.108.9(preact@11.2.0)
+      '@tanstack/preact-query-devtools':
+        specifier: ^5.104.2
+        version: 5.108.9(@tanstack/preact-query@5.108.9(preact@11.2.0))(preact@11.2.0)
+      preact:
+        specifier: ^11.2.0
+        version: 11.2.0
+    devDependencies:
+      '@preact/preset-vite':
+        specifier: ^2.10.6
+        version: 2.10.6(@babel/core@7.29.7(supports-color@8.1.1))(preact@11.2.0)(rollup@4.60.1)(supports-color@8.1.1)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1))
+      vite:
+        specifier: ^8.3.8
+        version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1)
+
+  examples/preact/preact-query-throttled-prefetch:
+    dependencies:
+      '@tanstack/preact-devtools':
+        specifier: ^0.10.15
+        version: 0.10.15(csstype@3.2.3)(preact@11.2.0)(solid-js@1.9.21)
+      '@tanstack/preact-pacer':
+        specifier: workspace:*
+        version: link:../../../packages/preact-pacer
+      '@tanstack/preact-pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/preact-pacer-devtools
+      '@tanstack/preact-query':
+        specifier: ^5.104.2
+        version: 5.108.9(preact@11.2.0)
+      '@tanstack/preact-query-devtools':
+        specifier: ^5.104.2
+        version: 5.108.9(@tanstack/preact-query@5.108.9(preact@11.2.0))(preact@11.2.0)
+      preact:
+        specifier: ^11.2.0
+        version: 11.2.0
+    devDependencies:
+      '@preact/preset-vite':
+        specifier: ^2.10.6
+        version: 2.10.6(@babel/core@7.29.7(supports-color@8.1.1))(preact@11.2.0)(rollup@4.60.1)(supports-color@8.1.1)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1))
+      vite:
+        specifier: ^8.3.8
+        version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1)
+
   examples/preact/queue:
     dependencies:
       '@tanstack/preact-devtools':
         specifier: ^0.10.15
-        version: 0.10.15(csstype@3.2.3)(preact@11.2.0)(solid-js@1.9.19)
+        version: 0.10.15(csstype@3.2.3)(preact@11.2.0)(solid-js@1.9.21)
       '@tanstack/preact-pacer':
         specifier: workspace:*
         version: link:../../../packages/preact-pacer
@@ -7114,7 +7313,7 @@ importers:
     dependencies:
       '@tanstack/preact-devtools':
         specifier: ^0.10.15
-        version: 0.10.15(csstype@3.2.3)(preact@11.2.0)(solid-js@1.9.19)
+        version: 0.10.15(csstype@3.2.3)(preact@11.2.0)(solid-js@1.9.21)
       '@tanstack/preact-pacer':
         specifier: workspace:*
         version: link:../../../packages/preact-pacer
@@ -7264,7 +7463,7 @@ importers:
     dependencies:
       '@tanstack/preact-devtools':
         specifier: ^0.10.15
-        version: 0.10.15(csstype@3.2.3)(preact@11.2.0)(solid-js@1.9.19)
+        version: 0.10.15(csstype@3.2.3)(preact@11.2.0)(solid-js@1.9.21)
       '@tanstack/preact-pacer':
         specifier: workspace:*
         version: link:../../../packages/preact-pacer
@@ -7471,7 +7670,7 @@ importers:
     devDependencies:
       '@tanstack/react-devtools':
         specifier: 0.10.14
-        version: 0.10.14(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(csstype@3.2.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(solid-js@1.9.19)
+        version: 0.10.14(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(csstype@3.2.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(solid-js@1.9.21)
       '@tanstack/react-pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/react-pacer-devtools
@@ -7513,11 +7712,54 @@ importers:
         specifier: ^8.3.8
         version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.0)
 
-  examples/react/react-query-debounced-prefetch:
+  examples/react/react-query-debounced-autosave:
     dependencies:
+      '@tanstack/react-devtools':
+        specifier: 0.10.14
+        version: 0.10.14(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(csstype@3.2.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(solid-js@1.9.21)
       '@tanstack/react-pacer':
         specifier: workspace:*
         version: link:../../../packages/react-pacer
+      '@tanstack/react-pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/react-pacer-devtools
+      '@tanstack/react-query':
+        specifier: ^5.107.1
+        version: 5.107.1(@types/react@19.3.0)(react@19.3.1)
+      '@tanstack/react-query-devtools':
+        specifier: ^5.107.1
+        version: 5.107.1(@tanstack/react-query@5.107.1(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.0)
+      '@vitejs/plugin-react':
+        specifier: ^6.3.0
+        version: 6.3.0(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1))
+      vite:
+        specifier: ^8.3.8
+        version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1)
+
+  examples/react/react-query-debounced-prefetch:
+    dependencies:
+      '@tanstack/react-devtools':
+        specifier: 0.10.14
+        version: 0.10.14(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(csstype@3.2.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(solid-js@1.9.21)
+      '@tanstack/react-pacer':
+        specifier: workspace:*
+        version: link:../../../packages/react-pacer
+      '@tanstack/react-pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/react-pacer-devtools
       '@tanstack/react-query':
         specifier: ^5.107.1
         version: 5.107.1(@types/react@19.3.0)(react@19.3.1)
@@ -7544,11 +7786,54 @@ importers:
         specifier: ^8.3.8
         version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.0)
 
-  examples/react/react-query-queued-prefetch:
+  examples/react/react-query-debounced-search:
     dependencies:
+      '@tanstack/react-devtools':
+        specifier: 0.10.14
+        version: 0.10.14(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(csstype@3.2.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(solid-js@1.9.21)
       '@tanstack/react-pacer':
         specifier: workspace:*
         version: link:../../../packages/react-pacer
+      '@tanstack/react-pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/react-pacer-devtools
+      '@tanstack/react-query':
+        specifier: ^5.107.1
+        version: 5.107.1(@types/react@19.3.0)(react@19.3.1)
+      '@tanstack/react-query-devtools':
+        specifier: ^5.107.1
+        version: 5.107.1(@tanstack/react-query@5.107.1(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(csstype@3.2.3)(react@19.3.1)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.0
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.0)
+      '@vitejs/plugin-react':
+        specifier: ^6.3.0
+        version: 6.3.0(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1))
+      vite:
+        specifier: ^8.3.8
+        version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1)
+
+  examples/react/react-query-queued-prefetch:
+    dependencies:
+      '@tanstack/react-devtools':
+        specifier: 0.10.14
+        version: 0.10.14(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(csstype@3.2.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(solid-js@1.9.21)
+      '@tanstack/react-pacer':
+        specifier: workspace:*
+        version: link:../../../packages/react-pacer
+      '@tanstack/react-pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/react-pacer-devtools
       '@tanstack/react-query':
         specifier: ^5.107.1
         version: 5.107.1(@types/react@19.3.0)(react@19.3.1)
@@ -7577,9 +7862,15 @@ importers:
 
   examples/react/react-query-throttled-prefetch:
     dependencies:
+      '@tanstack/react-devtools':
+        specifier: 0.10.14
+        version: 0.10.14(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(csstype@3.2.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(solid-js@1.9.21)
       '@tanstack/react-pacer':
         specifier: workspace:*
         version: link:../../../packages/react-pacer
+      '@tanstack/react-pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/react-pacer-devtools
       '@tanstack/react-query':
         specifier: ^5.107.1
         version: 5.107.1(@types/react@19.3.0)(react@19.3.1)
@@ -8070,7 +8361,7 @@ importers:
     devDependencies:
       '@tanstack/react-devtools':
         specifier: 0.10.14
-        version: 0.10.14(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(csstype@3.2.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(solid-js@1.9.19)
+        version: 0.10.14(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(csstype@3.2.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(solid-js@1.9.21)
       '@tanstack/react-pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/react-pacer-devtools
@@ -8301,7 +8592,7 @@ importers:
     devDependencies:
       '@tanstack/react-devtools':
         specifier: 0.10.14
-        version: 0.10.14(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(csstype@3.2.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(solid-js@1.9.19)
+        version: 0.10.14(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(csstype@3.2.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(solid-js@1.9.21)
       '@tanstack/react-pacer-devtools':
         specifier: workspace:*
         version: link:../../../packages/react-pacer-devtools
@@ -8756,7 +9047,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -8781,7 +9072,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -8806,7 +9097,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -8831,7 +9122,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -8856,7 +9147,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -8881,7 +9172,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -8906,7 +9197,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -8931,7 +9222,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -8956,7 +9247,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -8981,7 +9272,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -9006,7 +9297,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -9031,7 +9322,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -9056,7 +9347,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -9081,7 +9372,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -9106,7 +9397,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -9131,7 +9422,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -9156,7 +9447,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -9181,7 +9472,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -9206,7 +9497,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -9231,7 +9522,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -9256,7 +9547,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -9281,7 +9572,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -9306,7 +9597,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -9331,7 +9622,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -9356,7 +9647,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -9381,7 +9672,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -9406,7 +9697,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -9431,7 +9722,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -9452,17 +9743,85 @@ importers:
         specifier: ^8.3.8
         version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1)
 
-  examples/svelte/svelte-query-debounced-prefetch:
+  examples/svelte/svelte-query-debounced-autosave:
     dependencies:
+      '@tanstack/query-devtools':
+        specifier: ^5.107.1
+        version: 5.107.1(csstype@3.2.3)
+      '@tanstack/svelte-devtools':
+        specifier: ^0.1.8
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
+      '@tanstack/svelte-pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/svelte-pacer-devtools
       '@tanstack/svelte-query':
         specifier: ^6.4.1
         version: 6.4.1(svelte@5.57.3(@typescript-eslint/types@8.72.2))
-      '@tanstack/svelte-query-devtools':
+      svelte:
+        specifier: ^5.57.3
+        version: 5.57.3(@typescript-eslint/types@8.72.2)
+    devDependencies:
+      '@sveltejs/vite-plugin-svelte':
+        specifier: ^7.3.1
+        version: 7.3.1(svelte@5.57.3(@typescript-eslint/types@8.72.2))(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1))
+      svelte-check:
+        specifier: ^4.7.8
+        version: 4.7.8(picomatch@4.0.7)(svelte@5.57.3(@typescript-eslint/types@8.72.2))(typescript@6.0.3)
+      vite:
+        specifier: ^8.3.8
+        version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1)
+
+  examples/svelte/svelte-query-debounced-prefetch:
+    dependencies:
+      '@tanstack/query-devtools':
+        specifier: ^5.107.1
+        version: 5.107.1(csstype@3.2.3)
+      '@tanstack/svelte-devtools':
+        specifier: ^0.1.8
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+      '@tanstack/svelte-pacer':
+        specifier: workspace:*
+        version: link:../../../packages/svelte-pacer
+      '@tanstack/svelte-pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/svelte-pacer-devtools
+      '@tanstack/svelte-query':
         specifier: ^6.4.1
-        version: 6.4.1(@tanstack/svelte-query@6.4.1(svelte@5.57.3(@typescript-eslint/types@8.72.2)))(csstype@3.2.3)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 6.4.1(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+      svelte:
+        specifier: ^5.57.3
+        version: 5.57.3(@typescript-eslint/types@8.72.2)
+    devDependencies:
+      '@sveltejs/vite-plugin-svelte':
+        specifier: ^7.3.1
+        version: 7.3.1(svelte@5.57.3(@typescript-eslint/types@8.72.2))(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1))
+      svelte-check:
+        specifier: ^4.7.8
+        version: 4.7.8(picomatch@4.0.7)(svelte@5.57.3(@typescript-eslint/types@8.72.2))(typescript@6.0.3)
+      vite:
+        specifier: ^8.3.8
+        version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1)
+
+  examples/svelte/svelte-query-debounced-search:
+    dependencies:
+      '@tanstack/query-devtools':
+        specifier: ^5.107.1
+        version: 5.107.1(csstype@3.2.3)
+      '@tanstack/svelte-devtools':
+        specifier: ^0.1.8
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+      '@tanstack/svelte-pacer':
+        specifier: workspace:*
+        version: link:../../../packages/svelte-pacer
+      '@tanstack/svelte-pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/svelte-pacer-devtools
+      '@tanstack/svelte-query':
+        specifier: ^6.4.1
+        version: 6.4.1(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       svelte:
         specifier: ^5.57.3
         version: 5.57.3(@typescript-eslint/types@8.72.2)
@@ -9479,15 +9838,21 @@ importers:
 
   examples/svelte/svelte-query-queued-prefetch:
     dependencies:
+      '@tanstack/query-devtools':
+        specifier: ^5.107.1
+        version: 5.107.1(csstype@3.2.3)
+      '@tanstack/svelte-devtools':
+        specifier: ^0.1.8
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
+      '@tanstack/svelte-pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/svelte-pacer-devtools
       '@tanstack/svelte-query':
         specifier: ^6.4.1
         version: 6.4.1(svelte@5.57.3(@typescript-eslint/types@8.72.2))
-      '@tanstack/svelte-query-devtools':
-        specifier: ^6.4.1
-        version: 6.4.1(@tanstack/svelte-query@6.4.1(svelte@5.57.3(@typescript-eslint/types@8.72.2)))(csstype@3.2.3)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       svelte:
         specifier: ^5.57.3
         version: 5.57.3(@typescript-eslint/types@8.72.2)
@@ -9504,15 +9869,21 @@ importers:
 
   examples/svelte/svelte-query-throttled-prefetch:
     dependencies:
+      '@tanstack/query-devtools':
+        specifier: ^5.107.1
+        version: 5.107.1(csstype@3.2.3)
+      '@tanstack/svelte-devtools':
+        specifier: ^0.1.8
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
+      '@tanstack/svelte-pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/svelte-pacer-devtools
       '@tanstack/svelte-query':
         specifier: ^6.4.1
         version: 6.4.1(svelte@5.57.3(@typescript-eslint/types@8.72.2))
-      '@tanstack/svelte-query-devtools':
-        specifier: ^6.4.1
-        version: 6.4.1(@tanstack/svelte-query@6.4.1(svelte@5.57.3(@typescript-eslint/types@8.72.2)))(csstype@3.2.3)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       svelte:
         specifier: ^5.57.3
         version: 5.57.3(@typescript-eslint/types@8.72.2)
@@ -9531,7 +9902,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -9556,7 +9927,7 @@ importers:
     dependencies:
       '@tanstack/svelte-devtools':
         specifier: ^0.1.8
-        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
+        version: 0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))
       '@tanstack/svelte-pacer':
         specifier: workspace:*
         version: link:../../../packages/svelte-pacer
@@ -9681,7 +10052,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -9706,7 +10077,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -9731,7 +10102,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -9756,7 +10127,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -9781,7 +10152,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -9806,7 +10177,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -9831,7 +10202,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -9856,7 +10227,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -9881,7 +10252,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -9906,7 +10277,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -9931,7 +10302,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -9956,7 +10327,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -9981,7 +10352,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -10006,7 +10377,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -10031,7 +10402,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -10056,7 +10427,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -10081,7 +10452,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -10106,7 +10477,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -10131,7 +10502,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -10156,7 +10527,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -10181,7 +10552,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -10206,7 +10577,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -10231,7 +10602,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -10256,7 +10627,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -10281,7 +10652,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -10306,7 +10677,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -10331,7 +10702,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -10356,7 +10727,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -10381,7 +10752,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -10406,7 +10777,7 @@ importers:
     dependencies:
       '@tanstack/vue-devtools':
         specifier: ^0.2.28
-        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.19)
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
@@ -10427,11 +10798,79 @@ importers:
         specifier: ^3.3.14
         version: 3.3.14(typescript@6.0.3)
 
-  examples/vue/vue-query-debounced-prefetch:
+  examples/vue/vue-query-debounced-autosave:
     dependencies:
+      '@tanstack/vue-devtools':
+        specifier: ^0.2.28
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
+      '@tanstack/vue-pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/vue-pacer-devtools
+      '@tanstack/vue-query':
+        specifier: ^5.107.1
+        version: 5.107.1(vue@3.5.45(typescript@6.0.3))
+      '@tanstack/vue-query-devtools':
+        specifier: ^6.4.1
+        version: 6.4.1(@tanstack/vue-query@5.107.1(vue@3.5.45(typescript@6.0.3)))(csstype@3.2.3)(vue@3.5.45(typescript@6.0.3))
+      vue:
+        specifier: ^3.5.45
+        version: 3.5.45(typescript@6.0.3)
+    devDependencies:
+      '@vitejs/plugin-vue':
+        specifier: ^6.0.11
+        version: 6.0.11(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1))(vue@3.5.45(typescript@6.0.3))
+      vite:
+        specifier: ^8.3.8
+        version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1)
+      vue-tsc:
+        specifier: ^3.3.14
+        version: 3.3.14(typescript@6.0.3)
+
+  examples/vue/vue-query-debounced-prefetch:
+    dependencies:
+      '@tanstack/vue-devtools':
+        specifier: ^0.2.28
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
+      '@tanstack/vue-pacer':
+        specifier: workspace:*
+        version: link:../../../packages/vue-pacer
+      '@tanstack/vue-pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/vue-pacer-devtools
+      '@tanstack/vue-query':
+        specifier: ^5.107.1
+        version: 5.107.1(vue@3.5.45(typescript@6.0.3))
+      '@tanstack/vue-query-devtools':
+        specifier: ^6.4.1
+        version: 6.4.1(@tanstack/vue-query@5.107.1(vue@3.5.45(typescript@6.0.3)))(csstype@3.2.3)(vue@3.5.45(typescript@6.0.3))
+      vue:
+        specifier: ^3.5.45
+        version: 3.5.45(typescript@6.0.3)
+    devDependencies:
+      '@vitejs/plugin-vue':
+        specifier: ^6.0.11
+        version: 6.0.11(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1))(vue@3.5.45(typescript@6.0.3))
+      vite:
+        specifier: ^8.3.8
+        version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1)
+      vue-tsc:
+        specifier: ^3.3.14
+        version: 3.3.14(typescript@6.0.3)
+
+  examples/vue/vue-query-debounced-search:
+    dependencies:
+      '@tanstack/vue-devtools':
+        specifier: ^0.2.28
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
+      '@tanstack/vue-pacer':
+        specifier: workspace:*
+        version: link:../../../packages/vue-pacer
+      '@tanstack/vue-pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/vue-pacer-devtools
       '@tanstack/vue-query':
         specifier: ^5.107.1
         version: 5.107.1(vue@3.5.45(typescript@6.0.3))
@@ -10454,9 +10893,15 @@ importers:
 
   examples/vue/vue-query-queued-prefetch:
     dependencies:
+      '@tanstack/vue-devtools':
+        specifier: ^0.2.28
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
+      '@tanstack/vue-pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/vue-pacer-devtools
       '@tanstack/vue-query':
         specifier: ^5.107.1
         version: 5.107.1(vue@3.5.45(typescript@6.0.3))
@@ -10479,9 +10924,15 @@ importers:
 
   examples/vue/vue-query-throttled-prefetch:
     dependencies:
+      '@tanstack/vue-devtools':
+        specifier: ^0.2.28
+        version: 0.2.28(csstype@3.2.3)(solid-js@1.9.21)
       '@tanstack/vue-pacer':
         specifier: workspace:*
         version: link:../../../packages/vue-pacer
+      '@tanstack/vue-pacer-devtools':
+        specifier: workspace:*
+        version: link:../../../packages/vue-pacer-devtools
       '@tanstack/vue-query':
         specifier: ^5.107.1
         version: 5.107.1(vue@3.5.45(typescript@6.0.3))
@@ -14842,6 +15293,17 @@ packages:
     peerDependencies:
       preact: '>=10.0.0'
 
+  '@tanstack/preact-query-devtools@5.108.9':
+    resolution: {integrity: sha512-3xZvnxE4QFfSaOMFNgG2cDOpHCWIzPn3vRHUfgyi4URlXJxpfpMD1EqgbKOGq90uPYgTquDMhMpCXMDkacsh9g==}
+    peerDependencies:
+      '@tanstack/preact-query': ^5.108.9
+      preact: ^10.0.0 || ^11.0.0-0
+
+  '@tanstack/preact-query@5.108.9':
+    resolution: {integrity: sha512-+srrLZeGETgmfIHRfRlqto76MUfMGRkwQpanKIkhBLGn/JFht3kcB34V64N1vx5STFwy1AkF6lb685NdoUNRHA==}
+    peerDependencies:
+      preact: ^10.0.0 || ^11.0.0-0
+
   '@tanstack/preact-store@0.13.5':
     resolution: {integrity: sha512-+ONKQNVqoGBpCbvahHjW39d28vwBVNRUa927m5owRQS6fySTORPKbOV6HYBXt0qHxOA8r0llg1Bfy/FKXsj3qw==}
     peerDependencies:
@@ -14850,8 +15312,14 @@ packages:
   '@tanstack/query-core@5.107.1':
     resolution: {integrity: sha512-PSyAik11oQBEVOiVy5hjZWHmoUqOXqK1WYy4v55mcxozEfKaQgpUMsgnXhWjuESzSht8JfzqMS1m6M/9CpNgvg==}
 
+  '@tanstack/query-core@5.108.9':
+    resolution: {integrity: sha512-ymbA7PTXmWQPAxCnw6FyOzsQuUQih6RbA0SE3hUIVitjIbgR0uni2RBg/hmCs5TiPJlQTidtDfwK6DRUrb7zRw==}
+
   '@tanstack/query-devtools@5.107.1':
     resolution: {integrity: sha512-cZvgIPNvsh57mM3yTTwuL2GUMmMp5XR+3k5r2UJDyStmPYCqSwZf8z7OulgA4X8vISziAG5PoykbQ1q+2zemdA==}
+
+  '@tanstack/query-devtools@5.108.9':
+    resolution: {integrity: sha512-cEFjN67tCiIZnEZF+DxtBJPzcgmbkoC4MTe841uyyTsEAbeY2XvPNc808oUETRsLXLrOCSOsVe5P5MyU/TXakA==}
 
   '@tanstack/react-devtools@0.10.14':
     resolution: {integrity: sha512-wFoNpqiU03MDbY1RljhX4vMUoGWwqpa5AZthWEaJRrojBFWFoB57lzzIM5r+EPGi+BsEX+OcXkn8Zkfoe4hGiA==}
@@ -14911,12 +15379,6 @@ packages:
     engines: {node: '>=18'}
     peerDependencies:
       svelte: '>=5.0.0'
-
-  '@tanstack/svelte-query-devtools@6.4.1':
-    resolution: {integrity: sha512-l3C1XAKE7FCmbgC2yxYdj2hW7/Dw8PBG9UTebnnm+6ownHATzzbM/fq3STj3EqgO3vup3bzOZxY/J/otrQICEA==}
-    peerDependencies:
-      '@tanstack/svelte-query': ^6.4.1
-      svelte: ^5.25.0
 
   '@tanstack/svelte-query@6.4.1':
     resolution: {integrity: sha512-5j0PrXJOx8Ay6s13UamdLL6oc4stG84kVv0/WwFN74y5mkWDR20wNs9idYD4wb3etAI/slmKzPQzNkAzumKkMg==}
@@ -16321,6 +16783,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -18737,6 +19200,9 @@ packages:
   solid-js@1.9.19:
     resolution: {integrity: sha512-NIrV/6o1FtmrA9iuAAYvnQJZaHrGcaH3LKSVj4kCiZfwqjCtJNDgIgR9XcqYl6KR/Lb3oRx1HrlyswPWR8SRvw==}
 
+  solid-js@1.9.21:
+    resolution: {integrity: sha512-KN9H1aPHJHJG3si1y1PUJVohSellzJ2U2ls7HyfaRgYhBuVcXt7djyrLrEShDERfF1V0KfRvNa/QoMowawQbVQ==}
+
   solid-presence@0.2.0:
     resolution: {integrity: sha512-YM92o+jvpzX3XGaD4rLYmq/Kc2ZVh47GSCLEufHBFQQIurvZTs8SoGJxO8BJGNDxBKdcS8F3dYhW1SDXp4BNjA==}
     peerDependencies:
@@ -20043,7 +20509,6 @@ snapshots:
       semver: 6.3.1
     transitivePeerDependencies:
       - supports-color
-    optional: true
 
   '@babel/core@8.0.1':
     dependencies:
@@ -20267,7 +20732,6 @@ snapshots:
       '@babel/types': 7.29.8
     transitivePeerDependencies:
       - supports-color
-    optional: true
 
   '@babel/helper-module-imports@8.0.0':
     dependencies:
@@ -20291,7 +20755,6 @@ snapshots:
       '@babel/traverse': 7.29.8(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
-    optional: true
 
   '@babel/helper-module-transforms@7.29.7(@babel/core@8.1.2)(supports-color@7.2.0)':
     dependencies:
@@ -20579,6 +21042,11 @@ snapshots:
   '@babel/plugin-syntax-jsx@7.28.6(@babel/core@7.29.7(supports-color@7.2.0))':
     dependencies:
       '@babel/core': 7.29.7(supports-color@7.2.0)
+      '@babel/helper-plugin-utils': 7.29.7
+
+  '@babel/plugin-syntax-jsx@7.28.6(@babel/core@7.29.7(supports-color@8.1.1))':
+    dependencies:
+      '@babel/core': 7.29.7(supports-color@8.1.1)
       '@babel/helper-plugin-utils': 7.29.7
 
   '@babel/plugin-syntax-typescript@7.29.7(@babel/core@7.29.7(supports-color@7.2.0))':
@@ -21147,6 +21615,13 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@babel/plugin-transform-react-jsx-development@7.27.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1)':
+    dependencies:
+      '@babel/core': 7.29.7(supports-color@8.1.1)
+      '@babel/plugin-transform-react-jsx': 7.28.6(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1)
+    transitivePeerDependencies:
+      - supports-color
+
   '@babel/plugin-transform-react-jsx@7.28.6(@babel/core@7.29.7(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@babel/core': 7.29.7(supports-color@7.2.0)
@@ -21154,6 +21629,17 @@ snapshots:
       '@babel/helper-module-imports': 7.29.7(supports-color@7.2.0)
       '@babel/helper-plugin-utils': 7.29.7
       '@babel/plugin-syntax-jsx': 7.28.6(@babel/core@7.29.7(supports-color@7.2.0))
+      '@babel/types': 7.29.8
+    transitivePeerDependencies:
+      - supports-color
+
+  '@babel/plugin-transform-react-jsx@7.28.6(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1)':
+    dependencies:
+      '@babel/core': 7.29.7(supports-color@8.1.1)
+      '@babel/helper-annotate-as-pure': 7.29.7
+      '@babel/helper-module-imports': 7.29.7(supports-color@8.1.1)
+      '@babel/helper-plugin-utils': 7.29.7
+      '@babel/plugin-syntax-jsx': 7.28.6(@babel/core@7.29.7(supports-color@8.1.1))
       '@babel/types': 7.29.8
     transitivePeerDependencies:
       - supports-color
@@ -21577,7 +22063,6 @@ snapshots:
       debug: 4.4.3(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
-    optional: true
 
   '@babel/traverse@8.0.6':
     dependencies:
@@ -21774,6 +22259,11 @@ snapshots:
     dependencies:
       '@floating-ui/dom': 1.8.0
       solid-js: 1.9.15
+
+  '@corvu/utils@0.4.2(solid-js@1.9.21)':
+    dependencies:
+      '@floating-ui/dom': 1.8.0
+      solid-js: 1.9.21
 
   '@csstools/color-helpers@5.1.0': {}
 
@@ -22577,6 +23067,17 @@ snapshots:
       solid-presence: 0.2.0(solid-js@1.9.15)
       solid-prevent-scroll: 0.1.11(solid-js@1.9.15)
 
+  '@kobalte/core@0.13.14(solid-js@1.9.21)':
+    dependencies:
+      '@floating-ui/dom': 1.8.0
+      '@internationalized/number': 3.6.8
+      '@kobalte/utils': 0.9.2(solid-js@1.9.21)
+      '@solid-primitives/props': 3.2.4(solid-js@1.9.21)
+      '@solid-primitives/resize-observer': 2.2.0(solid-js@1.9.21)
+      solid-js: 1.9.21
+      solid-presence: 0.2.0(solid-js@1.9.21)
+      solid-prevent-scroll: 0.1.11(solid-js@1.9.21)
+
   '@kobalte/utils@0.9.2(solid-js@1.9.15)':
     dependencies:
       '@solid-primitives/event-listener': 2.4.6(solid-js@1.9.15)
@@ -22587,6 +23088,17 @@ snapshots:
       '@solid-primitives/refs': 1.1.4(solid-js@1.9.15)
       '@solid-primitives/utils': 6.4.1(solid-js@1.9.15)
       solid-js: 1.9.15
+
+  '@kobalte/utils@0.9.2(solid-js@1.9.21)':
+    dependencies:
+      '@solid-primitives/event-listener': 2.4.6(solid-js@1.9.21)
+      '@solid-primitives/keyed': 1.5.3(solid-js@1.9.21)
+      '@solid-primitives/map': 0.4.13(solid-js@1.9.21)
+      '@solid-primitives/media': 2.3.6(solid-js@1.9.21)
+      '@solid-primitives/props': 3.2.4(solid-js@1.9.21)
+      '@solid-primitives/refs': 1.1.4(solid-js@1.9.21)
+      '@solid-primitives/utils': 6.4.1(solid-js@1.9.21)
+      solid-js: 1.9.21
 
   '@listr2/prompt-adapter-inquirer@4.2.7(@inquirer/prompts@8.7.2(@types/node@26.6.6))(@types/node@26.6.6)(listr2@11.1.0)':
     dependencies:
@@ -22788,6 +23300,11 @@ snapshots:
     dependencies:
       '@neodrag/core': 3.0.0-next.11
       solid-js: 1.9.19
+
+  '@neodrag/solid@3.0.0-next.11(@neodrag/core@3.0.0-next.11)(solid-js@1.9.21)':
+    dependencies:
+      '@neodrag/core': 3.0.0-next.11
+      solid-js: 1.9.21
 
   '@noble/hashes@2.4.0': {}
 
@@ -23476,6 +23993,25 @@ snapshots:
       - rollup
       - supports-color
 
+  '@preact/preset-vite@2.10.6(@babel/core@7.29.7(supports-color@8.1.1))(preact@11.2.0)(rollup@4.60.1)(supports-color@8.1.1)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1))':
+    dependencies:
+      '@babel/core': 7.29.7(supports-color@8.1.1)
+      '@babel/plugin-transform-react-jsx': 7.28.6(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1)
+      '@babel/plugin-transform-react-jsx-development': 7.27.1(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1)
+      '@prefresh/vite': 2.4.12(preact@11.2.0)(supports-color@8.1.1)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1))
+      '@rollup/pluginutils': 5.3.0(rollup@4.60.1)
+      babel-plugin-transform-hook-names: 1.0.2(@babel/core@7.29.7(supports-color@8.1.1))
+      debug: 4.4.3(supports-color@8.1.1)
+      magic-string: 0.30.21
+      picocolors: 1.1.1
+      vite: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1)
+      vite-prerender-plugin: 0.5.13(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1))
+      zimmerframe: 1.1.4
+    transitivePeerDependencies:
+      - preact
+      - rollup
+      - supports-color
+
   '@prefresh/babel-plugin@0.5.3': {}
 
   '@prefresh/core@1.5.9(preact@11.2.0)':
@@ -23493,6 +24029,18 @@ snapshots:
       '@rollup/pluginutils': 4.2.1
       preact: 11.2.0
       vite: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.0)
+    transitivePeerDependencies:
+      - supports-color
+
+  '@prefresh/vite@2.4.12(preact@11.2.0)(supports-color@8.1.1)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1))':
+    dependencies:
+      '@babel/core': 7.29.7(supports-color@8.1.1)
+      '@prefresh/babel-plugin': 0.5.3
+      '@prefresh/core': 1.5.9(preact@11.2.0)
+      '@prefresh/utils': 1.2.1
+      '@rollup/pluginutils': 4.2.1
+      preact: 11.2.0
+      vite: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1)
     transitivePeerDependencies:
       - supports-color
 
@@ -23818,6 +24366,11 @@ snapshots:
       '@solid-primitives/utils': 6.4.1(solid-js@1.9.19)
       solid-js: 1.9.19
 
+  '@solid-primitives/event-listener@2.4.6(solid-js@1.9.21)':
+    dependencies:
+      '@solid-primitives/utils': 6.4.1(solid-js@1.9.21)
+      solid-js: 1.9.21
+
   '@solid-primitives/keyboard@1.3.5(solid-js@1.9.19)':
     dependencies:
       '@solid-primitives/event-listener': 2.4.6(solid-js@1.9.19)
@@ -23825,14 +24378,30 @@ snapshots:
       '@solid-primitives/utils': 6.4.1(solid-js@1.9.19)
       solid-js: 1.9.19
 
+  '@solid-primitives/keyboard@1.3.5(solid-js@1.9.21)':
+    dependencies:
+      '@solid-primitives/event-listener': 2.4.6(solid-js@1.9.21)
+      '@solid-primitives/rootless': 1.5.4(solid-js@1.9.21)
+      '@solid-primitives/utils': 6.4.1(solid-js@1.9.21)
+      solid-js: 1.9.21
+
   '@solid-primitives/keyed@1.5.3(solid-js@1.9.15)':
     dependencies:
       solid-js: 1.9.15
+
+  '@solid-primitives/keyed@1.5.3(solid-js@1.9.21)':
+    dependencies:
+      solid-js: 1.9.21
 
   '@solid-primitives/map@0.4.13(solid-js@1.9.15)':
     dependencies:
       '@solid-primitives/trigger': 1.2.4(solid-js@1.9.15)
       solid-js: 1.9.15
+
+  '@solid-primitives/map@0.4.13(solid-js@1.9.21)':
+    dependencies:
+      '@solid-primitives/trigger': 1.2.4(solid-js@1.9.21)
+      solid-js: 1.9.21
 
   '@solid-primitives/media@2.3.6(solid-js@1.9.15)':
     dependencies:
@@ -23842,15 +24411,33 @@ snapshots:
       '@solid-primitives/utils': 6.4.1(solid-js@1.9.15)
       solid-js: 1.9.15
 
+  '@solid-primitives/media@2.3.6(solid-js@1.9.21)':
+    dependencies:
+      '@solid-primitives/event-listener': 2.4.6(solid-js@1.9.21)
+      '@solid-primitives/rootless': 1.5.4(solid-js@1.9.21)
+      '@solid-primitives/static-store': 0.1.4(solid-js@1.9.21)
+      '@solid-primitives/utils': 6.4.1(solid-js@1.9.21)
+      solid-js: 1.9.21
+
   '@solid-primitives/props@3.2.4(solid-js@1.9.15)':
     dependencies:
       '@solid-primitives/utils': 6.4.1(solid-js@1.9.15)
       solid-js: 1.9.15
 
+  '@solid-primitives/props@3.2.4(solid-js@1.9.21)':
+    dependencies:
+      '@solid-primitives/utils': 6.4.1(solid-js@1.9.21)
+      solid-js: 1.9.21
+
   '@solid-primitives/refs@1.1.4(solid-js@1.9.15)':
     dependencies:
       '@solid-primitives/utils': 6.4.1(solid-js@1.9.15)
       solid-js: 1.9.15
+
+  '@solid-primitives/refs@1.1.4(solid-js@1.9.21)':
+    dependencies:
+      '@solid-primitives/utils': 6.4.1(solid-js@1.9.21)
+      solid-js: 1.9.21
 
   '@solid-primitives/resize-observer@2.2.0(solid-js@1.9.15)':
     dependencies:
@@ -23868,6 +24455,14 @@ snapshots:
       '@solid-primitives/utils': 6.4.1(solid-js@1.9.19)
       solid-js: 1.9.19
 
+  '@solid-primitives/resize-observer@2.2.0(solid-js@1.9.21)':
+    dependencies:
+      '@solid-primitives/event-listener': 2.4.6(solid-js@1.9.21)
+      '@solid-primitives/rootless': 1.5.4(solid-js@1.9.21)
+      '@solid-primitives/static-store': 0.1.4(solid-js@1.9.21)
+      '@solid-primitives/utils': 6.4.1(solid-js@1.9.21)
+      solid-js: 1.9.21
+
   '@solid-primitives/rootless@1.5.4(solid-js@1.9.15)':
     dependencies:
       '@solid-primitives/utils': 6.4.1(solid-js@1.9.15)
@@ -23877,6 +24472,11 @@ snapshots:
     dependencies:
       '@solid-primitives/utils': 6.4.1(solid-js@1.9.19)
       solid-js: 1.9.19
+
+  '@solid-primitives/rootless@1.5.4(solid-js@1.9.21)':
+    dependencies:
+      '@solid-primitives/utils': 6.4.1(solid-js@1.9.21)
+      solid-js: 1.9.21
 
   '@solid-primitives/static-store@0.1.4(solid-js@1.9.15)':
     dependencies:
@@ -23888,19 +24488,38 @@ snapshots:
       '@solid-primitives/utils': 6.4.1(solid-js@1.9.19)
       solid-js: 1.9.19
 
+  '@solid-primitives/static-store@0.1.4(solid-js@1.9.21)':
+    dependencies:
+      '@solid-primitives/utils': 6.4.1(solid-js@1.9.21)
+      solid-js: 1.9.21
+
   '@solid-primitives/storage@1.3.11(solid-js@1.9.15)':
     dependencies:
       '@solid-primitives/utils': 6.4.1(solid-js@1.9.15)
       solid-js: 1.9.15
 
+  '@solid-primitives/storage@1.3.11(solid-js@1.9.21)':
+    dependencies:
+      '@solid-primitives/utils': 6.4.1(solid-js@1.9.21)
+      solid-js: 1.9.21
+
   '@solid-primitives/transition-group@1.1.2(solid-js@1.9.15)':
     dependencies:
       solid-js: 1.9.15
+
+  '@solid-primitives/transition-group@1.1.2(solid-js@1.9.21)':
+    dependencies:
+      solid-js: 1.9.21
 
   '@solid-primitives/trigger@1.2.4(solid-js@1.9.15)':
     dependencies:
       '@solid-primitives/utils': 6.4.1(solid-js@1.9.15)
       solid-js: 1.9.15
+
+  '@solid-primitives/trigger@1.2.4(solid-js@1.9.21)':
+    dependencies:
+      '@solid-primitives/utils': 6.4.1(solid-js@1.9.21)
+      solid-js: 1.9.21
 
   '@solid-primitives/utils@6.4.1(solid-js@1.9.15)':
     dependencies:
@@ -23909,6 +24528,10 @@ snapshots:
   '@solid-primitives/utils@6.4.1(solid-js@1.9.19)':
     dependencies:
       solid-js: 1.9.19
+
+  '@solid-primitives/utils@6.4.1(solid-js@1.9.21)':
+    dependencies:
+      solid-js: 1.9.21
 
   '@standard-schema/spec@1.1.0': {}
 
@@ -23959,10 +24582,10 @@ snapshots:
     dependencies:
       tslib: 2.8.1
 
-  '@tanstack/angular-devtools@0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.19)':
+  '@tanstack/angular-devtools@0.0.13(@angular/core@22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3))(csstype@3.2.3)(solid-js@1.9.21)':
     dependencies:
       '@angular/core': 22.2.6(@angular/compiler@22.2.6)(rxjs@7.8.2)(zone.js@0.16.3)
-      '@tanstack/devtools': 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+      '@tanstack/devtools': 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       tslib: 2.9.1
     transitivePeerDependencies:
       - bufferutil
@@ -23991,6 +24614,15 @@ snapshots:
       dayjs: 1.11.23
       goober: 2.1.19(csstype@3.2.3)
       solid-js: 1.9.19
+    transitivePeerDependencies:
+      - csstype
+
+  '@tanstack/devtools-ui@0.7.2(csstype@3.2.3)(solid-js@1.9.21)':
+    dependencies:
+      clsx: 2.1.1
+      dayjs: 1.11.23
+      goober: 2.1.19(csstype@3.2.3)
+      solid-js: 1.9.21
     transitivePeerDependencies:
       - csstype
 
@@ -24032,6 +24664,24 @@ snapshots:
       - csstype
       - utf-8-validate
 
+  '@tanstack/devtools@0.16.0(csstype@3.2.3)(solid-js@1.9.21)':
+    dependencies:
+      '@neodrag/core': 3.0.0-next.11
+      '@neodrag/solid': 3.0.0-next.11(@neodrag/core@3.0.0-next.11)(solid-js@1.9.21)
+      '@solid-primitives/event-listener': 2.4.6(solid-js@1.9.21)
+      '@solid-primitives/keyboard': 1.3.5(solid-js@1.9.21)
+      '@solid-primitives/resize-observer': 2.2.0(solid-js@1.9.21)
+      '@tanstack/devtools-client': 0.0.8
+      '@tanstack/devtools-event-bus': 0.4.3
+      '@tanstack/devtools-ui': 0.7.2(csstype@3.2.3)(solid-js@1.9.21)
+      clsx: 2.1.1
+      goober: 2.1.19(csstype@3.2.3)
+      solid-js: 1.9.21
+    transitivePeerDependencies:
+      - bufferutil
+      - csstype
+      - utf-8-validate
+
   '@tanstack/lit-query@0.2.38(lit@3.3.3)':
     dependencies:
       '@lit/context': 1.1.6
@@ -24060,9 +24710,9 @@ snapshots:
     transitivePeerDependencies:
       - eslint
 
-  '@tanstack/preact-devtools@0.10.15(csstype@3.2.3)(preact@11.2.0)(solid-js@1.9.19)':
+  '@tanstack/preact-devtools@0.10.15(csstype@3.2.3)(preact@11.2.0)(solid-js@1.9.21)':
     dependencies:
-      '@tanstack/devtools': 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+      '@tanstack/devtools': 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       preact: 11.2.0
     transitivePeerDependencies:
       - bufferutil
@@ -24070,12 +24720,25 @@ snapshots:
       - solid-js
       - utf-8-validate
 
+  '@tanstack/preact-query-devtools@5.108.9(@tanstack/preact-query@5.108.9(preact@11.2.0))(preact@11.2.0)':
+    dependencies:
+      '@tanstack/preact-query': 5.108.9(preact@11.2.0)
+      '@tanstack/query-devtools': 5.108.9
+      preact: 11.2.0
+
+  '@tanstack/preact-query@5.108.9(preact@11.2.0)':
+    dependencies:
+      '@tanstack/query-core': 5.108.9
+      preact: 11.2.0
+
   '@tanstack/preact-store@0.13.5(preact@11.2.0)':
     dependencies:
       '@tanstack/store': 0.11.2
       preact: 11.2.0
 
   '@tanstack/query-core@5.107.1': {}
+
+  '@tanstack/query-core@5.108.9': {}
 
   '@tanstack/query-devtools@5.107.1(csstype@3.2.3)':
     dependencies:
@@ -24094,9 +24757,22 @@ snapshots:
     transitivePeerDependencies:
       - csstype
 
-  '@tanstack/react-devtools@0.10.14(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(csstype@3.2.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(solid-js@1.9.19)':
+  '@tanstack/query-devtools@5.108.9':
     dependencies:
-      '@tanstack/devtools': 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+      '@kobalte/core': 0.13.14(solid-js@1.9.21)
+      '@solid-primitives/keyed': 1.5.3(solid-js@1.9.21)
+      '@solid-primitives/resize-observer': 2.2.0(solid-js@1.9.21)
+      '@solid-primitives/storage': 1.3.11(solid-js@1.9.21)
+      '@tanstack/match-sorter-utils': 9.1.2
+      '@tanstack/query-core': 5.108.9
+      '@tanstack/solid-virtual': 3.13.53(solid-js@1.9.21)
+      solid-js: 1.9.21
+      solid-transition-group: 0.2.3(solid-js@1.9.21)
+      superjson: 2.2.6
+
+  '@tanstack/react-devtools@0.10.14(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(csstype@3.2.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(solid-js@1.9.21)':
+    dependencies:
+      '@tanstack/devtools': 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       '@types/react': 19.3.0
       '@types/react-dom': 19.3.0(@types/react@19.3.0)
       react: 19.3.1
@@ -24150,26 +24826,22 @@ snapshots:
       '@tanstack/virtual-core': 3.19.11
       solid-js: 1.9.15
 
+  '@tanstack/solid-virtual@3.13.53(solid-js@1.9.21)':
+    dependencies:
+      '@tanstack/virtual-core': 3.19.11
+      solid-js: 1.9.21
+
   '@tanstack/store@0.11.2': {}
 
-  '@tanstack/svelte-devtools@0.1.8(csstype@3.2.3)(solid-js@1.9.19)(svelte@5.57.3(@typescript-eslint/types@8.72.2))':
+  '@tanstack/svelte-devtools@0.1.8(csstype@3.2.3)(solid-js@1.9.21)(svelte@5.57.3(@typescript-eslint/types@8.72.2))':
     dependencies:
-      '@tanstack/devtools': 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+      '@tanstack/devtools': 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
       svelte: 5.57.3(@typescript-eslint/types@8.72.2)
     transitivePeerDependencies:
       - bufferutil
       - csstype
       - solid-js
       - utf-8-validate
-
-  '@tanstack/svelte-query-devtools@6.4.1(@tanstack/svelte-query@6.4.1(svelte@5.57.3(@typescript-eslint/types@8.72.2)))(csstype@3.2.3)(svelte@5.57.3(@typescript-eslint/types@8.72.2))':
-    dependencies:
-      '@tanstack/query-devtools': 5.107.1(csstype@3.2.3)
-      '@tanstack/svelte-query': 6.4.1(svelte@5.57.3(@typescript-eslint/types@8.72.2))
-      esm-env: 1.2.2
-      svelte: 5.57.3(@typescript-eslint/types@8.72.2)
-    transitivePeerDependencies:
-      - csstype
 
   '@tanstack/svelte-query@6.4.1(svelte@5.57.3(@typescript-eslint/types@8.72.2))':
     dependencies:
@@ -24191,9 +24863,9 @@ snapshots:
 
   '@tanstack/virtual-core@3.19.11': {}
 
-  '@tanstack/vue-devtools@0.2.28(csstype@3.2.3)(solid-js@1.9.19)':
+  '@tanstack/vue-devtools@0.2.28(csstype@3.2.3)(solid-js@1.9.21)':
     dependencies:
-      '@tanstack/devtools': 0.16.0(csstype@3.2.3)(solid-js@1.9.19)
+      '@tanstack/devtools': 0.16.0(csstype@3.2.3)(solid-js@1.9.21)
     transitivePeerDependencies:
       - bufferutil
       - csstype
@@ -24550,6 +25222,11 @@ snapshots:
     dependencies:
       '@rolldown/pluginutils': 1.0.1
       vite: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.0)
+
+  '@vitejs/plugin-react@6.3.0(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1))':
+    dependencies:
+      '@rolldown/pluginutils': 1.0.1
+      vite: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1)
 
   '@vitejs/plugin-vue@6.0.11(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1))(vue@3.5.45(typescript@6.0.3))':
     dependencies:
@@ -25091,6 +25768,10 @@ snapshots:
   babel-plugin-transform-hook-names@1.0.2(@babel/core@7.29.7(supports-color@7.2.0)):
     dependencies:
       '@babel/core': 7.29.7(supports-color@7.2.0)
+
+  babel-plugin-transform-hook-names@1.0.2(@babel/core@7.29.7(supports-color@8.1.1)):
+    dependencies:
+      '@babel/core': 7.29.7(supports-color@8.1.1)
 
   babel-preset-solid@1.9.12(@babel/core@7.29.7(supports-color@7.2.0))(solid-js@1.9.19):
     dependencies:
@@ -28709,15 +29390,31 @@ snapshots:
       seroval: 1.6.12
       seroval-plugins: 1.6.12(seroval@1.6.12)
 
+  solid-js@1.9.21:
+    dependencies:
+      csstype: 3.2.3
+      seroval: 1.6.12
+      seroval-plugins: 1.6.12(seroval@1.6.12)
+
   solid-presence@0.2.0(solid-js@1.9.15):
     dependencies:
       '@corvu/utils': 0.4.2(solid-js@1.9.15)
       solid-js: 1.9.15
 
+  solid-presence@0.2.0(solid-js@1.9.21):
+    dependencies:
+      '@corvu/utils': 0.4.2(solid-js@1.9.21)
+      solid-js: 1.9.21
+
   solid-prevent-scroll@0.1.11(solid-js@1.9.15):
     dependencies:
       '@corvu/utils': 0.4.2(solid-js@1.9.15)
       solid-js: 1.9.15
+
+  solid-prevent-scroll@0.1.11(solid-js@1.9.21):
+    dependencies:
+      '@corvu/utils': 0.4.2(solid-js@1.9.21)
+      solid-js: 1.9.21
 
   solid-refresh@0.6.3(solid-js@1.9.19)(supports-color@7.2.0):
     dependencies:
@@ -28733,6 +29430,12 @@ snapshots:
       '@solid-primitives/refs': 1.1.4(solid-js@1.9.15)
       '@solid-primitives/transition-group': 1.1.2(solid-js@1.9.15)
       solid-js: 1.9.15
+
+  solid-transition-group@0.2.3(solid-js@1.9.21):
+    dependencies:
+      '@solid-primitives/refs': 1.1.4(solid-js@1.9.21)
+      '@solid-primitives/transition-group': 1.1.2(solid-js@1.9.21)
+      solid-js: 1.9.21
 
   source-map-js@1.2.1: {}
 
@@ -29268,6 +29971,16 @@ snapshots:
       source-map: 0.7.6
       stack-trace: 1.0.0-pre2
       vite: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.0)
+
+  vite-prerender-plugin@0.5.13(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1)):
+    dependencies:
+      kolorist: 1.8.0
+      magic-string: 0.30.21
+      node-html-parser: 6.1.13
+      simple-code-frame: 1.3.0
+      source-map: 0.7.6
+      stack-trace: 1.0.0-pre2
+      vite: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1)
 
   vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.0):
     dependencies:

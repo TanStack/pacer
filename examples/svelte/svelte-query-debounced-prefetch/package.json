@@ -10,9 +10,11 @@
     "test:e2e": "PLAYWRIGHT_TEST_DIR=$PWD/tests/e2e playwright test --config ../../../playwright.config.ts"
   },
   "dependencies": {
+    "@tanstack/query-devtools": "^5.107.1",
+    "@tanstack/svelte-devtools": "^0.1.8",
     "@tanstack/svelte-pacer": "workspace:*",
+    "@tanstack/svelte-pacer-devtools": "workspace:*",
     "@tanstack/svelte-query": "^6.4.1",
-    "@tanstack/svelte-query-devtools": "^6.4.1",
     "svelte": "^5.57.3"
   },
   "devDependencies": {
