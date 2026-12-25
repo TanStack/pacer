@@ -11,4 +11,4 @@
 '@tanstack/octane-pacer': minor
 ---
 
-Remove `wait` from the provider default option types for debouncers and throttlers (`debouncer`, `throttler`, `asyncDebouncer`, and `asyncThrottler`). Each of these utilities already requires `wait` in its own options, so a provider default for `wait` was always overridden in type-checked code. Pass `wait` when creating each utility instead.
+Remove `wait` from debouncer and throttler provider default options. Pass `wait` to each utility instead.
