@@ -1,5 +1,17 @@
 # @tanstack/svelte-pacer
 
+## 0.3.0
+
+### Minor Changes
+
+- [#320](https://github.com/TanStack/pacer/pull/320) [`6bc3aef`](https://github.com/TanStack/pacer/commit/6bc3aef7e045f863860e5173f495cb103a599da3) - Remove `wait` from debouncer and throttler provider default options. Pass `wait` to each utility instead.
+
+### Patch Changes
+
+- [#309](https://github.com/TanStack/pacer/pull/309) [`9368fd1`](https://github.com/TanStack/pacer/commit/9368fd1dca6ee56ff10c60df45d073c03e85e939) - Update runtime dependency ranges to their latest patch and minor releases.
+- Updated dependencies [[`9368fd1`](https://github.com/TanStack/pacer/commit/9368fd1dca6ee56ff10c60df45d073c03e85e939)]:
+  - @tanstack/pacer@0.23.2
+
 ## 0.2.0
 
 ### Minor Changes
