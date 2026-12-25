@@ -216,7 +216,7 @@ A queuer keeps every item and processes them in order. With `createAsyncQueuer`,
 
 ## Set default options
 
-`PacerProvider` sets default options for every Pacer utility created in its subtree. Options passed to a utility override the defaults.
+`PacerProvider` sets default options for every Pacer utility created in its subtree. Options passed to a utility override the defaults. Continue to pass required options, such as `wait`, or `limit` and `window`, when creating a utility.
 
 ```svelte
 <script lang="ts">

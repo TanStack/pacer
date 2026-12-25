@@ -225,7 +225,7 @@ function onFiles(event: Event) {
 
 ## Set default options
 
-`PacerProvider` sets default options for every Pacer composable in its subtree. Options passed to a composable override the defaults.
+`PacerProvider` sets default options for every Pacer composable in its subtree. Options passed to a composable override the defaults. Continue to pass required options, such as `wait`, or `limit` and `window`, to each composable.
 
 ```vue
 <script setup lang="ts">
