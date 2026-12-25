@@ -103,6 +103,8 @@ test('shows the search debouncer in the Pacer devtools next to the Query panel',
   await page
     .getByRole('button', { name: 'TanStack Query', exact: true })
     .click()
+  // The Query panel draws its rows after a timer, so let time run again.
+  await page.clock.resume()
   await expect(
     page.getByRole('button', { name: /^Query key \["posts","search","q+"\]$/ }),
   ).toBeVisible()
