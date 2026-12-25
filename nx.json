@@ -83,7 +83,16 @@
       ]
     },
     "test:e2e": {
-      "dependsOn": ["^build"],
+      "dependsOn": [
+        "^build",
+        {
+          "projects": [
+            "@tanstack/react-pacer",
+            "@tanstack/react-pacer-devtools"
+          ],
+          "target": "build"
+        }
+      ],
       "inputs": [
         "default",
         "^production",
