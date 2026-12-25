@@ -4,7 +4,11 @@ import { setupRenderingTest } from 'ember-qunit'
 import Component from '@glimmer/component'
 import { tracked } from '@glimmer/tracking'
 import { createPacerScope } from '@tanstack/ember-pacer'
-import type { EmberDebouncer, EmberDebouncedState } from '@tanstack/ember-pacer'
+import type {
+  EmberDebouncer,
+  EmberDebouncedState,
+  PacerProviderOptions,
+} from '@tanstack/ember-pacer'
 let component: Fixture
 let inherited: EmberDebouncer<() => void>
 let local: EmberDebouncedState<number>
@@ -41,5 +45,20 @@ module('contextual provider helpers', (hooks) => {
     assert.strictEqual(inherited, original)
     assert.true(inherited.options.enabled)
     assert.false(local.utility.options.enabled)
+  })
+  test('keeps wait out of debouncer and throttler provider defaults', (assert) => {
+    const defaults: PacerProviderOptions = {
+      // @ts-expect-error pass `wait` when creating each utility
+      asyncDebouncer: { wait: 100 },
+      // @ts-expect-error pass `wait` when creating each utility
+      asyncThrottler: { wait: 100 },
+      // @ts-expect-error pass `wait` when creating each utility
+      debouncer: { wait: 100 },
+      // @ts-expect-error pass `wait` when creating each utility
+      throttler: { wait: 100 },
+      batcher: { wait: 100 },
+      queuer: { wait: 100 },
+    }
+    assert.strictEqual(defaults.queuer?.wait, 100)
   })
 })
