@@ -18,7 +18,7 @@ pnpm test:e2e
 pnpm test:e2e:affected
 ```
 
-Nx builds workspace dependencies before starting the tests. Each example gets one browser worker and its own development server on an available port. Nx runs two examples concurrently.
+Nx builds workspace dependencies before starting the tests. Each example gets one browser worker and its own development server on an available port. Nx runs two examples concurrently. CI splits the frameworks across parallel jobs.
 
 To run one example with its build dependencies:
 
@@ -44,4 +44,4 @@ Assert visible output and meaningful behavior such as coalescing calls, limiting
 
 The page fixture fails on uncaught browser errors and blocks the optional React Scan CDN script. Query tests mock JSONPlaceholder before navigation so test results do not depend on that service. Keep simulated failures deterministic and assert their displayed outcomes.
 
-Register a new example's `test:e2e` script using the existing example manifests. Include its specs in the shared e2e TypeScript check. Run `pnpm test:e2e:types` to verify discovery for every framework example and check the config, fixtures, and specs. Run `pnpm test:e2e:lint` to lint them.
+Register a new example's `test:e2e` script using the existing example manifests. When adding a framework, also add it to an `e2e` shard in `.github/workflows/pr.yml`; otherwise CI skips its examples. Include its specs in the shared e2e TypeScript check. Run `pnpm test:e2e:types` to verify discovery for every framework example and check the config, fixtures, and specs. Run `pnpm test:e2e:lint` to lint them.
