@@ -36,10 +36,23 @@ jobs:
       - name: Run Checks
         run: pnpm run test:pr
   e2e:
-    name: Example E2E
+    name: Example E2E (${{ matrix.shard }})
     runs-on: ubuntu-latest
-    # Run two example projects at a time to limit browser resource usage.
+    # Each shard runs two example projects at a time to limit browser resource usage.
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # Frameworks are grouped to balance run time. Every framework must be in exactly one shard.
+        include:
+          - shard: ember-react
+            exclude: '*,!examples/ember/**,!examples/react/**'
+          - shard: octane-vue
+            exclude: '*,!examples/octane/**,!examples/vue/**'
+          - shard: angular-solid-svelte
+            exclude: '*,!examples/angular/**,!examples/solid/**,!examples/svelte/**'
+          - shard: alpine-lit-preact
+            exclude: '*,!examples/alpine/**,!examples/lit/**,!examples/preact/**'
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -55,12 +68,14 @@ jobs:
       - name: Install Chromium
         run: pnpm run test:e2e:install --with-deps
       - name: Test affected examples
-        run: pnpm run test:e2e:affected --output-style=stream
+        run: pnpm run test:e2e:affected --exclude="$E2E_EXCLUDE" --output-style=stream
+        env:
+          E2E_EXCLUDE: ${{ matrix.exclude }}
       - name: Upload failure artifacts
         if: ${{ failure() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: example-e2e-failures
+          name: example-e2e-failures-${{ matrix.shard }}
           path: test-results/
           if-no-files-found: ignore
           retention-days: 7
