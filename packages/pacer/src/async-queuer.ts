@@ -323,6 +323,7 @@ export class AsyncQueuer<TValue> {
     AsyncRetryer<(item: TValue) => Promise<any>>
   >()
   #timeoutIds: Set<ReturnType<typeof setTimeout>> = new Set()
+  #resetCount = 0 // lets work started before a reset be told apart from newer work
 
   constructor(
     public fn: (item: TValue) => Promise<any>,
@@ -432,27 +433,38 @@ export class AsyncQueuer<TValue> {
 
     // Process items concurrently up to the concurrency limit
     let scheduledAsyncWork = false
-    const activeItems = [...this.store.state.activeItems]
     while (
-      activeItems.length < this.#getConcurrency() &&
+      // a callback or subscriber may stop the queue while this loop runs
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+      this.store.state.isRunning &&
+      this.store.state.activeItems.length < this.#getConcurrency() &&
       this.store.state.items.length > 0
     ) {
-      const nextItem = this.peekNextItem()
+      const resetCount = this.#resetCount
+      const nextItem = this.#takeNextItem(this.options.getItemsFrom, true)
       if (nextItem === undefined) {
         break
       }
-      activeItems.push(nextItem)
-      this.#setState({
-        activeItems: [...activeItems],
-      })
       scheduledAsyncWork = true
       ;(async () => {
         try {
-          await this.execute()
+          try {
+            this.options.onItemsChange?.(this)
+          } finally {
+            // skip the item if a subscriber or callback reset the queue
+            if (resetCount === this.#resetCount) {
+              await this.#executeItem(nextItem, true)
+            }
+          }
         } catch {
           // errors are already surfaced via onError/errorCount (and rethrown to
           // direct execute/flush callers); swallowing here prevents unhandled
           // rejections and keeps the processing chain alive
+        }
+
+        // after a reset, only newer work schedules the next tick
+        if (resetCount !== this.#resetCount) {
+          return
         }
 
         const wait = this.#getWait()
@@ -583,7 +595,26 @@ export class AsyncQueuer<TValue> {
   getNextItem = (
     position: QueuePosition = this.options.getItemsFrom ?? 'front',
   ): TValue | undefined => {
-    const { items, itemTimestamps } = this.store.state
+    const item = this.#takeNextItem(position, false)
+
+    if (item !== undefined) {
+      this.options.onItemsChange?.(this)
+    }
+
+    return item
+  }
+
+  /**
+   * Removes the next item from the queue. When `markActive` is true, the item is
+   * added to `activeItems` in the same state update, so an item added by a store
+   * subscriber cannot change which item gets executed. Callers are responsible for
+   * calling `onItemsChange`.
+   */
+  #takeNextItem = (
+    position: QueuePosition = 'front',
+    markActive: boolean,
+  ): TValue | undefined => {
+    const { activeItems, items, itemTimestamps } = this.store.state
     let item: TValue | undefined
 
     // When priority function is provided or position is 'front', always get from front (highest priority)
@@ -597,6 +628,7 @@ export class AsyncQueuer<TValue> {
         this.#setState({
           items: items.slice(1),
           itemTimestamps: itemTimestamps.slice(1),
+          activeItems: markActive ? [...activeItems, item] : activeItems,
         })
       }
     } else {
@@ -605,12 +637,9 @@ export class AsyncQueuer<TValue> {
         this.#setState({
           items: items.slice(0, -1),
           itemTimestamps: itemTimestamps.slice(0, -1),
+          activeItems: markActive ? [...activeItems, item] : activeItems,
         })
       }
-    }
-
-    if (item !== undefined) {
-      this.options.onItemsChange?.(this)
     }
 
     return item
@@ -633,9 +662,15 @@ export class AsyncQueuer<TValue> {
    * ```
    */
   execute = async (position?: QueuePosition): Promise<any> => {
-    const item = this.getNextItem(position)
+    return this.#executeItem(this.getNextItem(position), false)
+  }
 
+  #executeItem = async (
+    item: TValue | undefined,
+    ownsActiveSlot: boolean,
+  ): Promise<any> => {
     if (item !== undefined) {
+      const resetCount = this.#resetCount
       const currentExecutionCount = this.store.state.executionCount + 1
       this.#setState({
         executionCount: currentExecutionCount,
@@ -666,8 +701,17 @@ export class AsyncQueuer<TValue> {
         // remove only one occurrence so duplicate item values keep accurate
         // concurrency accounting
         const remainingActiveItems = [...this.store.state.activeItems]
-        const activeItemIndex = remainingActiveItems.indexOf(item)
-        if (activeItemIndex !== -1) {
+        // unlike indexOf, Object.is also matches NaN
+        const activeItemIndex = remainingActiveItems.findIndex((activeItem) =>
+          Object.is(activeItem, item),
+        )
+        // manual executions never had a slot and a reset already released it, so
+        // a match in those cases belongs to another execution of an equal item
+        if (
+          ownsActiveSlot &&
+          resetCount === this.#resetCount &&
+          activeItemIndex !== -1
+        ) {
           remainingActiveItems.splice(activeItemIndex, 1)
         }
         this.#setState({
@@ -908,6 +952,7 @@ export class AsyncQueuer<TValue> {
    * Resets the queuer state to its default values
    */
   reset = (): void => {
+    this.#resetCount++
     this.#setState(getDefaultAsyncQueuerState<TValue>())
     this.options.onItemsChange?.(this)
     this.asyncRetryers.forEach((retryer) => retryer.reset())

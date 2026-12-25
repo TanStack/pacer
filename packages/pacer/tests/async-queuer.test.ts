@@ -1529,6 +1529,313 @@ describe('AsyncQueuer', () => {
     })
   })
 
+  describe('processing with getItemsFrom: back', () => {
+    it('should process every item and release its concurrency slot', async () => {
+      const processed: Array<string> = []
+      const asyncQueuer = new AsyncQueuer<string>(
+        async (item) => {
+          processed.push(item)
+          await new Promise((resolve) => setTimeout(resolve, 10))
+        },
+        {
+          getItemsFrom: 'back',
+          started: false,
+          initialItems: ['a', 'b', 'c', 'd'],
+        },
+      )
+
+      asyncQueuer.start()
+      expect(asyncQueuer.peekActiveItems()).toEqual(['d'])
+
+      await vi.advanceTimersByTimeAsync(100)
+      expect(processed).toEqual(['d', 'c', 'b', 'a'])
+      expect(asyncQueuer.peekActiveItems()).toEqual([])
+      expect(asyncQueuer.store.state.isIdle).toBe(true)
+
+      // the queue must still accept and process new items
+      asyncQueuer.addItem('e')
+      await vi.advanceTimersByTimeAsync(100)
+      expect(processed).toEqual(['d', 'c', 'b', 'a', 'e'])
+    })
+
+    it('should track the running items when concurrency is greater than 1', async () => {
+      const processed: Array<string> = []
+      const asyncQueuer = new AsyncQueuer<string>(
+        async (item) => {
+          processed.push(item)
+          await new Promise((resolve) => setTimeout(resolve, 10))
+        },
+        {
+          concurrency: 2,
+          getItemsFrom: 'back',
+          started: false,
+          initialItems: ['a', 'b', 'c', 'd', 'e'],
+        },
+      )
+
+      asyncQueuer.start()
+      expect(asyncQueuer.peekActiveItems()).toEqual(['e', 'd'])
+
+      await vi.advanceTimersByTimeAsync(100)
+      expect(processed).toEqual(['e', 'd', 'c', 'b', 'a'])
+      expect(asyncQueuer.peekActiveItems()).toEqual([])
+    })
+
+    it('should still process the highest priority first when getPriority is set', async () => {
+      const processed: Array<number> = []
+      const asyncQueuer = new AsyncQueuer<number>(
+        async (item) => {
+          processed.push(item)
+          await new Promise((resolve) => setTimeout(resolve, 10))
+        },
+        {
+          getItemsFrom: 'back',
+          getPriority: (item) => item,
+          started: false,
+          initialItems: [1, 3, 2],
+        },
+      )
+
+      asyncQueuer.start()
+      expect(asyncQueuer.peekActiveItems()).toEqual([3])
+
+      await vi.advanceTimersByTimeAsync(100)
+      expect(processed).toEqual([3, 2, 1])
+      expect(asyncQueuer.peekActiveItems()).toEqual([])
+    })
+  })
+
+  describe('adding items from a store subscriber', () => {
+    it.each(['front', 'back'] as const)(
+      'should not stall when an item is added to the %s while another becomes active',
+      async (position) => {
+        const processed: Array<string> = []
+        const asyncQueuer = new AsyncQueuer<string>(
+          async (item) => {
+            processed.push(item)
+            await new Promise((resolve) => setTimeout(resolve, 10))
+          },
+          {
+            getItemsFrom: position,
+            started: false,
+            initialItems: ['a', 'b', 'c'],
+          },
+        )
+
+        let added = false
+        asyncQueuer.store.subscribe(() => {
+          if (!added && asyncQueuer.peekActiveItems().length > 0) {
+            added = true
+            asyncQueuer.addItem('x', position)
+          }
+        })
+
+        asyncQueuer.start()
+        await vi.advanceTimersByTimeAsync(100)
+
+        expect(processed).toEqual(
+          position === 'front' ? ['a', 'x', 'b', 'c'] : ['c', 'x', 'b', 'a'],
+        )
+        expect(asyncQueuer.peekPendingItems()).toEqual([])
+        expect(asyncQueuer.peekActiveItems()).toEqual([])
+      },
+    )
+
+    it('should move an item from pending to active in a single update', async () => {
+      const asyncQueuer = new AsyncQueuer<string>(
+        () => new Promise((resolve) => setTimeout(resolve, 10)),
+        { started: false, initialItems: ['a'] },
+      )
+      const totals: Array<number> = []
+      asyncQueuer.store.subscribe(() => {
+        totals.push(asyncQueuer.peekAllItems().length)
+      })
+
+      asyncQueuer.start()
+      expect(new Set(totals)).toEqual(new Set([1]))
+
+      await vi.advanceTimersByTimeAsync(100)
+      expect(asyncQueuer.peekAllItems()).toEqual([])
+    })
+  })
+
+  describe('releasing active slots', () => {
+    it('should process every item when onItemsChange throws', async () => {
+      const processed: Array<string> = []
+      const asyncQueuer = new AsyncQueuer<string>(
+        (item) => {
+          processed.push(item)
+          return Promise.resolve()
+        },
+        { started: false, initialItems: ['a', 'b'] },
+      )
+      asyncQueuer.setOptions({
+        onItemsChange: () => {
+          throw new Error('callback error')
+        },
+      })
+
+      asyncQueuer.start()
+      await vi.advanceTimersByTimeAsync(100)
+
+      expect(processed).toEqual(['a', 'b'])
+      expect(asyncQueuer.peekActiveItems()).toEqual([])
+    })
+
+    it('should release the slot of a NaN item', async () => {
+      const processed: Array<number> = []
+      const asyncQueuer = new AsyncQueuer<number>(
+        (item) => {
+          processed.push(item)
+          return Promise.resolve()
+        },
+        { started: false, initialItems: [1, NaN, 2] },
+      )
+
+      asyncQueuer.start()
+      await vi.advanceTimersByTimeAsync(100)
+
+      expect(processed).toEqual([1, NaN, 2])
+      expect(asyncQueuer.peekActiveItems()).toEqual([])
+    })
+
+    it.each(['new', 'old'])(
+      'should not execute an item when a subscriber resets the queue as it becomes active and adds "%s"',
+      async (replacement) => {
+        const processed: Array<string> = []
+        const asyncQueuer = new AsyncQueuer<string>(
+          (item) => {
+            processed.push(item)
+            return Promise.resolve()
+          },
+          { started: false, initialItems: ['old'] },
+        )
+
+        let didReset = false
+        asyncQueuer.store.subscribe(() => {
+          if (!didReset && asyncQueuer.peekActiveItems().length > 0) {
+            didReset = true
+            asyncQueuer.stop()
+            asyncQueuer.abort()
+            asyncQueuer.reset()
+            asyncQueuer.addItem(replacement)
+          }
+        })
+
+        asyncQueuer.start()
+        await vi.advanceTimersByTimeAsync(100)
+
+        expect(processed).toEqual([replacement])
+        expect(asyncQueuer.peekActiveItems()).toEqual([])
+      },
+    )
+
+    it('should not start an item added while stopped when onItemsChange resets the queue', async () => {
+      const processed: Array<string> = []
+      const asyncQueuer = new AsyncQueuer<string>(
+        (item) => {
+          processed.push(item)
+          return Promise.resolve()
+        },
+        { started: false, initialItems: ['old'] },
+      )
+
+      let didReset = false
+      asyncQueuer.setOptions({
+        onItemsChange: (queuer) => {
+          if (!didReset) {
+            didReset = true
+            queuer.reset()
+            queuer.stop()
+            queuer.addItem('new')
+          }
+        },
+      })
+
+      asyncQueuer.start()
+      await vi.advanceTimersByTimeAsync(100)
+      expect(processed).toEqual([])
+      expect(asyncQueuer.peekPendingItems()).toEqual(['new'])
+
+      asyncQueuer.start()
+      await vi.advanceTimersByTimeAsync(100)
+      expect(processed).toEqual(['new'])
+      expect(asyncQueuer.peekAllItems()).toEqual([])
+    })
+
+    it('should respect the wait time between items added after a reset', async () => {
+      const processed: Array<string> = []
+      const asyncQueuer = new AsyncQueuer<string>(
+        (item) => {
+          processed.push(item)
+          return new Promise((resolve) => setTimeout(resolve, 90))
+        },
+        { started: false, wait: 100, initialItems: ['old'] },
+      )
+
+      let didReset = false
+      asyncQueuer.setOptions({
+        onItemsChange: (queuer) => {
+          if (!didReset) {
+            didReset = true
+            queuer.reset()
+            queuer.addItem('a')
+            queuer.addItem('b')
+          }
+        },
+      })
+
+      asyncQueuer.start()
+      // 'a' settles after 90ms, so 'b' is due at 190ms
+      await vi.advanceTimersByTimeAsync(189)
+      expect(processed).toEqual(['a'])
+
+      await vi.advanceTimersByTimeAsync(1)
+      expect(processed).toEqual(['a', 'b'])
+    })
+
+    it('should keep the slot of an equal item when an execution from before a reset settles', async () => {
+      const asyncQueuer = new AsyncQueuer<string>(
+        () => new Promise((resolve) => setTimeout(resolve, 20)),
+        { started: false, initialItems: ['a'] },
+      )
+
+      asyncQueuer.start()
+      await vi.advanceTimersByTimeAsync(10)
+      asyncQueuer.reset()
+      asyncQueuer.addItem('a')
+      asyncQueuer.addItem('b')
+
+      // the first execution settles while the second 'a' is still running
+      await vi.advanceTimersByTimeAsync(15)
+      expect(asyncQueuer.peekActiveItems()).toEqual(['a'])
+      expect(asyncQueuer.peekPendingItems()).toEqual(['b'])
+
+      await vi.advanceTimersByTimeAsync(100)
+      expect(asyncQueuer.peekAllItems()).toEqual([])
+    })
+  })
+
+  describe('manual execution of an equal item', () => {
+    it('should not release the slot of the automatic execution', async () => {
+      const durations = [30, 5]
+      const asyncQueuer = new AsyncQueuer<string>(
+        () => new Promise((resolve) => setTimeout(resolve, durations.shift())),
+        { started: false, initialItems: ['a', 'a'] },
+      )
+
+      asyncQueuer.start()
+      asyncQueuer.execute()
+
+      // only the manual execution has settled
+      await vi.advanceTimersByTimeAsync(10)
+      expect(asyncQueuer.peekActiveItems()).toEqual(['a'])
+
+      await vi.advanceTimersByTimeAsync(100)
+      expect(asyncQueuer.peekActiveItems()).toEqual([])
+    })
+  })
+
   describe('concurrency accounting with duplicate items', () => {
     it('should never exceed concurrency when duplicate primitive items complete', async () => {
       let active = 0
