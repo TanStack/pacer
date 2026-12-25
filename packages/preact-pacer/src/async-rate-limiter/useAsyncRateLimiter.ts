@@ -1,7 +1,8 @@
 import { AsyncRateLimiter } from '@tanstack/pacer/async-rate-limiter'
 import { shallow, useSelector } from '@tanstack/preact-store'
-import { useEffect, useMemo, useState } from 'preact/hooks'
+import { useMemo, useState } from 'preact/hooks'
 import { useDefaultPacerOptions } from '../provider/PacerProvider'
+import { useOnUnmount } from '../useOnUnmount'
 import type {
   AsyncRateLimiterOptions,
   AsyncRateLimiterState,
@@ -267,17 +268,13 @@ export function useAsyncRateLimiter<
   asyncRateLimiter.fn = fn
   asyncRateLimiter.setOptions(mergedOptions)
 
-  /* eslint-disable react-hooks/exhaustive-deps -- cleanup only; runs on unmount */
-  useEffect(() => {
-    return () => {
-      if (mergedOptions.onUnmount) {
-        mergedOptions.onUnmount(asyncRateLimiter)
-      } else {
-        asyncRateLimiter.abort()
-      }
+  useOnUnmount(() => {
+    if (mergedOptions.onUnmount) {
+      mergedOptions.onUnmount(asyncRateLimiter)
+    } else {
+      asyncRateLimiter.abort()
     }
-  }, [])
-  /* eslint-enable react-hooks/exhaustive-deps */
+  })
 
   const state = useSelector(asyncRateLimiter.store, selector, {
     compare: shallow,

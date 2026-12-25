@@ -286,6 +286,8 @@ const saver = useDebouncer(saveDraft, {
 })
 ```
 
+The hook runs the `onUnmount` callback from the latest committed render. If the latest options have no callback, the default cleanup runs.
+
 ## Set up devtools
 
 Install the devtools packages:

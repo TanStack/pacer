@@ -1,7 +1,8 @@
 import { AsyncBatcher } from '@tanstack/pacer/async-batcher'
 import { shallow, useSelector } from '@tanstack/preact-store'
-import { useEffect, useMemo, useState } from 'preact/hooks'
+import { useMemo, useState } from 'preact/hooks'
 import { useDefaultPacerOptions } from '../provider/PacerProvider'
+import { useOnUnmount } from '../useOnUnmount'
 import type {
   AsyncBatcherOptions,
   AsyncBatcherState,
@@ -266,18 +267,14 @@ export function useAsyncBatcher<TValue, TSelected = {}>(
   asyncBatcher.fn = fn
   asyncBatcher.setOptions(mergedOptions)
 
-  /* eslint-disable react-hooks/exhaustive-deps -- cleanup only; runs on unmount */
-  useEffect(() => {
-    return () => {
-      if (mergedOptions.onUnmount) {
-        mergedOptions.onUnmount(asyncBatcher)
-      } else {
-        asyncBatcher.cancel()
-        asyncBatcher.abort()
-      }
+  useOnUnmount(() => {
+    if (mergedOptions.onUnmount) {
+      mergedOptions.onUnmount(asyncBatcher)
+    } else {
+      asyncBatcher.cancel()
+      asyncBatcher.abort()
     }
-  }, [])
-  /* eslint-enable react-hooks/exhaustive-deps */
+  })
 
   const state = useSelector(asyncBatcher.store, selector, { compare: shallow })
 

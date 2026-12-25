@@ -13,7 +13,7 @@ function useAsyncRateLimiter<TFn, TSelected>(
 ): ReactAsyncRateLimiter<TFn, TSelected>;
 ```
 
-Defined in: [async-rate-limiter/useAsyncRateLimiter.ts:231](https://github.com/TanStack/pacer/blob/main/packages/react-pacer/src/async-rate-limiter/useAsyncRateLimiter.ts#L231)
+Defined in: [async-rate-limiter/useAsyncRateLimiter.ts:232](https://github.com/TanStack/pacer/blob/main/packages/react-pacer/src/async-rate-limiter/useAsyncRateLimiter.ts#L232)
 
 A low-level React hook that creates an `AsyncRateLimiter` instance to limit how many times an async function can execute within a time window.
 
