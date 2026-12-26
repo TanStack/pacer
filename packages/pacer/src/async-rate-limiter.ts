@@ -443,8 +443,10 @@ export class AsyncRateLimiter<TFn extends AnyAsyncFunction> {
       const windowEnd = windowStart + this.#getWindow()
       const now = Date.now()
 
-      // If the window has expired, return empty array
-      if (now > windowEnd) {
+      // If the window has expired, return empty array. The window is
+      // half-open, so it has already expired at exactly windowEnd; this
+      // keeps getMsUntilNextWindow() honest at the boundary.
+      if (now >= windowEnd) {
         return []
       }
 

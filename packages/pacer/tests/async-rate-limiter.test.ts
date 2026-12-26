@@ -499,7 +499,7 @@ describe('AsyncRateLimiter', () => {
         expect(rateLimiter.getMsUntilNextWindow()).toBe(900)
       })
 
-      it('should wait for enough executions to expire when over the limit', () => {
+      it('should wait for enough executions to expire when over the limit', async () => {
         const now = Date.now()
         const sliding = new AsyncRateLimiter(
           vi.fn().mockResolvedValue('result'),
@@ -521,6 +521,11 @@ describe('AsyncRateLimiter', () => {
 
         expect(sliding.getMsUntilNextWindow()).toBe(950)
         expect(fixed.getMsUntilNextWindow()).toBe(900)
+
+        // Waiting exactly the reported delay must free a slot.
+        vi.advanceTimersByTime(900)
+        expect(fixed.getMsUntilNextWindow()).toBe(0)
+        await expect(fixed.maybeExecute()).resolves.toBe('result')
       })
     })
   })

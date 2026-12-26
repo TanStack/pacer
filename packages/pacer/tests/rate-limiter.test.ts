@@ -340,6 +340,11 @@ describe('RateLimiter', () => {
 
         expect(sliding.getMsUntilNextWindow()).toBe(950)
         expect(fixed.getMsUntilNextWindow()).toBe(900)
+
+        // Waiting exactly the reported delay must free a slot.
+        vi.advanceTimersByTime(900)
+        expect(fixed.getMsUntilNextWindow()).toBe(0)
+        expect(fixed.maybeExecute()).toBe(true)
       })
     })
   })
