@@ -346,6 +346,25 @@ describe('RateLimiter', () => {
         expect(fixed.getMsUntilNextWindow()).toBe(0)
         expect(fixed.maybeExecute()).toBe(true)
       })
+
+      it('should clean up a fixed window started at the previous window end', () => {
+        const rateLimiter = new RateLimiter(vi.fn(), {
+          limit: 1,
+          window: 1000,
+        })
+
+        expect(rateLimiter.maybeExecute()).toBe(true)
+
+        // Admitted exactly at the first window's end, while its cleanup
+        // timer is still pending; the new window still needs cleanup.
+        vi.advanceTimersByTime(1000)
+        expect(rateLimiter.maybeExecute()).toBe(true)
+        expect(rateLimiter.store.state.isExceeded).toBe(true)
+
+        vi.advanceTimersByTime(1001)
+        expect(rateLimiter.store.state.executionTimes).toHaveLength(0)
+        expect(rateLimiter.store.state.isExceeded).toBe(false)
+      })
     })
   })
 

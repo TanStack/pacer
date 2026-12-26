@@ -323,8 +323,17 @@ export class RateLimiter<TFn extends AnyFunction> {
       const now = Date.now()
       const timeUntilExpiration = executionTime - now + this.#getWindow() + 1
       const timeoutId = setTimeout(() => {
-        this.#cleanupOldExecutions()
         this.#clearTimeout(timeoutId)
+        this.#cleanupOldExecutions()
+        // An execution admitted exactly at the previous window's end
+        // starts a new fixed window, but could not schedule its own
+        // cleanup while this timer was still pending. Cover it now.
+        if (
+          this.options.windowType !== 'sliding' &&
+          this.store.state.executionTimes.length > 0
+        ) {
+          this.#setCleanupTimeout(Math.min(...this.store.state.executionTimes))
+        }
       }, timeUntilExpiration)
       this.#timeoutIds.add(timeoutId)
     }

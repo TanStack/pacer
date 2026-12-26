@@ -527,6 +527,23 @@ describe('AsyncRateLimiter', () => {
         expect(fixed.getMsUntilNextWindow()).toBe(0)
         await expect(fixed.maybeExecute()).resolves.toBe('result')
       })
+
+      it('should clean up a fixed window started at the previous window end', async () => {
+        const rateLimiter = new AsyncRateLimiter(
+          vi.fn().mockResolvedValue('result'),
+          { limit: 1, window: 1000 },
+        )
+
+        await expect(rateLimiter.maybeExecute()).resolves.toBe('result')
+
+        vi.advanceTimersByTime(1000)
+        await expect(rateLimiter.maybeExecute()).resolves.toBe('result')
+        expect(rateLimiter.store.state.isExceeded).toBe(true)
+
+        vi.advanceTimersByTime(1001)
+        expect(rateLimiter.store.state.executionTimes).toHaveLength(0)
+        expect(rateLimiter.store.state.isExceeded).toBe(false)
+      })
     })
   })
 
