@@ -561,7 +561,17 @@ export class AsyncQueuer<TValue> {
       this.options.onItemsChange?.(this)
     }
 
-    if (this.store.state.isRunning && !this.store.state.pendingTick) {
+    // pendingTick stays true while an item runs, so also tick when a
+    // concurrency slot is free and no wait period applies. Otherwise the
+    // new item would sit idle until a running item settles.
+    const hasFreeSlot =
+      this.#getWait() === 0 &&
+      this.#timeoutIds.size === 0 &&
+      this.store.state.activeItems.length < this.#getConcurrency()
+    if (
+      this.store.state.isRunning &&
+      (!this.store.state.pendingTick || hasFreeSlot)
+    ) {
       this.#tick()
     }
 

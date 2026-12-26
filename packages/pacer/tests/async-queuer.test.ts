@@ -714,6 +714,37 @@ describe('AsyncQueuer', () => {
       expect(results).toContain('third')
     })
 
+    it('should fill a free concurrency slot when an item is added while another runs', async () => {
+      const started: Array<string> = []
+      let releaseFirst!: () => void
+      const firstGate = new Promise<void>((resolve) => {
+        releaseFirst = resolve
+      })
+      const asyncQueuer = new AsyncQueuer<string>(
+        async (item) => {
+          started.push(item)
+          if (item === 'first') {
+            await firstGate
+          }
+          return item
+        },
+        { concurrency: 2 },
+      )
+
+      asyncQueuer.addItem('first')
+      await vi.advanceTimersByTimeAsync(0)
+      expect(started).toEqual(['first'])
+
+      asyncQueuer.addItem('second')
+      await vi.advanceTimersByTimeAsync(0)
+      expect(started).toEqual(['first', 'second'])
+
+      releaseFirst()
+      await vi.advanceTimersByTimeAsync(0)
+      expect(asyncQueuer.store.state.items).toEqual([])
+      expect(asyncQueuer.store.state.activeItems).toEqual([])
+    })
+
     it('should process items sequentially if concurrency is 1', async () => {
       const results: Array<string> = []
       const asyncQueuer = new AsyncQueuer<string>(
