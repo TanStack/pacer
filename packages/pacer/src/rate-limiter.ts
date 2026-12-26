@@ -356,11 +356,33 @@ export class RateLimiter<TFn extends AnyFunction> {
    * Returns the number of milliseconds until the next execution will be possible
    */
   getMsUntilNextWindow = (): number => {
-    if (this.getRemainingInWindow() > 0) {
+    const limit = this.#getLimit()
+    const relevantExecutionTimes = this.#getExecutionTimesInWindow()
+
+    if (relevantExecutionTimes.length < limit) {
       return 0
     }
-    const oldestExecution = this.store.state.executionTimes[0] ?? Infinity
-    return oldestExecution + this.#getWindow() - Date.now()
+
+    if (limit <= 0 || relevantExecutionTimes.length === 0) {
+      return Infinity
+    }
+
+    // An execution becomes possible once enough in-window executions expire
+    // to drop below the limit. Expired entries still held in state (for
+    // example from initialState) must not shorten the wait.
+    const sortedExecutionTimes = [...relevantExecutionTimes].sort(
+      (a, b) => a - b,
+    )
+    // A fixed window resets all at once, while a sliding window frees a
+    // slot as each execution expires.
+    const expiryIndex =
+      this.options.windowType === 'sliding'
+        ? sortedExecutionTimes.length - Math.ceil(limit)
+        : 0
+    const expiry =
+      (sortedExecutionTimes[expiryIndex] ?? Infinity) + this.#getWindow()
+
+    return Math.max(0, expiry - Date.now())
   }
 
   /**

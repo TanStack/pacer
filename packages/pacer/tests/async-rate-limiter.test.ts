@@ -480,6 +480,48 @@ describe('AsyncRateLimiter', () => {
         await rateLimiter.maybeExecute()
         expect(rateLimiter.getMsUntilNextWindow()).toBe(0)
       })
+
+      it('should ignore expired executions still held in state', () => {
+        const now = Date.now()
+        const rateLimiter = new AsyncRateLimiter(
+          vi.fn().mockResolvedValue('result'),
+          {
+            limit: 2,
+            window: 1000,
+            windowType: 'sliding',
+            initialState: {
+              executionTimes: [now - 1000, now - 100, now - 50],
+            },
+          },
+        )
+
+        expect(rateLimiter.getRemainingInWindow()).toBe(0)
+        expect(rateLimiter.getMsUntilNextWindow()).toBe(900)
+      })
+
+      it('should wait for enough executions to expire when over the limit', () => {
+        const now = Date.now()
+        const sliding = new AsyncRateLimiter(
+          vi.fn().mockResolvedValue('result'),
+          {
+            limit: 1,
+            window: 1000,
+            windowType: 'sliding',
+            initialState: { executionTimes: [now - 100, now - 50] },
+          },
+        )
+        const fixed = new AsyncRateLimiter(
+          vi.fn().mockResolvedValue('result'),
+          {
+            limit: 1,
+            window: 1000,
+            initialState: { executionTimes: [now - 100, now - 50] },
+          },
+        )
+
+        expect(sliding.getMsUntilNextWindow()).toBe(950)
+        expect(fixed.getMsUntilNextWindow()).toBe(900)
+      })
     })
   })
 
