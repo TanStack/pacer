@@ -365,6 +365,28 @@ describe('RateLimiter', () => {
         expect(rateLimiter.store.state.executionTimes).toHaveLength(0)
         expect(rateLimiter.store.state.isExceeded).toBe(false)
       })
+
+      it('should cap cleanup delays at the maximum setTimeout value', () => {
+        const setTimeoutSpy = vi.spyOn(globalThis, 'setTimeout')
+        try {
+          const rateLimiter = new RateLimiter(vi.fn(), {
+            limit: 1,
+            window: 2_592_000_000,
+          })
+
+          expect(rateLimiter.maybeExecute()).toBe(true)
+
+          const delays = setTimeoutSpy.mock.calls.map((call) => call[1])
+          expect(delays).toContain(2_147_483_647)
+          expect(
+            delays.every(
+              (delay) => delay === undefined || delay <= 2_147_483_647,
+            ),
+          ).toBe(true)
+        } finally {
+          setTimeoutSpy.mockRestore()
+        }
+      })
     })
   })
 

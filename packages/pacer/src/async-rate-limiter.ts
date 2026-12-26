@@ -406,6 +406,9 @@ export class AsyncRateLimiter<TFn extends AnyAsyncFunction> {
       })
       this.options.onSuccess?.(result as Awaited<ReturnType<TFn>>, args, this)
     } catch (error) {
+      // A failed execution still occupies its slot in the window, so it
+      // needs the same cleanup timer a successful one gets.
+      this.#setCleanupTimeout(now)
       this.#setState({
         errorCount: this.store.state.errorCount + 1,
       })
@@ -464,8 +467,16 @@ export class AsyncRateLimiter<TFn extends AnyAsyncFunction> {
     ) {
       const now = Date.now()
       const timeUntilExpiration = executionTime - now + this.#getWindow() + 1
+      // Delays above the maximum setTimeout value overflow and fire
+      // almost immediately in Node, so cap the delay and re-check when
+      // the capped timer fires.
+      const delay = Math.min(timeUntilExpiration, 2_147_483_647)
       const timeoutId = setTimeout(() => {
         this.#clearTimeout(timeoutId)
+        if (delay < timeUntilExpiration) {
+          this.#setCleanupTimeout(executionTime)
+          return
+        }
         this.#cleanupOldExecutions()
         // An execution admitted exactly at the previous window's end
         // starts a new fixed window, but could not schedule its own
@@ -476,7 +487,7 @@ export class AsyncRateLimiter<TFn extends AnyAsyncFunction> {
         ) {
           this.#setCleanupTimeout(Math.min(...this.store.state.executionTimes))
         }
-      }, timeUntilExpiration)
+      }, delay)
       this.#timeoutIds.add(timeoutId)
     }
   }

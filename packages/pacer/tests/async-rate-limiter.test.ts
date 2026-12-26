@@ -544,6 +544,42 @@ describe('AsyncRateLimiter', () => {
         expect(rateLimiter.store.state.executionTimes).toHaveLength(0)
         expect(rateLimiter.store.state.isExceeded).toBe(false)
       })
+
+      it('should clean up after a failed first execution in a fixed window', async () => {
+        const rateLimiter = new AsyncRateLimiter(
+          vi.fn().mockRejectedValue(new Error('boom')),
+          { limit: 1, window: 1000 },
+        )
+
+        await expect(rateLimiter.maybeExecute()).rejects.toThrow('boom')
+        expect(rateLimiter.store.state.isExceeded).toBe(true)
+
+        vi.advanceTimersByTime(1001)
+        expect(rateLimiter.store.state.executionTimes).toHaveLength(0)
+        expect(rateLimiter.store.state.isExceeded).toBe(false)
+      })
+
+      it('should cap cleanup delays at the maximum setTimeout value', async () => {
+        const setTimeoutSpy = vi.spyOn(globalThis, 'setTimeout')
+        try {
+          const rateLimiter = new AsyncRateLimiter(
+            vi.fn().mockResolvedValue('result'),
+            { limit: 1, window: 2_592_000_000 },
+          )
+
+          await expect(rateLimiter.maybeExecute()).resolves.toBe('result')
+
+          const delays = setTimeoutSpy.mock.calls.map((call) => call[1])
+          expect(delays).toContain(2_147_483_647)
+          expect(
+            delays.every(
+              (delay) => delay === undefined || delay <= 2_147_483_647,
+            ),
+          ).toBe(true)
+        } finally {
+          setTimeoutSpy.mockRestore()
+        }
+      })
     })
   })
 
