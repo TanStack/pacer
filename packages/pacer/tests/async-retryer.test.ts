@@ -347,6 +347,20 @@ describe('AsyncRetryer', () => {
       expect(mockFn).toHaveBeenCalledTimes(3) // Should still retry but throw at end
     })
 
+    it('should throw the last error when maxAttempts drops after an error', async () => {
+      class NotRetryable extends Error {}
+      const mockFn = vi.fn().mockRejectedValue(new NotRetryable('Bad request'))
+      const retryer = new AsyncRetryer(mockFn, {
+        maxAttempts: (r) =>
+          r.store.state.lastError instanceof NotRetryable ? 1 : 3,
+        baseWait: 0,
+        throwOnError: 'last',
+      })
+
+      await expect(retryer.execute()).rejects.toThrow('Bad request')
+      expect(mockFn).toHaveBeenCalledTimes(1)
+    })
+
     it('should call onError for every error', async () => {
       const error = new Error('Test error')
       const mockFn = vi.fn().mockRejectedValue(error)
