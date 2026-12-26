@@ -480,6 +480,106 @@ describe('AsyncRateLimiter', () => {
         await rateLimiter.maybeExecute()
         expect(rateLimiter.getMsUntilNextWindow()).toBe(0)
       })
+
+      it('should ignore expired executions still held in state', () => {
+        const now = Date.now()
+        const rateLimiter = new AsyncRateLimiter(
+          vi.fn().mockResolvedValue('result'),
+          {
+            limit: 2,
+            window: 1000,
+            windowType: 'sliding',
+            initialState: {
+              executionTimes: [now - 1000, now - 100, now - 50],
+            },
+          },
+        )
+
+        expect(rateLimiter.getRemainingInWindow()).toBe(0)
+        expect(rateLimiter.getMsUntilNextWindow()).toBe(900)
+      })
+
+      it('should wait for enough executions to expire when over the limit', async () => {
+        const now = Date.now()
+        const sliding = new AsyncRateLimiter(
+          vi.fn().mockResolvedValue('result'),
+          {
+            limit: 1,
+            window: 1000,
+            windowType: 'sliding',
+            initialState: { executionTimes: [now - 100, now - 50] },
+          },
+        )
+        const fixed = new AsyncRateLimiter(
+          vi.fn().mockResolvedValue('result'),
+          {
+            limit: 1,
+            window: 1000,
+            initialState: { executionTimes: [now - 100, now - 50] },
+          },
+        )
+
+        expect(sliding.getMsUntilNextWindow()).toBe(950)
+        expect(fixed.getMsUntilNextWindow()).toBe(900)
+
+        // Waiting exactly the reported delay must free a slot.
+        vi.advanceTimersByTime(900)
+        expect(fixed.getMsUntilNextWindow()).toBe(0)
+        await expect(fixed.maybeExecute()).resolves.toBe('result')
+      })
+
+      it('should clean up a fixed window started at the previous window end', async () => {
+        const rateLimiter = new AsyncRateLimiter(
+          vi.fn().mockResolvedValue('result'),
+          { limit: 1, window: 1000 },
+        )
+
+        await expect(rateLimiter.maybeExecute()).resolves.toBe('result')
+
+        vi.advanceTimersByTime(1000)
+        await expect(rateLimiter.maybeExecute()).resolves.toBe('result')
+        expect(rateLimiter.store.state.isExceeded).toBe(true)
+
+        vi.advanceTimersByTime(1001)
+        expect(rateLimiter.store.state.executionTimes).toHaveLength(0)
+        expect(rateLimiter.store.state.isExceeded).toBe(false)
+      })
+
+      it('should clean up after a failed first execution in a fixed window', async () => {
+        const rateLimiter = new AsyncRateLimiter(
+          vi.fn().mockRejectedValue(new Error('boom')),
+          { limit: 1, window: 1000 },
+        )
+
+        await expect(rateLimiter.maybeExecute()).rejects.toThrow('boom')
+        expect(rateLimiter.store.state.isExceeded).toBe(true)
+
+        vi.advanceTimersByTime(1001)
+        expect(rateLimiter.store.state.executionTimes).toHaveLength(0)
+        expect(rateLimiter.store.state.isExceeded).toBe(false)
+      })
+
+      it('should cap cleanup delays at the maximum setTimeout value', async () => {
+        const setTimeoutSpy = vi.spyOn(globalThis, 'setTimeout')
+        try {
+          const rateLimiter = new AsyncRateLimiter(
+            vi.fn().mockResolvedValue('result'),
+            { limit: 1, window: 2_592_000_000 },
+          )
+
+          await expect(rateLimiter.maybeExecute()).resolves.toBe('result')
+
+          const delays = setTimeoutSpy.mock.calls.map((call) => call[1])
+          expect(delays).toContain(2_147_483_647)
+          expect(
+            delays.every(
+              (delay) => delay === undefined || delay <= 2_147_483_647,
+            ),
+          ).toBe(true)
+        } finally {
+          setTimeoutSpy.mockRestore()
+        }
+      })
     })
   })
 

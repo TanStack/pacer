@@ -406,6 +406,9 @@ export class AsyncRateLimiter<TFn extends AnyAsyncFunction> {
       })
       this.options.onSuccess?.(result as Awaited<ReturnType<TFn>>, args, this)
     } catch (error) {
+      // A failed execution still occupies its slot in the window, so it
+      // needs the same cleanup timer a successful one gets.
+      this.#setCleanupTimeout(now)
       this.#setState({
         errorCount: this.store.state.errorCount + 1,
       })
@@ -443,8 +446,10 @@ export class AsyncRateLimiter<TFn extends AnyAsyncFunction> {
       const windowEnd = windowStart + this.#getWindow()
       const now = Date.now()
 
-      // If the window has expired, return empty array
-      if (now > windowEnd) {
+      // If the window has expired, return empty array. The window is
+      // half-open, so it has already expired at exactly windowEnd; this
+      // keeps getMsUntilNextWindow() honest at the boundary.
+      if (now >= windowEnd) {
         return []
       }
 
@@ -462,10 +467,27 @@ export class AsyncRateLimiter<TFn extends AnyAsyncFunction> {
     ) {
       const now = Date.now()
       const timeUntilExpiration = executionTime - now + this.#getWindow() + 1
+      // Delays above the maximum setTimeout value overflow and fire
+      // almost immediately in Node, so cap the delay and re-check when
+      // the capped timer fires.
+      const delay = Math.min(timeUntilExpiration, 2_147_483_647)
       const timeoutId = setTimeout(() => {
-        this.#cleanupOldExecutions()
         this.#clearTimeout(timeoutId)
-      }, timeUntilExpiration)
+        if (delay < timeUntilExpiration) {
+          this.#setCleanupTimeout(executionTime)
+          return
+        }
+        this.#cleanupOldExecutions()
+        // An execution admitted exactly at the previous window's end
+        // starts a new fixed window, but could not schedule its own
+        // cleanup while this timer was still pending. Cover it now.
+        if (
+          this.options.windowType !== 'sliding' &&
+          this.store.state.executionTimes.length > 0
+        ) {
+          this.#setCleanupTimeout(Math.min(...this.store.state.executionTimes))
+        }
+      }, delay)
       this.#timeoutIds.add(timeoutId)
     }
   }
@@ -500,11 +522,33 @@ export class AsyncRateLimiter<TFn extends AnyAsyncFunction> {
    * For sliding windows, this is the time until the oldest execution expires
    */
   getMsUntilNextWindow = (): number => {
-    if (this.getRemainingInWindow() > 0) {
+    const limit = this.#getLimit()
+    const relevantExecutionTimes = this.#getExecutionTimesInWindow()
+
+    if (relevantExecutionTimes.length < limit) {
       return 0
     }
-    const oldestExecution = this.store.state.executionTimes[0] ?? Infinity
-    return oldestExecution + this.#getWindow() - Date.now()
+
+    if (limit <= 0 || relevantExecutionTimes.length === 0) {
+      return Infinity
+    }
+
+    // An execution becomes possible once enough in-window executions expire
+    // to drop below the limit. Expired entries still held in state (for
+    // example from initialState) must not shorten the wait.
+    const sortedExecutionTimes = [...relevantExecutionTimes].sort(
+      (a, b) => a - b,
+    )
+    // A fixed window resets all at once, while a sliding window frees a
+    // slot as each execution expires.
+    const expiryIndex =
+      this.options.windowType === 'sliding'
+        ? sortedExecutionTimes.length - Math.ceil(limit)
+        : 0
+    const expiry =
+      (sortedExecutionTimes[expiryIndex] ?? Infinity) + this.#getWindow()
+
+    return Math.max(0, expiry - Date.now())
   }
 
   /**
