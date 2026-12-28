@@ -98,17 +98,24 @@ export class LiteThrottler<TFn extends AnyFunction> {
   maybeExecute = (...args: Parameters<TFn>): void => {
     const now = Date.now()
     const timeSinceLastExecution = now - this.lastExecutionTime
+    // `false` on one edge leaves an unset edge on, `true` leaves it off
+    const leading = this.options.leading ?? this.options.trailing === false
+    const trailing = this.options.trailing ?? this.options.leading === false
 
     // Handle leading execution
-    if (this.options.leading && timeSinceLastExecution >= this.options.wait) {
+    if (leading && timeSinceLastExecution >= this.options.wait) {
       this.execute(...args)
     } else {
       // Store the most recent arguments for potential trailing execution
       this.lastArgs = args
 
       // Set up trailing execution if not already scheduled
-      if (!this.timeoutId && this.options.trailing) {
-        const timeoutDuration = this.options.wait - timeSinceLastExecution
+      if (!this.timeoutId && trailing) {
+        // Nothing has executed yet, so the wait starts now
+        const timeoutDuration =
+          this.options.leading === false && !this.lastExecutionTime
+            ? this.options.wait
+            : this.options.wait - timeSinceLastExecution
         this.isPending = true
         this.timeoutId = setTimeout(() => {
           if (this.lastArgs !== undefined) {

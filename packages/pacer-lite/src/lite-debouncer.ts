@@ -107,7 +107,9 @@ export class LiteDebouncer<TFn extends AnyFunction> {
 
     this.timeoutId = setTimeout(() => {
       this.canLeadingExecute = true
-      if (this.options.trailing && !didLeadingExecute && this.lastArgs) {
+      // `leading: false` leaves an unset trailing on, `leading: true` leaves it off
+      const trailing = this.options.trailing ?? this.options.leading === false
+      if (trailing && !didLeadingExecute && this.lastArgs) {
         this.fn(...this.lastArgs)
         this.options.onExecute?.(this.lastArgs, this)
       }

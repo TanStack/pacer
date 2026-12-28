@@ -112,12 +112,44 @@ describe('LiteThrottler', () => {
       })
 
       throttler.maybeExecute('test')
+      vi.advanceTimersByTime(99)
       expect(mockFn).not.toHaveBeenCalled()
 
-      vi.advanceTimersByTime(100)
+      vi.advanceTimersByTime(1)
       expect(mockFn).toHaveBeenCalledTimes(1)
       expect(mockFn).toHaveBeenCalledWith('test')
     })
+
+    it.each([{ leading: false }, { leading: false, trailing: undefined }])(
+      'should keep the trailing edge with %o',
+      (options) => {
+        const mockFn = vi.fn()
+        const throttler = new LiteThrottler(mockFn, { wait: 100, ...options })
+
+        throttler.maybeExecute('first')
+        throttler.maybeExecute('second')
+        vi.advanceTimersByTime(99)
+        expect(mockFn).not.toHaveBeenCalled()
+
+        vi.advanceTimersByTime(1)
+        expect(mockFn.mock.calls).toEqual([['second']])
+      },
+    )
+
+    it.each([{ trailing: false }, { leading: undefined, trailing: false }])(
+      'should keep the leading edge with %o',
+      (options) => {
+        const mockFn = vi.fn()
+        const throttler = new LiteThrottler(mockFn, { wait: 100, ...options })
+
+        throttler.maybeExecute('first')
+        throttler.maybeExecute('second')
+        expect(mockFn.mock.calls).toEqual([['first']])
+
+        vi.advanceTimersByTime(100)
+        expect(mockFn.mock.calls).toEqual([['first']])
+      },
+    )
 
     it('should default to both leading and trailing true when neither specified', () => {
       const mockFn = vi.fn()
