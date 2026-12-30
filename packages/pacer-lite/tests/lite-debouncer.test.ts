@@ -141,6 +141,22 @@ describe('LiteDebouncer', () => {
       expect(mockFn).toHaveBeenCalledWith('test2')
     })
 
+    it.each([{ leading: false }, { leading: false, trailing: undefined }])(
+      'should keep the trailing edge with %o',
+      (options) => {
+        const mockFn = vi.fn()
+        const debouncer = new LiteDebouncer(mockFn, { wait: 1000, ...options })
+
+        debouncer.maybeExecute('first')
+        debouncer.maybeExecute('second')
+        vi.advanceTimersByTime(999)
+        expect(mockFn).not.toHaveBeenCalled()
+
+        vi.advanceTimersByTime(1)
+        expect(mockFn.mock.calls).toEqual([['second']])
+      },
+    )
+
     it('should handle case where both leading and trailing are false', () => {
       const mockFn = vi.fn()
       const debouncer = new LiteDebouncer(mockFn, {
